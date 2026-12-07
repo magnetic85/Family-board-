@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리 집 비서 본부</title>
-<meta name="description" content="일곱 개 부서의 캐릭터들이 가족 업무를 맡아 둔 나만의 비서 본부">
-<meta name="theme-color" content="#2D6A4F" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">
+<meta name="description" content="일곱 부서가 오늘의 가족 업무를 나눠 맡은 나만의 3D 오피스 본부">
+<meta name="theme-color" content="#F4EEE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,31 +16,33 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
   :root {
-    --bg: #F6F4EF;
+    --bg: #F4EEE3;
     --surface: #FFFFFF;
-    --surface-soft: #EFECE4;
-    --ink: #1F2328;
-    --ink-muted: #646B73;
-    --line: #E3DFD5;
-    --accent: #2D6A4F;
+    --surface-soft: #F1E9DB;
+    --ink: #2A241C;
+    --ink-muted: #7B7264;
+    --line: #E5DAC7;
+    --accent: #2F6B4F;
     --accent-ink: #FFFFFF;
-    --accent-soft: #E6F2EC;
-    --shadow: 0 2px 10px rgba(31, 35, 40, 0.05);
-    --shadow-lg: 0 14px 40px rgba(20, 24, 28, 0.18);
+    --shadow: 0 2px 10px rgba(72, 56, 34, 0.08);
+    --shadow-lg: 0 18px 50px rgba(40, 30, 16, 0.28);
+    --glass: rgba(255, 255, 255, 0.74);
+    --glass-line: rgba(255, 255, 255, 0.9);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141619;
-      --surface: #1D2025;
-      --surface-soft: #262A31;
-      --ink: #F1F3F5;
-      --ink-muted: #9BA3AE;
-      --line: #2E333B;
-      --accent: #52B788;
+      --bg: #14120F;
+      --surface: #211E1A;
+      --surface-soft: #2A2622;
+      --ink: #F3EDE3;
+      --ink-muted: #A79C8C;
+      --line: #38322A;
+      --accent: #7BC8A4;
       --accent-ink: #10211A;
-      --accent-soft: #1B3328;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.6);
+      --glass: rgba(38, 33, 28, 0.72);
+      --glass-line: rgba(255, 255, 255, 0.14);
     }
   }
 
@@ -57,192 +59,291 @@
   body.locked { overflow: hidden; }
 
   .wrap {
-    max-width: 1120px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: calc(16px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom));
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(26px + env(safe-area-inset-bottom));
   }
 
   header.top {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 14px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .brand-mark {
-    width: 40px; height: 40px; flex: 0 0 40px;
+    width: 38px; height: 38px; flex: 0 0 38px;
     border-radius: 12px;
-    box-shadow: var(--shadow);
     overflow: hidden;
+    box-shadow: var(--shadow);
   }
+  .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
   h1 {
     margin: 0;
-    font-size: 21px;
+    font-size: 19px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
   }
-  .sub {
-    margin-top: 3px;
-    font-size: 12px;
-    color: var(--ink-muted);
-  }
+  .sub { margin-top: 3px; font-size: 11.5px; color: var(--ink-muted); }
+
   .install-btn {
     display: none;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     border: 1px solid var(--accent);
     background: var(--accent);
     color: var(--accent-ink);
     border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 12px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
+    white-space: nowrap;
   }
   .install-btn.show { display: inline-flex; }
 
-  .summary {
+  /* 상태 칩 */
+  .status {
     display: flex;
-    align-items: center;
-    gap: 7px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
-    font-size: 12.5px;
-    color: var(--ink-muted);
+    gap: 6px;
+    margin: 11px 0 10px;
   }
-  .summary .pill {
+  .st {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 5px 11px;
-    font-weight: 600;
-    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    box-shadow: var(--shadow);
   }
-  .summary .pill b { color: var(--accent); }
-
-  .town {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+  .st b { color: var(--ink); font-weight: 800; }
+  .st.live b { color: var(--accent); }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #35B87C;
+    box-shadow: 0 0 0 3px rgba(53, 184, 124, 0.16);
+    animation: pulse 2.4s ease-in-out infinite;
   }
-  @media (min-width: 560px) { .town { gap: 13px; } }
-  @media (min-width: 700px) { .town { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 980px) { .town { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(53, 184, 124, 0.16); }
+    50% { box-shadow: 0 0 0 5px rgba(53, 184, 124, 0.08); }
+  }
+  .st.busy b { color: #C4492B; }
 
-  .office {
+  /* 히어로 */
+  .hero {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: var(--shadow);
-    padding: 0;
+    box-shadow: 0 10px 26px rgba(66, 48, 26, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+    background: #E7D9C4;
+    container-type: inline-size;
+    aspect-ratio: 1402 / 1122;
+    isolation: isolate;
+  }
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(38, 26, 12, 0.24) 0%, rgba(38, 26, 12, 0.03) 26%, rgba(38, 26, 12, 0) 52%);
+    pointer-events: none;
+  }
+
+  .pin {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9cqw;
+    padding: 0.85cqw 0.65cqw 0.85cqw 0.9cqw;
+    border-radius: 999px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(7px) saturate(1.25);
+    backdrop-filter: blur(7px) saturate(1.25);
+    border: 0.22cqw solid var(--glass-line);
+    box-shadow: 0 0.5cqw 1.4cqw rgba(50, 32, 14, 0.26);
+    font-family: inherit;
+    font-size: 2.9cqw;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #2C2620;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .pin .dot {
+    width: 2.9cqw; height: 2.9cqw;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    box-shadow: inset 0 0 0 0.25cqw rgba(255, 255, 255, 0.5);
+  }
+  .pin .cnt {
+    min-width: 3.9cqw;
+    height: 3.9cqw;
+    padding: 0 0.8cqw;
+    border-radius: 999px;
+    background: #D9522F;
+    color: #fff;
+    font-size: 2.4cqw;
+    line-height: 3.9cqw;
+    text-align: center;
+    font-weight: 800;
+    flex: 0 0 auto;
+  }
+  .pin .cnt.zero { background: #8D98A3; }
+  .pin .full { display: none; }
+  @media (min-width: 640px) {
+    .pin .short { display: none; }
+    .pin .full { display: inline; }
+  }
+  @media (hover: hover) {
+    .pin:hover { transform: translate(var(--tx), var(--ty)) translateY(-2px); box-shadow: 0 0.8cqw 1.8cqw rgba(50, 32, 14, 0.3); }
+  }
+  .pin:active { filter: brightness(0.97); }
+  .pin:focus-visible { outline: 2px solid #2F6B4F; outline-offset: 2px; }
+
+  .hero-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 2.6%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8cqw;
+    padding: 0.85cqw 2.2cqw;
+    border-radius: 999px;
+    background: rgba(28, 20, 10, 0.42);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #FFFDF7;
+    font-size: 2.75cqw;
+    font-weight: 600;
+    white-space: nowrap;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (max-width: 360px) {
+    .hero-hint { font-size: 3cqw; }
+  }
+
+  /* 지금 본부에서는 */
+  .now { margin-top: 18px; }
+  .now-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .now h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .now .hint { font-size: 11.5px; color: var(--ink-muted); }
+
+  .dept {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
     text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 11px;
+    margin-bottom: 7px;
     font-family: inherit;
     color: inherit;
     cursor: pointer;
-    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    box-shadow: var(--shadow);
+    transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
   }
-  .office:active { transform: scale(0.985); }
+  .dept:active { transform: scale(0.994); }
   @media (hover: hover) {
-    .office:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(31, 35, 40, 0.10);
-      border-color: #D5D0C3;
-    }
+    .dept:hover { border-color: #D6C8B1; box-shadow: 0 6px 16px rgba(72, 56, 34, 0.1); }
   }
-  .office:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dept:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-  .scene { position: relative; background: #F1EEE6; line-height: 0; }
-  .scene svg { display: block; width: 100%; height: auto; }
-
-  .floor-no {
-    position: absolute;
-    top: 7px; left: 7px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(4px);
-    border-radius: 8px;
-    padding: 2px 7px 2px 5px;
-    font-size: 11px;
-    font-weight: 800;
-    color: #2B3037;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  }
-  .dept-badge {
-    position: absolute;
-    top: 7px; right: 7px;
-    min-width: 24px;
-    text-align: center;
-    border-radius: 999px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 800;
-    color: #fff;
-    background: #9AA3AD;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-  }
-  .dept-badge.busy { background: #E4573D; }
-  .dept-badge.done { background: #7C8794; }
-
-  .plate {
-    padding: 9px 10px 11px;
+  .ic {
+    width: 40px; height: 40px; flex: 0 0 40px;
+    border-radius: 12px;
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: var(--tint, #F1E9DB);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
   }
-  .dept-name {
+  .dinfo { flex: 1 1 auto; min-width: 0; }
+  .dname {
     font-size: 14px;
     font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    letter-spacing: -0.015em;
     display: flex;
     align-items: center;
     gap: 5px;
-    min-width: 0;
   }
-  .dept-name .emoji { font-size: 14px; }
-  .dept-name .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-  .bubble {
-    position: relative;
-    background: var(--surface-soft);
-    border-radius: 9px;
-    padding: 6px 8px;
-    font-size: 11.5px;
-    line-height: 1.45;
+  .dname .role {
+    font-size: 10.5px;
+    font-weight: 700;
     color: var(--ink-muted);
-    word-break: keep-all;
-  }
-  .bubble::before {
-    content: "";
-    position: absolute;
-    left: 12px;
-    top: -5px;
-    width: 9px;
-    height: 9px;
     background: var(--surface-soft);
-    transform: rotate(45deg);
-    border-radius: 2px;
+    border-radius: 6px;
+    padding: 1px 5px;
   }
+  .dline {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dcnt {
+    flex: 0 0 auto;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #D9522F;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 24px;
+    text-align: center;
+  }
+  .dcnt.zero { background: var(--surface-soft); color: var(--ink-muted); }
+  .chev { flex: 0 0 auto; color: var(--ink-muted); font-size: 16px; line-height: 1; opacity: .7; }
 
   footer.foot {
-    margin-top: 18px;
+    margin-top: 14px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
+    gap: 8px;
+    font-size: 11.5px;
     color: var(--ink-muted);
     line-height: 1.6;
   }
@@ -253,16 +354,16 @@
     color: var(--ink-muted);
     border-radius: 9px;
     padding: 6px 10px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-family: inherit;
     cursor: pointer;
   }
 
-  /* ---------- drawer ---------- */
+  /* 드로어 */
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(16, 19, 22, 0.42);
+    background: rgba(26, 18, 10, 0.44);
     opacity: 0;
     pointer-events: none;
     transition: opacity .2s ease;
@@ -290,7 +391,7 @@
       left: 50%;
       bottom: auto;
       top: 50%;
-      width: min(560px, 92vw);
+      width: min(540px, 92vw);
       max-height: 82vh;
       border-radius: 20px;
       transform: translate(-50%, -46%) scale(.97);
@@ -300,34 +401,37 @@
     .sheet.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
   }
 
-  .sheet-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 14px 10px;
-    border-bottom: 1px solid var(--line);
-    flex: 0 0 auto;
-  }
   .handle {
     position: absolute;
     top: 6px; left: 50%;
     transform: translateX(-50%);
     width: 38px; height: 4px;
     border-radius: 99px;
-    background: var(--line);
+    background: #D9CFBD;
   }
   @media (min-width: 700px) { .handle { display: none; } }
-  .sheet-head { padding-top: 18px; }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 14px 10px;
+    border-bottom: 1px solid var(--line);
+    flex: 0 0 auto;
+  }
   @media (min-width: 700px) { .sheet-head { padding-top: 14px; } }
 
   .avatar {
-    width: 44px; height: 44px;
-    flex: 0 0 44px;
-    border-radius: 13px;
-    overflow: hidden;
-    background: #F1EEE6;
+    width: 46px; height: 46px;
+    flex: 0 0 46px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: var(--tint, #F1E9DB);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(60, 40, 20, 0.12);
   }
-  .avatar svg { display: block; width: 100%; height: 100%; }
   .sheet-title { flex: 1 1 auto; min-width: 0; }
   .sheet-title .n {
     font-size: 16px;
@@ -373,7 +477,7 @@
     width: 22px; height: 22px;
     flex: 0 0 22px;
     border-radius: 7px;
-    border: 2px solid #A9B0B8;
+    border: 2px solid #B7AC99;
     background: var(--surface);
     display: inline-flex;
     align-items: center;
@@ -381,11 +485,11 @@
     cursor: pointer;
     font-size: 12px;
     font-weight: 800;
-    color: var(--accent-ink);
+    color: #fff;
     padding: 0;
     font-family: inherit;
   }
-  .item.done .chk { background: var(--accent); border-color: var(--accent); }
+  .item.done .chk { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .text {
     flex: 1 1 auto;
     min-width: 0;
@@ -428,7 +532,7 @@
 
   .empty-state {
     text-align: center;
-    padding: 22px 10px 18px;
+    padding: 22px 10px 16px;
     color: var(--ink-muted);
     font-size: 13px;
     line-height: 1.6;
@@ -453,7 +557,7 @@
     font-size: 14.5px;
     font-family: inherit;
   }
-  .add-row input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .add-row input:focus { outline: 2px solid #DCEFE4; border-color: var(--accent); }
   .add-row button {
     flex: 0 0 auto;
     border: none;
@@ -500,6 +604,11 @@
     padding: 0;
     text-decoration: underline;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot { animation: none; }
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -507,22 +616,41 @@
   <header class="top">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#2D6A4F"/><rect x="12" y="11" width="24" height="28" rx="5" fill="#FAF8F2"/><rect x="19" y="8" width="10" height="6" rx="3" fill="#F2B233"/><rect x="16" y="19" width="11" height="2.4" rx="1.2" fill="#CBD8D1"/><rect x="16" y="25" width="16" height="2.4" rx="1.2" fill="#CBD8D1"/><circle cx="31" cy="33" r="6" fill="#2D6A4F"/><path d="M28 33 l2 2 l4 -4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <img src="./icon-192.png" alt="">
       </div>
       <div>
         <h1>우리 집 비서 본부</h1>
-        <div class="sub" id="today-sub">일곱 부서가 업무를 나눠 맡았어요</div>
+        <div class="sub" id="today-sub">일곱 부서가 오늘을 함께 굴러갑니다</div>
       </div>
     </div>
     <button class="install-btn" id="install-btn" type="button">📲 홈 화면에 추가</button>
   </header>
 
-  <div class="summary" id="summary"></div>
+  <div class="status" id="status">
+    <span class="st live"><span class="live-dot"></span><b>7개 부서 가동</b></span>
+    <span class="st busy">대기 <b id="st-left">0</b>건</span>
+    <span class="st">완료 <b id="st-done">0</b>건</span>
+  </div>
 
-  <main class="town" id="town"></main>
+  <section class="hero" id="hero" aria-label="3D 오피스 본부">
+    <picture>
+      <source srcset="./office-bg.webp" type="image/webp">
+      <img src="./office-bg.jpg" width="1200" height="960" alt="우드 톤 3D 아이소메트릭 오피스에서 일곱 마스코트가 원탁에 모여 회의하는 모습" fetchpriority="high" decoding="async">
+    </picture>
+    <div id="pins"></div>
+    <div class="hero-hint">👆 부서 핀을 누르면 업무 회의실이 열립니다</div>
+  </section>
+
+  <section class="now">
+    <div class="now-head">
+      <h2>지금 본부에서는</h2>
+      <div class="hint">카드를 눌러도 열려요</div>
+    </div>
+    <div id="dept-list"></div>
+  </section>
 
   <footer class="foot">
-    <div>부서를 눌러 업무를 확인·추가하세요. 내용은 이 기기 브라우저에만 저장됩니다.<br>홈 화면 앱으로 쓰려면 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르세요.</div>
+    <div>업무 내용은 이 기기 브라우저(localStorage)에만 저장됩니다.</div>
     <div class="tools">
       <button class="ghost" id="export-btn" type="button">백업 저장</button>
       <button class="ghost" id="import-btn" type="button">백업 불러오기</button>
@@ -559,256 +687,66 @@
 (function () {
   "use strict";
 
-  /* ---------------- 부서 & 캐릭터 ---------------- */
   var DEPTS = [
     {
-      id: "ddang", emoji: "💛", name: "땡이 전담실", role: "와이프 케어",
-      line: "따뜻한 한 잔, 준비해 뒀어요.",
-      tint: "#FDF3E1", deskTop: "#EBCB92", deskFront: "#DEB776",
-      shirt: "#E9A23B", hair: "#4B3629", empty: "땡이 관련 메모가 아직 없어요",
-      wall:
-        '<rect x="16" y="16" width="42" height="32" rx="6" fill="#FFFBF2"/>' +
-        '<rect x="19" y="19" width="36" height="26" rx="4" fill="#FDE9C4"/>' +
-        '<path d="M37 30c-3.6-2.6-6.4.6-4.4 3.2c1 1.3 2.7 2.5 4.4 3.6c1.7-1.1 3.4-2.3 4.4-3.6c2-2.6-.8-5.8-4.4-3.2z" fill="#E9793F"/>' +
-        '<path d="M172 98c0-6 4-11 4-11s4 5 4 11z" fill="#7FB77E"/>' +
-        '<rect x="168" y="97" width="16" height="14" rx="3" fill="#C98A5A"/>',
-      back: '<rect x="76" y="35" width="48" height="44" rx="23" fill="#4B3629"/>',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-5-13-21-13t-21 13z" fill="#4B3629"/>' +
-        '<circle cx="85" cy="43" r="2.8" fill="#F2C94C"/>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><rect x="136" y="97" width="18" height="15" rx="3.5" fill="#FFFFFF" stroke="#E6D2B4" stroke-width="1"/>' +
-        '<path d="M154 101h3.5a3.6 3.6 0 0 1 0 7.2H154" fill="none" stroke="#E6D2B4" stroke-width="2"/>' +
-        '<path d="M142 93c2-2 0-3.5 1-5.5M147 93c2-2 0-3.5 1-5.5" stroke="#D8C3A5" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>' +
-        '<path d="M56 92c-2.5-1.8-4.4.4-3 2.2c.7.9 1.9 1.7 3 2.5c1.1-.8 2.3-1.6 3-2.5c1.4-1.8-.5-4-3-2.2z" fill="#EE8B6B"/>'
+      id: "ddang", emoji: "💛", name: "땡이 전담실", short: "땡이", role: "와이프 케어",
+      line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
+      pin: { x: 16, y: 46, place: "c" },
+      items: ["좋아하는 간식 채워 두기", "기념일 챙길 목록 정리"]
     },
     {
-      id: "ddoi", emoji: "💙", name: "또이 성장지원팀", role: "아들 성장 담당",
-      line: "궁금한 건 끝까지 파고들어요!",
-      tint: "#EAF2FF", deskTop: "#C3D7F0", deskFront: "#A9C3E3",
-      shirt: "#4F7FE0", hair: "#2F2B28", empty: "또이 업무가 아직 없어요",
-      wall:
-        '<rect x="14" y="58" width="48" height="4" rx="2" fill="#BFD3EE"/>' +
-        '<rect x="18" y="42" width="6" height="16" rx="2" fill="#7FA6DE"/>' +
-        '<rect x="26" y="38" width="6" height="20" rx="2" fill="#5D8BD6"/>' +
-        '<rect x="34" y="45" width="6" height="13" rx="2" fill="#A8C2E8"/>' +
-        '<rect x="42" y="40" width="6" height="18" rx="2" fill="#3F6FCB"/>' +
-        '<circle cx="172" cy="34" r="2" fill="#A9C3E3"/><circle cx="160" cy="24" r="1.4" fill="#C3D7F0"/>',
-      back: '',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-3-13-21-13t-21 13z" fill="#2F2B28"/>' +
-        '<path d="M104 31q4-8 11-6q-4 3-4 7z" fill="#2F2B28"/>',
-      face:
-        '<g fill="none" stroke="#3F4650" stroke-width="1.7">' +
-        '<circle cx="92" cy="58" r="6.6"/><circle cx="108" cy="58" r="6.6"/>' +
-        '<path d="M98.6 58h2.8"/><path d="M85.4 56.5l-4-1.2"/><path d="M114.6 56.5l4-1.2"/></g>',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><rect x="112" y="99" width="30" height="9" rx="2.4" fill="#F7FAFF" stroke="#C3D7F0" stroke-width="1"/>' +
-        '<rect x="115" y="93" width="26" height="8" rx="2.4" fill="#5D8BD6"/>' +
-        '<rect x="117" y="95.6" width="12" height="2" rx="1" fill="#FFFFFF" opacity=".7"/></g>' +
-        '<g><rect x="52" y="101" width="24" height="10" rx="2.4" fill="#EAF2FF" stroke="#C3D7F0" stroke-width="1"/>' +
-        '<path d="M64 101v10" stroke="#C3D7F0" stroke-width="1"/></g>'
+      id: "ddoi", emoji: "💙", name: "또이 성장지원팀", short: "또이", role: "아들 성장",
+      line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
+      pin: { x: 23, y: 36, place: "above" },
+      items: ["학교 준비물 챙기기", "관심 분야 책 한 권 골라 주기"]
     },
     {
-      id: "ddomi", emoji: "💖", name: "또미 케어본부", role: "딸 케어 담당",
-      line: "칭찬 한 스푼, 준비 완료!",
-      tint: "#FFF0F6", deskTop: "#F7CADC", deskFront: "#EDB0C8",
-      shirt: "#EC6FA8", hair: "#5A3B2E", empty: "또미 업무가 아직 없어요",
-      wall:
-        '<path d="M8 34q40 18 84 8" fill="none" stroke="#F5B8D2" stroke-width="1.6"/>' +
-        '<path d="M30 40l1.8 3.8l4 .5l-3 2.9l.8 4.1l-3.6-2l-3.6 2l.8-4.1l-3-2.9l4-.5z" fill="#F9A8D4"/>' +
-        '<path d="M62 45l1.8 3.8l4 .5l-3 2.9l.8 4.1l-3.6-2l-3.6 2l.8-4.1l-3-2.9l4-.5z" fill="#FBCFE8"/>' +
-        '<circle cx="176" cy="26" r="2.2" fill="#F5B8D2"/><circle cx="166" cy="44" r="1.6" fill="#FBCFE8"/>',
-      back: '<rect x="76" y="35" width="48" height="46" rx="23" fill="#5A3B2E"/>',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-5-13-21-13t-21 13z" fill="#5A3B2E"/>' +
-        '<g><path d="M112 30l-9-7v14z" fill="#F472B6"/><path d="M112 30l9-7v14z" fill="#F472B6"/><circle cx="112" cy="30" r="3.4" fill="#DB2777"/></g>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><path d="M137 108l9-13" stroke="#D9A24A" stroke-width="3" stroke-linecap="round"/>' +
-        '<path d="M147 92l1.6 3.4l3.7.5l-2.7 2.6l.7 3.7l-3.3-1.8l-3.3 1.8l.7-3.7l-2.7-2.6l3.7-.5z" fill="#FBBF24"/></g>' +
-        '<path d="M55 96c-2-1.4-3.5.3-2.4 1.8c.6.7 1.5 1.3 2.4 2c.9-.7 1.8-1.3 2.4-2c1.1-1.5-.4-3.2-2.4-1.8z" fill="#F9A8D4"/>'
+      id: "ddomi", emoji: "💖", name: "또미 케어본부", short: "또미", role: "딸 케어",
+      line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
+      pin: { x: 33, y: 36, place: "below" },
+      items: ["학원·방과후 일정 확인"]
     },
     {
-      id: "personal", emoji: "✅", name: "개인 일정 비서실", role: "일정·체크리스트",
-      line: "오늘 할 일, 제가 먼저 세어 뒀어요.",
-      tint: "#E9F7EF", deskTop: "#BCDEC9", deskFront: "#A2CEB4",
-      shirt: "#2D6A4F", hair: "#2F3B33", empty: "오늘 할 일을 적어 보세요",
-      wall:
-        '<circle cx="34" cy="34" r="15" fill="#FFFFFF" stroke="#A2CEB4" stroke-width="2"/>' +
-        '<path d="M34 25v9l6 4" stroke="#2D6A4F" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-        '<rect x="160" y="22" width="24" height="5" rx="2.5" fill="#CDE7D8"/>' +
-        '<rect x="160" y="32" width="16" height="5" rx="2.5" fill="#DCEFE4"/>',
-      back: '<circle cx="100" cy="30" r="8" fill="#2F3B33"/>',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-4-13-21-13t-21 13z" fill="#2F3B33"/>' +
-        '<path d="M106 34q10-2 12 6" fill="none" stroke="#2F3B33" stroke-width="4" stroke-linecap="round"/>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="107" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><rect x="120" y="86" width="26" height="30" rx="3.5" fill="#FFFDF7" stroke="#CFE2D6" stroke-width="1.2"/>' +
-        '<rect x="127" y="83" width="12" height="6" rx="2.5" fill="#8FBB9F"/>' +
-        '<rect x="125" y="94" width="16" height="2.2" rx="1.1" fill="#CFE2D6"/>' +
-        '<rect x="125" y="100" width="13" height="2.2" rx="1.1" fill="#CFE2D6"/>' +
-        '<path d="M125 106l3 3l5-6" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>' +
-        '<g><rect x="50" y="102" width="26" height="9" rx="2.4" fill="#F5F2E8" stroke="#DCD6C4" stroke-width="1"/>' +
-        '<rect x="55" y="105" width="10" height="2" rx="1" fill="#B9B29B"/></g>'
+      id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
+      line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
+      pin: { x: 42, y: 44, place: "right", tx: "-4%" },
+      items: ["이번 주 병원·약국 일정", "꼭 끝내야 할 일 3가지", "가계부 이번 주 정리"]
     },
     {
-      id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", role: "행정지원",
-      line: "서류와 신청, 꼼꼼히 챙길게요.",
-      tint: "#EEF0FB", deskTop: "#CBCFEF", deskFront: "#B2B8E5",
-      shirt: "#5B62C8", hair: "#3B3B4F", empty: "행정·혜택 메모를 적어 보세요",
-      wall:
-        '<rect x="14" y="18" width="38" height="30" rx="5" fill="#FFFFFF" stroke="#C7CBF0" stroke-width="1.4"/>' +
-        '<rect x="17" y="21" width="32" height="24" rx="3" fill="#F6F7FE"/>' +
-        '<circle cx="42" cy="39" r="4" fill="#F2C94C" opacity=".85"/>' +
-        '<rect x="21" y="27" width="24" height="2" rx="1" fill="#C7CBF0"/>' +
-        '<rect x="21" y="32" width="18" height="2" rx="1" fill="#DDE0F7"/>' +
-        '<rect x="164" y="74" width="22" height="40" rx="4" fill="#DFE2F8"/>' +
-        '<rect x="168" y="80" width="14" height="12" rx="2" fill="#C7CBF0"/>' +
-        '<rect x="168" y="96" width="14" height="12" rx="2" fill="#C7CBF0"/>',
-      back: '',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-3-13-21-13t-21 13z" fill="#3B3B4F"/>' +
-        '<path d="M93 40q5 7 3 12" stroke="#2B2B3B" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
-        '<path d="M113 41q4 4 2 9" stroke="#2B2B3B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><path d="M96 84l4 8l-4 6l-4-6z" fill="#F2C94C"/>' +
-        '<rect x="95" y="98" width="10" height="13" rx="2" fill="#F6FAFF" stroke="#C7CBF0" stroke-width="1"/>' +
-        '<path d="M100 102l1 2.4l2.4.3l-1.8 1.7l.5 2.4l-2.1-1.2l-2.1 1.2l.5-2.4l-1.8-1.7l2.4-.3z" fill="#5B62C8"/></g>' +
-        '<g><rect x="136" y="97" width="30" height="8" rx="2" fill="#FFFFFF" stroke="#C7CBF0" stroke-width="1"/>' +
-        '<rect x="136" y="88" width="26" height="8" rx="2" fill="#E4E7FA" stroke="#C7CBF0" stroke-width="1"/>' +
-        '<rect x="140" y="91" width="12" height="2" rx="1" fill="#AEB4DE"/></g>'
+      id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", short: "행정", role: "행정지원",
+      line: "서류와 신청, 꼼꼼히 챙길게요.", color: "#A6B0F0", tint: "#EBEDFC",
+      pin: { x: 17, y: 59, place: "above" },
+      items: ["신청할 혜택·지원금 확인"]
     },
     {
-      id: "future", emoji: "🚀", name: "미래기획실", role: "미래 To-Do",
-      line: "다음 큰 걸음은 어디로 갈까요?",
-      tint: "#F4EEFF", deskTop: "#D8CBF6", deskFront: "#C4B2ED",
-      shirt: "#8B5CF6", hair: "#3A3050", empty: "앞으로 할 일을 적어 보세요",
-      wall:
-        '<path d="M18 96c14-30 30-44 44-48" fill="none" stroke="#D8CBF6" stroke-width="1.6" stroke-dasharray="3 4"/>' +
-        '<g transform="rotate(-18 156 40)"><path d="M156 26c6 6 6 18 0 26c-6-8-6-20 0-26z" fill="#C7B4F2"/>' +
-        '<path d="M150 46l-4 8l6-2z" fill="#A78BFA"/><path d="M162 46l4 8l-6-2z" fill="#A78BFA"/></g>' +
-        '<circle cx="26" cy="30" r="1.8" fill="#C7B4F2"/><circle cx="40" cy="22" r="1.2" fill="#D8CBF6"/>',
-      back: '',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-3-13-21-13t-21 13z" fill="#3A3050"/>' +
-        '<path d="M97 32q6-9 14-5q-6 2-7 7z" fill="#3A3050"/>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><path d="M143 81c4.4 3.4 6.4 8.6 6.4 14.4V107h-12.8V95.4c0-5.8 2-11 6.4-14.4z" fill="#FBF9FF" stroke="#C4B2ED" stroke-width="1.2"/>' +
-        '<circle cx="143" cy="94" r="3.2" fill="#8B5CF6"/>' +
-        '<path d="M136.6 100l-5.4 8.4h5.4zM149.4 100l5.4 8.4h-5.4z" fill="#A78BFA"/>' +
-        '<path d="M139.4 107h7.2l-1.8 4.6h-3.6z" fill="#FBBF24"/>' +
-        '<path d="M141 112.4c.8 1.8 1.6 2.6 2 3c.4-.4 1.2-1.2 2-3z" fill="#FB923C"/></g>' +
-        '<g><path d="M50 107l24-9l-9 13l-4.6-3.2z" fill="#FFFFFF" stroke="#D8CBF6" stroke-width="1"/>' +
-        '<path d="M74 98l-9 13" stroke="#D8CBF6" stroke-width="1"/></g>'
+      id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
+      line: "다음 큰 걸음, 어디로 갈까요?", color: "#C3A9F2", tint: "#F2EBFF",
+      pin: { x: 29, y: 62, place: "below" },
+      items: ["가족 여행 후보지 비교"]
     },
     {
-      id: "etc", emoji: "📌", name: "특수임무·기타팀", role: "기타 메모",
-      line: "잊으면 안 될 건 여기 붙여 둘게요.",
-      tint: "#F1F3F7", deskTop: "#CFD8E3", deskFront: "#B9C5D4",
-      shirt: "#64748B", hair: "#4B4033", empty: "기타 메모를 적어 보세요",
-      wall:
-        '<g transform="rotate(-6 34 36)"><rect x="18" y="20" width="32" height="32" rx="3" fill="#FDE68A"/>' +
-        '<rect x="23" y="28" width="20" height="2" rx="1" fill="#E3B93A"/>' +
-        '<rect x="23" y="34" width="14" height="2" rx="1" fill="#E3B93A"/></g>' +
-        '<g transform="rotate(7 168 34)"><rect x="152" y="16" width="30" height="30" rx="3" fill="#BFDBFE"/>' +
-        '<rect x="157" y="24" width="18" height="2" rx="1" fill="#7FA9D9"/>' +
-        '<rect x="157" y="30" width="11" height="2" rx="1" fill="#7FA9D9"/></g>',
-      back: '',
-      hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-4-13-21-13t-21 13z" fill="#4B4033"/>' +
-        '<path d="M78 49a22 22 0 0 1 44 0v1.5h-44z" fill="#475569"/>' +
-        '<path d="M79 50q-9 0-14 4q7 3 14 1z" fill="#3C4A5C"/>' +
-        '<circle cx="100" cy="31" r="2" fill="#64748B"/>',
-      face: '',
-      arms:
-        '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
-      prop:
-        '<g><circle cx="142" cy="98" r="8" fill="#FDE68A" stroke="#E3B93A" stroke-width="1.4"/>' +
-        '<rect x="139" y="105" width="6" height="5" rx="1.4" fill="#9AA3AD"/>' +
-        '<path d="M142 86v-4M150 91l3-2.6M134 91l-3-2.6" stroke="#E3B93A" stroke-width="1.6" stroke-linecap="round"/></g>' +
-        '<g><rect x="50" y="99" width="22" height="12" rx="2" fill="#FDE68A" transform="rotate(-4 61 105)"/>' +
-        '<rect x="55" y="102" width="12" height="1.8" rx="0.9" fill="#E3B93A" transform="rotate(-4 61 105)"/></g>'
+      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
+      line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
+      pin: { x: 39, y: 56, place: "right" },
+      items: ["집에 사야 할 물건"]
     }
   ];
 
-  function armsSVG(d) {
-    return '<path d="M77 89q-8 6-8 15v4" fill="none" stroke="' + d.shirt + '" stroke-width="10" stroke-linecap="round"/>' +
-      '<path d="M123 89q8 6 8 15v4" fill="none" stroke="' + d.shirt + '" stroke-width="10" stroke-linecap="round"/>' +
-      '<circle cx="68.5" cy="109" r="5.2" fill="#F7C9A9"/>' +
-      '<circle cx="131.5" cy="109" r="5.2" fill="#F7C9A9"/>' +
-      '<path d="M64 104q3 2 4 5M136 104q-3 2-4 5" stroke="#E4AF8C" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>';
-  }
-
-  function officeSVG(d, opts) {
-    opts = opts || {};
-    if (opts.avatar) {
-      return '<svg viewBox="62 20 76 92" role="img" aria-label="' + d.name + ' 담당 캐릭터">' +
-        '<rect x="62" y="20" width="76" height="92" fill="' + d.tint + '"/>' +
-        '<g>' + (d.back || '') +
-        '<rect x="94" y="72" width="12" height="16" rx="5" fill="#EFBB96"/>' +
-        '<path d="M74 86q0-10 9-12h34q9 2 9 12v30a6 6 0 0 1-6 6h-40a6 6 0 0 1-6-6z" fill="' + d.shirt + '"/>' +
-        '<circle cx="100" cy="56" r="21" fill="#F7C9A9"/>' +
-        '<circle cx="80" cy="52" r="4.2" fill="#F7C9A9"/><circle cx="120" cy="52" r="4.2" fill="#F7C9A9"/>' +
-        d.hair +
-        '<ellipse cx="92" cy="58" rx="2.2" ry="2.9" fill="#3A2E2A"/><ellipse cx="108" cy="58" rx="2.2" ry="2.9" fill="#3A2E2A"/>' +
-        '<ellipse cx="85" cy="65" rx="3.6" ry="2.3" fill="#F0967F" opacity=".5"/>' +
-        '<ellipse cx="115" cy="65" rx="3.6" ry="2.3" fill="#F0967F" opacity=".5"/>' +
-        '<path d="M96 66q4 3.6 8 0" stroke="#3A2E2A" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-        d.face + '</g></svg>';
-    }
-    return '<svg viewBox="0 0 200 150" role="img" aria-label="' + d.name + ' 사무실과 담당 캐릭터" preserveAspectRatio="xMidYMid slice">' +
-      '<rect width="200" height="150" fill="' + d.tint + '"/>' +
-      '<rect y="112" width="200" height="38" fill="#000000" opacity="0.035"/>' +
-      d.wall +
-      '<g>' + (d.back || '') +
-      '<rect x="94" y="72" width="12" height="16" rx="5" fill="#EFBB96"/>' +
-      '<path d="M74 86q0-10 9-12h34q9 2 9 12v30a6 6 0 0 1-6 6h-40a6 6 0 0 1-6-6z" fill="' + d.shirt + '"/>' +
-      '<circle cx="100" cy="56" r="21" fill="#F7C9A9"/>' +
-      '<circle cx="80" cy="52" r="4.2" fill="#F7C9A9"/><circle cx="120" cy="52" r="4.2" fill="#F7C9A9"/>' +
-      d.hair +
-      '<ellipse cx="92" cy="58" rx="2.2" ry="2.9" fill="#3A2E2A"/><ellipse cx="108" cy="58" rx="2.2" ry="2.9" fill="#3A2E2A"/>' +
-      '<ellipse cx="85" cy="65" rx="3.6" ry="2.3" fill="#F0967F" opacity=".5"/>' +
-      '<ellipse cx="115" cy="65" rx="3.6" ry="2.3" fill="#F0967F" opacity=".5"/>' +
-      '<path d="M96 66q4 3.6 8 0" stroke="#3A2E2A" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
-      d.face + '</g>' +
-      armsSVG(d) +
-      '<rect x="16" y="110" width="168" height="11" rx="5.5" fill="' + d.deskTop + '"/>' +
-      '<rect x="24" y="119" width="152" height="22" rx="6" fill="' + d.deskFront + '"/>' +
-      '<rect x="34" y="126" width="44" height="5" rx="2.5" fill="#FFFFFF" opacity=".28"/>' +
-      d.prop + '</svg>';
-  }
-
   /* ---------------- 저장소 ---------------- */
-  var STORE_KEY = "familyBoard.v2";
+  var STORE_KEY = "familyOffice.v1";
   var state = load();
   var openId = null;
   var lastDeleted = null;
   var toastTimer = null;
 
+  function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function blank() {
     var items = {};
-    DEPTS.forEach(function (d) { items[d.id] = []; });
-    return { version: 2, items: items };
+    DEPTS.forEach(function (d) {
+      items[d.id] = d.items.map(function (t) { return { id: uid(), text: t, done: false }; });
+    });
+    return { version: 1, items: items };
   }
-  function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-
   function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -829,20 +767,16 @@
       return base;
     } catch (e) { return blank(); }
   }
-
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
     catch (e) { toast("저장 공간이 부족해 저장하지 못했어요."); }
   }
-
   function deptById(id) {
     return DEPTS.filter(function (d) { return d.id === id; })[0];
   }
-
   function pending(id) {
     return state.items[id].filter(function (i) { return !i.done; }).length;
   }
-
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -850,54 +784,100 @@
     return n;
   }
 
-  /* ---------------- 홈 ---------------- */
-  function renderSummary() {
-    var total = 0, left = 0;
-    DEPTS.forEach(function (d) {
-      total += state.items[d.id].length;
-      left += pending(d.id);
-    });
-    var box = document.getElementById("summary");
+  /* ---------------- 핀 ---------------- */
+  function renderPins() {
+    var box = document.getElementById("pins");
     box.innerHTML = "";
-    var p1 = el("span", "pill", "대기 업무 ");
-    p1.appendChild(el("b", null, String(left)));
-    p1.appendChild(document.createTextNode("건"));
-    var p2 = el("span", "pill", "완료 " + (total - left) + "건");
-    box.appendChild(p1);
-    box.appendChild(p2);
-    box.appendChild(el("span", null, left === 0 ? "모두 정리됐어요. 여유로운 하루!" : "부서를 눌러 바로 확인하세요."));
-  }
+    DEPTS.forEach(function (d) {
+      var b = el("button", "pin");
+      b.type = "button";
+      b.style.left = d.pin.x + "%";
+      b.style.top = d.pin.y + "%";
+      var tx = "-50%", ty = "-50%";
+      if (d.pin.place === "above") ty = "-135%";
+      else if (d.pin.place === "below") ty = "25%";
+      else if (d.pin.place === "right") tx = "-10%";
+      if (d.pin.tx) tx = d.pin.tx;
+      if (d.pin.ty) ty = d.pin.ty;
+      b.style.setProperty("--tx", tx);
+      b.style.setProperty("--ty", ty);
+      b.style.transform = "translate(" + tx + ", " + ty + ")";
 
-  function renderTown() {
-    var town = document.getElementById("town");
-    town.innerHTML = "";
-    DEPTS.forEach(function (d, idx) {
-      var btn = el("button", "office");
-      btn.type = "button";
-      btn.setAttribute("aria-label", d.name + " 열기, 대기 업무 " + pending(d.id) + "건");
+      var dot = el("span", "dot");
+      dot.style.background = d.color;
+      b.appendChild(dot);
 
-      var scene = el("div", "scene");
-      scene.innerHTML = officeSVG(d);
-
-      var no = el("span", "floor-no");
-      no.innerHTML = '<span aria-hidden="true">' + d.emoji + "</span>" + (idx + 1);
-      scene.appendChild(no);
+      b.appendChild(el("span", "short", d.short));
+      b.appendChild(el("span", "full", d.name));
 
       var p = pending(d.id);
-      var badge = el("span", "dept-badge" + (p > 0 ? " busy" : " done"), p > 0 ? p + "건" : "0");
-      scene.appendChild(badge);
-      btn.appendChild(scene);
+      var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
+      b.appendChild(cnt);
 
-      var plate = el("div", "plate");
-      var name = el("div", "dept-name");
-      name.appendChild(el("span", "emoji", d.emoji));
-      name.appendChild(el("span", "txt", d.name));
-      plate.appendChild(name);
-      plate.appendChild(el("div", "bubble", d.line));
-      btn.appendChild(plate);
+      b.setAttribute("aria-label", d.name + " 업무 회의실 열기, 대기 " + p + "건");
+      b.addEventListener("click", function () { openSheet(d.id); });
+      box.appendChild(b);
+    });
+  }
 
-      btn.addEventListener("click", function () { openSheet(d.id); });
-      town.appendChild(btn);
+  function refreshCounts() {
+    var pins = document.querySelectorAll(".pin");
+    for (var i = 0; i < pins.length; i++) {
+      var id = DEPTS[i].id;
+      var p = pending(id);
+      var cnt = pins[i].querySelector(".cnt");
+      cnt.textContent = p > 0 ? String(p) : "0";
+      cnt.className = "cnt" + (p === 0 ? " zero" : "");
+      pins[i].setAttribute("aria-label", DEPTS[i].name + " 업무 회의실 열기, 대기 " + p + "건");
+    }
+    var rows = document.querySelectorAll(".dept");
+    for (var j = 0; j < rows.length; j++) {
+      var id2 = rows[j].getAttribute("data-id");
+      var p2 = pending(id2);
+      var c2 = rows[j].querySelector(".dcnt");
+      c2.textContent = p2 > 0 ? String(p2) : "0";
+      c2.className = "dcnt" + (p2 === 0 ? " zero" : "");
+    }
+  }
+
+  function renderStatus() {
+    var left = 0, done = 0;
+    DEPTS.forEach(function (d) {
+      state.items[d.id].forEach(function (it) { if (it.done) done++; else left++; });
+    });
+    document.getElementById("st-left").textContent = String(left);
+    document.getElementById("st-done").textContent = String(done);
+  }
+
+  /* ---------------- 하단 리스트 ---------------- */
+  function renderList() {
+    var box = document.getElementById("dept-list");
+    box.innerHTML = "";
+    DEPTS.forEach(function (d) {
+      var b = el("button", "dept");
+      b.type = "button";
+      b.setAttribute("data-id", d.id);
+
+      var ic = el("span", "ic", d.emoji);
+      ic.style.setProperty("--tint", d.tint);
+
+      var info = el("span", "dinfo");
+      var name = el("span", "dname");
+      name.appendChild(el("span", null, d.name));
+      name.appendChild(el("span", "role", d.role));
+      info.appendChild(name);
+      info.appendChild(el("span", "dline", d.line));
+
+      var p = pending(d.id);
+      var cnt = el("span", "dcnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
+      var chev = el("span", "chev", "›");
+
+      b.appendChild(ic);
+      b.appendChild(info);
+      b.appendChild(cnt);
+      b.appendChild(chev);
+      b.addEventListener("click", function () { openSheet(d.id); });
+      box.appendChild(b);
     });
   }
 
@@ -909,12 +889,14 @@
   function openSheet(id) {
     openId = id;
     var d = deptById(id);
-    document.getElementById("sheet-avatar").innerHTML = officeSVG(d, { avatar: true });
-    var titleBox = document.getElementById("sheet-name");
-    titleBox.innerHTML = "";
-    titleBox.appendChild(el("span", null, d.emoji));
-    titleBox.appendChild(el("span", null, d.name));
-    document.getElementById("sheet-desc").textContent = d.role + " · " + pending(id) + "건 대기";
+    var av = document.getElementById("sheet-avatar");
+    av.textContent = d.emoji;
+    av.style.setProperty("--tint", d.tint);
+    var t = document.getElementById("sheet-name");
+    t.innerHTML = "";
+    t.appendChild(el("span", null, d.name));
+    var p = pending(id);
+    document.getElementById("sheet-desc").textContent = d.line + " · 대기 " + p + "건";
     renderItems();
     document.getElementById("add-input").placeholder = d.name + "에 새 업무";
     sheet.classList.add("show");
@@ -928,24 +910,22 @@
     backdrop.classList.remove("show");
     document.body.classList.remove("locked");
     openId = null;
-    renderTown();
-    renderSummary();
   }
 
-  function refreshHeaderCount() {
+  function refreshSheetDesc() {
     if (!openId) return;
     var d = deptById(openId);
-    document.getElementById("sheet-desc").textContent = d.role + " · " + pending(openId) + "건 대기";
+    document.getElementById("sheet-desc").textContent = d.line + " · 대기 " + pending(openId) + "건";
   }
 
   function renderItems() {
     if (!openId) return;
     body.innerHTML = "";
     var items = state.items[openId];
+    var d = deptById(openId);
     if (items.length === 0) {
       var e = el("div", "empty-state");
-      var d = deptById(openId);
-      e.innerHTML = '<span class="big">' + d.emoji + "</span>" + d.empty + "<br>아래에서 첫 업무를 추가해 보세요.";
+      e.innerHTML = '<span class="big">' + d.emoji + "</span>아직 맡겨 둔 업무가 없어요.<br>아래에서 첫 업무를 추가해 보세요.";
       body.appendChild(e);
       return;
     }
@@ -961,8 +941,9 @@
         it.done = !it.done;
         save();
         renderItems();
-        refreshHeaderCount();
-        renderSummary();
+        refreshSheetDesc();
+        renderStatus();
+        refreshCounts();
       });
 
       var text = el("button", "text", it.text);
@@ -1016,16 +997,18 @@
     save();
     lastDeleted = { deptId: deptId, idx: idx, item: item };
     renderItems();
-    refreshHeaderCount();
-    renderSummary();
+    refreshSheetDesc();
+    renderStatus();
+    refreshCounts();
     toast("삭제했어요.", "되돌리기", function () {
       if (!lastDeleted) return;
       state.items[lastDeleted.deptId].splice(lastDeleted.idx, 0, lastDeleted.item);
       lastDeleted = null;
       save();
       renderItems();
-      refreshHeaderCount();
-      renderSummary();
+      refreshSheetDesc();
+      renderStatus();
+      refreshCounts();
     });
   }
 
@@ -1054,8 +1037,9 @@
     save();
     input.value = "";
     renderItems();
-    refreshHeaderCount();
-    renderSummary();
+    refreshSheetDesc();
+    renderStatus();
+    refreshCounts();
     input.focus();
   });
 
@@ -1101,9 +1085,9 @@
         });
         state = next;
         save();
-        renderTown();
-        renderSummary();
-        if (openId) { renderItems(); refreshHeaderCount(); }
+        renderStatus();
+        refreshCounts();
+        if (openId) { renderItems(); refreshSheetDesc(); }
         toast("백업을 불러왔어요.");
       } catch (e) { toast("백업 파일을 읽지 못했어요."); }
     };
@@ -1150,14 +1134,15 @@
     });
   }
 
-  var days = ["일", "월", "화", "수", "목", "금", "토"];
   var now = new Date();
+  var dnames = ["일", "월", "화", "수", "목", "금", "토"];
   document.getElementById("today-sub").textContent =
     now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." +
-    String(now.getDate()).padStart(2, "0") + " (" + days[now.getDay()] + ") · 부서를 눌러 업무를 열어 보세요";
+    String(now.getDate()).padStart(2, "0") + " (" + dnames[now.getDay()] + ") · 일곱 부서가 오늘을 함께 굴러갑니다";
 
-  renderTown();
-  renderSummary();
+  renderPins();
+  renderList();
+  renderStatus();
 })();
 </script>
 </body>
