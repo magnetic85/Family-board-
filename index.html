@@ -172,7 +172,7 @@
     z-index: 3;
     display: inline-flex;
     align-items: center;
-    gap: clamp(2.5px, 0.7cqw, 4.5px);
+    gap: clamp(2px, 0.6cqw, 4px);
     padding: clamp(1.5px, 0.85cqw, 4px) clamp(2px, 0.5cqw, 5px) clamp(1.5px, 0.85cqw, 4px) clamp(3px, 0.85cqw, 6px);
     border-radius: 999px;
     background: var(--glass);
@@ -181,7 +181,7 @@
     border: 1px solid var(--glass-line);
     box-shadow: 0 3px 10px rgba(22, 44, 88, 0.24);
     font-family: inherit;
-    font-size: clamp(8.5px, 2.9cqw, 13px);
+    font-size: clamp(8.5px, 2.75cqw, 12.5px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -191,20 +191,20 @@
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
   }
   .pin .dot {
-    width: clamp(6px, 2.4cqw, 10px); height: clamp(6px, 2.4cqw, 10px);
+    width: clamp(6px, 2.3cqw, 9.5px); height: clamp(6px, 2.3cqw, 9.5px);
     border-radius: 50%;
     flex: 0 0 auto;
     box-shadow: inset 0 0 0 0.25cqw rgba(255, 255, 255, 0.5);
   }
   .pin .cnt {
-    min-width: clamp(12px, 3.4cqw, 17px);
-    height: clamp(12px, 3.6cqw, 17px);
-    padding: 0 clamp(2px, 0.6cqw, 4px);
+    min-width: clamp(11px, 3.2cqw, 16px);
+    height: clamp(12px, 3.4cqw, 16px);
+    padding: 0 clamp(1.5px, 0.5cqw, 4px);
     border-radius: 999px;
     background: #2563EB;
     color: #fff;
-    font-size: clamp(8.5px, 2.3cqw, 10.5px);
-    line-height: clamp(12px, 3.6cqw, 17px);
+    font-size: clamp(8px, 2.2cqw, 10px);
+    line-height: clamp(12px, 3.4cqw, 16px);
     text-align: center;
     font-weight: 800;
     flex: 0 0 auto;
@@ -787,7 +787,7 @@
     {
       id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
-      pin: { x: 14.5, y: 57, place: "c" },
+      pin: { x: 12, y: 57, place: "c" },
       items: ["이번 주 병원·약국 일정", "꼭 끝내야 할 일 3가지", "가계부 이번 주 정리"]
     },
     {
@@ -805,7 +805,7 @@
     {
       id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
       line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
-      pin: { x: 60, y: 45, place: "c" },
+      pin: { x: 61, y: 45, place: "c" },
       items: ["집에 사야 할 물건"]
     }
   ];
@@ -813,7 +813,7 @@
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
     line: "일곱 부서의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
-    pin: { x: 79, y: 47, place: "c" }
+    pin: { x: 80, y: 47, place: "c" }
   };
 
   /* ---------------- 저장소 ---------------- */
