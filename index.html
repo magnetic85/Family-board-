@@ -522,7 +522,7 @@
   <main class="town" id="town"></main>
 
   <footer class="foot">
-    <div>부서를 눌러 업무를 확인·추가하세요. 내용은 이 기기 브라우저에만 저장됩니다.</div>
+    <div>부서를 눌러 업무를 확인·추가하세요. 내용은 이 기기 브라우저에만 저장됩니다.<br>홈 화면 앱으로 쓰려면 브라우저 메뉴에서 ‘홈 화면에 추가’를 누르세요.</div>
     <div class="tools">
       <button class="ghost" id="export-btn" type="button">백업 저장</button>
       <button class="ghost" id="import-btn" type="button">백업 불러오기</button>
@@ -563,7 +563,7 @@
   var DEPTS = [
     {
       id: "ddang", emoji: "💛", name: "땡이 전담실", role: "와이프 케어",
-      line: "오늘도 수고 많았어요, 따뜻한 한 잔 어때요?",
+      line: "따뜻한 한 잔, 준비해 뒀어요.",
       tint: "#FDF3E1", deskTop: "#EBCB92", deskFront: "#DEB776",
       shirt: "#E9A23B", hair: "#4B3629", empty: "땡이 관련 메모가 아직 없어요",
       wall:
@@ -575,7 +575,7 @@
       back: '<rect x="76" y="35" width="48" height="44" rx="23" fill="#4B3629"/>',
       hair:
         '<path d="M79 52a21 21 0 0 1 42 0q-5-13-21-13t-21 13z" fill="#4B3629"/>' +
-        '<path d="M116 38q6-3 9 2" fill="none" stroke="#4B3629" stroke-width="4" stroke-linecap="round"/>',
+        '<circle cx="85" cy="43" r="2.8" fill="#F2C94C"/>',
       face: '',
       arms:
         '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
@@ -616,7 +616,7 @@
     },
     {
       id: "ddomi", emoji: "💖", name: "또미 케어본부", role: "딸 케어 담당",
-      line: "오늘도 반짝반짝! 칭찬 한 스푼 준비했어요.",
+      line: "칭찬 한 스푼, 준비 완료!",
       tint: "#FFF0F6", deskTop: "#F7CADC", deskFront: "#EDB0C8",
       shirt: "#EC6FA8", hair: "#5A3B2E", empty: "또미 업무가 아직 없어요",
       wall:
@@ -664,12 +664,13 @@
     },
     {
       id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", role: "행정지원",
-      line: "서류와 신청, 제가 꼼꼼히 챙길게요.",
+      line: "서류와 신청, 꼼꼼히 챙길게요.",
       tint: "#EEF0FB", deskTop: "#CBCFEF", deskFront: "#B2B8E5",
       shirt: "#5B62C8", hair: "#3B3B4F", empty: "행정·혜택 메모를 적어 보세요",
       wall:
-        '<rect x="14" y="18" width="38" height="30" rx="5" fill="#FFFFFF"/>' +
+        '<rect x="14" y="18" width="38" height="30" rx="5" fill="#FFFFFF" stroke="#C7CBF0" stroke-width="1.4"/>' +
         '<rect x="17" y="21" width="32" height="24" rx="3" fill="#F6F7FE"/>' +
+        '<circle cx="42" cy="39" r="4" fill="#F2C94C" opacity=".85"/>' +
         '<rect x="21" y="27" width="24" height="2" rx="1" fill="#C7CBF0"/>' +
         '<rect x="21" y="32" width="18" height="2" rx="1" fill="#DDE0F7"/>' +
         '<rect x="164" y="74" width="22" height="40" rx="4" fill="#DFE2F8"/>' +
@@ -677,7 +678,9 @@
         '<rect x="168" y="96" width="14" height="12" rx="2" fill="#C7CBF0"/>',
       back: '',
       hair:
-        '<path d="M79 52a21 21 0 0 1 42 0q-2-14-14-13q-9 1-13 6q-6-1-9 4q-4 1-6 3z" fill="#3B3B4F"/>',
+        '<path d="M79 52a21 21 0 0 1 42 0q-3-13-21-13t-21 13z" fill="#3B3B4F"/>' +
+        '<path d="M93 40q5 7 3 12" stroke="#2B2B3B" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
+        '<path d="M113 41q4 4 2 9" stroke="#2B2B3B" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".8"/>',
       face: '',
       arms:
         '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
@@ -707,16 +710,17 @@
       arms:
         '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
       prop:
-        '<g><path d="M136 110c0-2 1.6-3 3.4-3s3.4 1 3.4 3z" fill="#FB923C"/>' +
-        '<path d="M139.4 108c0-9 1.6-14 3-14s3 5 3 14" fill="#F4F1FE" stroke="#C4B2ED" stroke-width="1"/>' +
-        '<circle cx="143" cy="101" r="2.4" fill="#8B5CF6"/>' +
-        '<path d="M142 94l-1.6-6l4 2z" fill="#A78BFA"/></g>' +
-        '<g><rect x="52" y="103" width="24" height="8" rx="2" fill="#F7F4FF" stroke="#D8CBF6" stroke-width="1"/>' +
-        '<path d="M76 107l6-4v8z" fill="#C7B4F2"/></g>'
+        '<g><path d="M143 81c4.4 3.4 6.4 8.6 6.4 14.4V107h-12.8V95.4c0-5.8 2-11 6.4-14.4z" fill="#FBF9FF" stroke="#C4B2ED" stroke-width="1.2"/>' +
+        '<circle cx="143" cy="94" r="3.2" fill="#8B5CF6"/>' +
+        '<path d="M136.6 100l-5.4 8.4h5.4zM149.4 100l5.4 8.4h-5.4z" fill="#A78BFA"/>' +
+        '<path d="M139.4 107h7.2l-1.8 4.6h-3.6z" fill="#FBBF24"/>' +
+        '<path d="M141 112.4c.8 1.8 1.6 2.6 2 3c.4-.4 1.2-1.2 2-3z" fill="#FB923C"/></g>' +
+        '<g><path d="M50 107l24-9l-9 13l-4.6-3.2z" fill="#FFFFFF" stroke="#D8CBF6" stroke-width="1"/>' +
+        '<path d="M74 98l-9 13" stroke="#D8CBF6" stroke-width="1"/></g>'
     },
     {
       id: "etc", emoji: "📌", name: "특수임무·기타팀", role: "기타 메모",
-      line: "잊으면 안 될 건 제가 여기 붙여 둘게요.",
+      line: "잊으면 안 될 건 여기 붙여 둘게요.",
       tint: "#F1F3F7", deskTop: "#CFD8E3", deskFront: "#B9C5D4",
       shirt: "#64748B", hair: "#4B4033", empty: "기타 메모를 적어 보세요",
       wall:
@@ -729,9 +733,9 @@
       back: '',
       hair:
         '<path d="M79 52a21 21 0 0 1 42 0q-4-13-21-13t-21 13z" fill="#4B4033"/>' +
-        '<path d="M76 48q3-15 24-15t24 15q-12-6-24-6t-24 6z" fill="#475569"/>' +
-        '<path d="M74 48q14 4 52 0v-3q-26-6-52 0z" fill="#3C4A5C"/>' +
-        '<path d="M122 46q10-1 14-5q-2 6-12 8z" fill="#3C4A5C"/>',
+        '<path d="M78 49a22 22 0 0 1 44 0v1.5h-44z" fill="#475569"/>' +
+        '<path d="M79 50q-9 0-14 4q7 3 14 1z" fill="#3C4A5C"/>' +
+        '<circle cx="100" cy="31" r="2" fill="#64748B"/>',
       face: '',
       arms:
         '<circle cx="71" cy="108" r="5.6" fill="#F7C9A9"/><circle cx="129" cy="108" r="5.6" fill="#F7C9A9"/>',
@@ -743,6 +747,14 @@
         '<rect x="55" y="102" width="12" height="1.8" rx="0.9" fill="#E3B93A" transform="rotate(-4 61 105)"/></g>'
     }
   ];
+
+  function armsSVG(d) {
+    return '<path d="M77 89q-8 6-8 15v4" fill="none" stroke="' + d.shirt + '" stroke-width="10" stroke-linecap="round"/>' +
+      '<path d="M123 89q8 6 8 15v4" fill="none" stroke="' + d.shirt + '" stroke-width="10" stroke-linecap="round"/>' +
+      '<circle cx="68.5" cy="109" r="5.2" fill="#F7C9A9"/>' +
+      '<circle cx="131.5" cy="109" r="5.2" fill="#F7C9A9"/>' +
+      '<path d="M64 104q3 2 4 5M136 104q-3 2-4 5" stroke="#E4AF8C" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".7"/>';
+  }
 
   function officeSVG(d, opts) {
     opts = opts || {};
@@ -776,7 +788,7 @@
       '<ellipse cx="115" cy="65" rx="3.6" ry="2.3" fill="#F0967F" opacity=".5"/>' +
       '<path d="M96 66q4 3.6 8 0" stroke="#3A2E2A" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
       d.face + '</g>' +
-      d.arms +
+      armsSVG(d) +
       '<rect x="16" y="110" width="168" height="11" rx="5.5" fill="' + d.deskTop + '"/>' +
       '<rect x="24" y="119" width="152" height="22" rx="6" fill="' + d.deskFront + '"/>' +
       '<rect x="34" y="126" width="44" height="5" rx="2.5" fill="#FFFFFF" opacity=".28"/>' +
