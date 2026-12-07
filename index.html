@@ -181,7 +181,7 @@
     border: 1px solid var(--glass-line);
     box-shadow: 0 3px 10px rgba(22, 44, 88, 0.24);
     font-family: inherit;
-    font-size: clamp(8.5px, 2.75cqw, 12.5px);
+    font-size: clamp(8.5px, 2.75cqw, 13px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
@@ -382,13 +382,20 @@
     border-radius: 20px 20px 0 0;
     box-shadow: var(--shadow-lg);
     transform: translateY(103%);
-    transition: transform .24s cubic-bezier(.2, .8, .3, 1);
+    transition: transform .24s cubic-bezier(.2, .8, .3, 1), visibility 0s linear .24s;
+    visibility: hidden;
+    pointer-events: none;
     max-height: 86vh;
     display: flex;
     flex-direction: column;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .sheet.show { transform: translateY(0); }
+  .sheet.show {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .24s cubic-bezier(.2, .8, .3, 1);
+  }
   @media (min-width: 700px) {
     .sheet {
       left: 50%;
@@ -399,9 +406,9 @@
       border-radius: 20px;
       transform: translate(-50%, -46%) scale(.97);
       opacity: 0;
-      transition: transform .2s ease, opacity .2s ease;
+      transition: transform .2s ease, opacity .2s ease, visibility 0s linear .2s;
     }
-    .sheet.show { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    .sheet.show { transform: translate(-50%, -50%) scale(1); opacity: 1; transition: transform .2s ease, opacity .2s ease; }
   }
 
   .handle {
