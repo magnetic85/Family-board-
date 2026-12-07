@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리 집 비서 본부</title>
-<meta name="description" content="일곱 부서가 각자의 방에서 오늘의 가족 업무를 맡은 나만의 3D 오피스 본부">
+<meta name="description" content="일곱 부서가 각자의 방에서 오늘의 가족 업무를 맡고, 대회의실에서 한자리에 모으는 나만의 3D 오피스 본부">
 <meta name="theme-color" content="#F4F8FE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -210,6 +210,12 @@
     flex: 0 0 auto;
   }
   .pin .cnt.zero { background: #9AAEC7; }
+  .pin.meeting {
+    background: rgba(240, 247, 255, 0.9);
+    border-color: rgba(87, 141, 232, 0.55);
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.3);
+  }
+  .pin.meeting .cnt { background: #0F4FB8; }
   @media (hover: hover) {
     .pin:hover { transform: translate(var(--tx), var(--ty)) translateY(-2px); box-shadow: 0 0.8cqw 1.8cqw rgba(22, 44, 88, 0.3); }
   }
@@ -542,6 +548,81 @@
     padding: 10px 14px 12px;
     background: var(--bg);
   }
+  .sheet-foot.hide { display: none; }
+
+  /* 대회의실(전체 통합) */
+  .mtg-group {
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+  }
+  .mtg-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 2px 2px 7px;
+  }
+  .mtg-head .em { font-size: 16px; line-height: 1; }
+  .mtg-head .nm {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mtg-head .ct {
+    flex: 0 0 auto;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #2563EB;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 19px;
+    text-align: center;
+  }
+  .mtg-head .ct.zero { background: var(--surface-soft); color: var(--ink-muted); }
+  .mtg-head .go {
+    margin-left: auto;
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mtg-head .go:hover { border-color: #BBD4F6; color: var(--accent); }
+  .mtg-empty {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 2px 4px 8px;
+  }
+  .mtg-group .item { margin-bottom: 6px; }
+  .mtg-group .text { cursor: default; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    border-radius: 9px;
+    padding: 6px 10px;
+    margin-bottom: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .back-link:hover { border-color: #BBD4F6; color: var(--accent); }
+  .dept.mtg-card { border-color: #BFD9FF; }
   .add-row { display: flex; gap: 6px; }
   .add-row input {
     flex: 1 1 auto;
@@ -632,10 +713,10 @@
   <section class="hero" id="hero" aria-label="3D 오피스 본부">
     <picture>
       <source srcset="./office-bg.webp" type="image/webp">
-      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스에서 일곱 캐릭터가 각자 방에서 업무하는 모습" fetchpriority="high" decoding="async">
+      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스에서 일곱 캐릭터가 각자 방에서 업무하고, 오른쪽 유리 대회의실에 긴 회의 테이블이 놓인 모습" fetchpriority="high" decoding="async">
     </picture>
     <div id="pins"></div>
-    <div class="hero-hint">👆 부서 핀을 누르면 업무 회의실이 열립니다</div>
+    <div class="hero-hint">👆 핀을 누르면 부서별 · 전체 통합 회의실이 열립니다</div>
   </section>
 
   <section class="now">
@@ -688,51 +769,59 @@
     {
       id: "ddang", emoji: "💛", name: "땡이 전담실", short: "땡이", role: "와이프 케어",
       line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
-      pin: { x: 22, y: 23, place: "c" },
+      pin: { x: 19, y: 34, place: "c" },
       items: ["좋아하는 간식 채워 두기", "기념일 챙길 목록 정리"]
     },
     {
       id: "ddoi", emoji: "💙", name: "또이 성장지원팀", short: "또이", role: "아들 성장",
       line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
-      pin: { x: 48, y: 19, place: "c" },
+      pin: { x: 34, y: 29, place: "c" },
       items: ["학교 준비물 챙기기", "관심 분야 책 한 권 골라 주기"]
     },
     {
       id: "ddomi", emoji: "💖", name: "또미 케어본부", short: "또미", role: "딸 케어",
       line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
-      pin: { x: 74, y: 15, place: "c" },
+      pin: { x: 49, y: 25, place: "c" },
       items: ["학원·방과후 일정 확인"]
     },
     {
       id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
-      pin: { x: 17, y: 60, place: "c" },
+      pin: { x: 16, y: 57, place: "c" },
       items: ["이번 주 병원·약국 일정", "꼭 끝내야 할 일 3가지", "가계부 이번 주 정리"]
     },
     {
       id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", short: "행정", role: "행정지원",
       line: "서류와 신청, 꼼꼼히 챙길게요.", color: "#A6B0F0", tint: "#EBEDFC",
-      pin: { x: 39, y: 56, place: "c" },
+      pin: { x: 30, y: 53, place: "c" },
       items: ["신청할 혜택·지원금 확인"]
     },
     {
       id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
       line: "다음 큰 걸음, 어디로 갈까요?", color: "#C3A9F2", tint: "#F2EBFF",
-      pin: { x: 62, y: 51, place: "c" },
+      pin: { x: 44, y: 49, place: "c" },
       items: ["가족 여행 후보지 비교"]
     },
     {
       id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
       line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
-      pin: { x: 85, y: 46, place: "c" },
+      pin: { x: 58, y: 45, place: "c" },
       items: ["집에 사야 할 물건"]
     }
   ];
+
+  var MEETING = {
+    id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
+    line: "일곱 부서의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
+    pin: { x: 78, y: 47, place: "c" }
+  };
 
   /* ---------------- 저장소 ---------------- */
   var STORE_KEY = "familyOffice.v1";
   var state = load();
   var openId = null;
+  var viewMode = "dept";   // "dept" | "meeting"
+  var fromMeeting = false;
   var lastDeleted = null;
   var toastTimer = null;
 
@@ -774,6 +863,11 @@
   function pending(id) {
     return state.items[id].filter(function (i) { return !i.done; }).length;
   }
+  function totalPending() {
+    var n = 0;
+    DEPTS.forEach(function (d) { n += pending(d.id); });
+    return n;
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -785,51 +879,64 @@
   function renderPins() {
     var box = document.getElementById("pins");
     box.innerHTML = "";
-    DEPTS.forEach(function (d) {
-      var b = el("button", "pin");
-      b.type = "button";
-      b.style.left = d.pin.x + "%";
-      b.style.top = d.pin.y + "%";
-      var tx = "-50%", ty = "-50%";
-      if (d.pin.place === "above") ty = "-135%";
-      else if (d.pin.place === "below") ty = "25%";
-      else if (d.pin.place === "right") tx = "-10%";
-      if (d.pin.tx) tx = d.pin.tx;
-      if (d.pin.ty) ty = d.pin.ty;
-      b.style.setProperty("--tx", tx);
-      b.style.setProperty("--ty", ty);
-      b.style.transform = "translate(" + tx + ", " + ty + ")";
+    DEPTS.forEach(function (d) { box.appendChild(makePin(d, d.pin, false)); });
+    box.appendChild(makePin(MEETING, MEETING.pin, true));
+  }
 
-      var dot = el("span", "dot");
-      dot.style.background = d.color;
-      b.appendChild(dot);
+  function makePin(d, pin, isMeeting) {
+    var b = el("button", "pin" + (isMeeting ? " meeting" : ""));
+    b.type = "button";
+    b.setAttribute("data-dept", d.id);
+    b.style.left = pin.x + "%";
+    b.style.top = pin.y + "%";
+    var tx = "-50%", ty = "-50%";
+    if (pin.place === "above") ty = "-135%";
+    else if (pin.place === "below") ty = "25%";
+    else if (pin.place === "right") tx = "-10%";
+    if (pin.tx) tx = pin.tx;
+    if (pin.ty) ty = pin.ty;
+    b.style.setProperty("--tx", tx);
+    b.style.setProperty("--ty", ty);
+    b.style.transform = "translate(" + tx + ", " + ty + ")";
 
-      b.appendChild(el("span", "short", d.short));
+    var dot = el("span", "dot");
+    dot.style.background = d.color;
+    b.appendChild(dot);
 
-      var p = pending(d.id);
-      var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
-      b.appendChild(cnt);
+    b.appendChild(el("span", "short", d.short));
 
-      b.setAttribute("aria-label", d.name + " 업무 회의실 열기, 대기 " + p + "건");
-      b.addEventListener("click", function () { openSheet(d.id); });
-      box.appendChild(b);
+    var p = isMeeting ? totalPending() : pending(d.id);
+    var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
+    b.appendChild(cnt);
+
+    b.setAttribute("aria-label", pinLabel(d, isMeeting, p));
+    b.addEventListener("click", function () {
+      if (isMeeting) openMeeting(); else openSheet(d.id, false);
     });
+    return b;
+  }
+
+  function pinLabel(d, isMeeting, p) {
+    return isMeeting
+      ? "대회의실 열기, 일곱 부서 대기 " + p + "건"
+      : d.name + " 업무 회의실 열기, 대기 " + p + "건";
   }
 
   function refreshCounts() {
     var pins = document.querySelectorAll(".pin");
     for (var i = 0; i < pins.length; i++) {
-      var id = DEPTS[i].id;
-      var p = pending(id);
+      var pid = pins[i].getAttribute("data-dept");
+      var isM = pid === MEETING.id;
+      var p = isM ? totalPending() : pending(pid);
       var cnt = pins[i].querySelector(".cnt");
       cnt.textContent = p > 0 ? String(p) : "0";
       cnt.className = "cnt" + (p === 0 ? " zero" : "");
-      pins[i].setAttribute("aria-label", DEPTS[i].name + " 업무 회의실 열기, 대기 " + p + "건");
+      pins[i].setAttribute("aria-label", pinLabel(isM ? MEETING : deptById(pid), isM, p));
     }
     var rows = document.querySelectorAll(".dept");
     for (var j = 0; j < rows.length; j++) {
       var id2 = rows[j].getAttribute("data-id");
-      var p2 = pending(id2);
+      var p2 = id2 === MEETING.id ? totalPending() : pending(id2);
       var c2 = rows[j].querySelector(".dcnt");
       c2.textContent = p2 > 0 ? String(p2) : "0";
       c2.className = "dcnt" + (p2 === 0 ? " zero" : "");
@@ -849,6 +956,7 @@
   function renderList() {
     var box = document.getElementById("dept-list");
     box.innerHTML = "";
+    box.appendChild(makeMeetingCard());
     DEPTS.forEach(function (d) {
       var b = el("button", "dept");
       b.type = "button";
@@ -872,9 +980,35 @@
       b.appendChild(info);
       b.appendChild(cnt);
       b.appendChild(chev);
-      b.addEventListener("click", function () { openSheet(d.id); });
+      b.addEventListener("click", function () { openSheet(d.id, false); });
       box.appendChild(b);
     });
+  }
+
+  function makeMeetingCard() {
+    var b = el("button", "dept mtg-card");
+    b.type = "button";
+    b.setAttribute("data-id", MEETING.id);
+
+    var ic = el("span", "ic", MEETING.emoji);
+    ic.style.setProperty("--tint", MEETING.tint);
+
+    var info = el("span", "dinfo");
+    var name = el("span", "dname");
+    name.appendChild(el("span", null, MEETING.name));
+    name.appendChild(el("span", "role", MEETING.role));
+    info.appendChild(name);
+    info.appendChild(el("span", "dline", MEETING.line));
+
+    var p = totalPending();
+    var cnt = el("span", "dcnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
+
+    b.appendChild(ic);
+    b.appendChild(info);
+    b.appendChild(cnt);
+    b.appendChild(el("span", "chev", "›"));
+    b.addEventListener("click", openMeeting);
+    return b;
   }
 
   /* ---------------- 드로어 ---------------- */
@@ -882,8 +1016,10 @@
   var backdrop = document.getElementById("backdrop");
   var body = document.getElementById("sheet-body");
 
-  function openSheet(id) {
+  function openSheet(id, fromMtg) {
+    viewMode = "dept";
     openId = id;
+    fromMeeting = !!fromMtg;
     var d = deptById(id);
     var av = document.getElementById("sheet-avatar");
     av.textContent = d.emoji;
@@ -891,27 +1027,65 @@
     var t = document.getElementById("sheet-name");
     t.innerHTML = "";
     t.appendChild(el("span", null, d.name));
-    var p = pending(id);
-    document.getElementById("sheet-desc").textContent = d.line + " · 대기 " + p + "건";
+    refreshSheetDesc();
+    document.querySelector(".sheet-foot").classList.remove("hide");
     renderItems();
     document.getElementById("add-input").placeholder = d.name + "에 새 업무";
     sheet.classList.add("show");
     backdrop.classList.add("show");
     document.body.classList.add("locked");
+    body.scrollTop = 0;
     setTimeout(function () { document.getElementById("add-input").focus({ preventScroll: true }); }, 260);
+  }
+
+  function openMeeting() {
+    viewMode = "meeting";
+    openId = null;
+    fromMeeting = false;
+    var av = document.getElementById("sheet-avatar");
+    av.textContent = MEETING.emoji;
+    av.style.setProperty("--tint", MEETING.tint);
+    var t = document.getElementById("sheet-name");
+    t.innerHTML = "";
+    t.appendChild(el("span", null, MEETING.name));
+    refreshSheetDesc();
+    renderMeeting();
+    document.querySelector(".sheet-foot").classList.add("hide");
+    sheet.classList.add("show");
+    backdrop.classList.add("show");
+    document.body.classList.add("locked");
+    body.scrollTop = 0;
   }
 
   function closeSheet() {
     sheet.classList.remove("show");
     backdrop.classList.remove("show");
     document.body.classList.remove("locked");
+    document.querySelector(".sheet-foot").classList.remove("hide");
     openId = null;
+    fromMeeting = false;
   }
 
   function refreshSheetDesc() {
+    var desc = document.getElementById("sheet-desc");
+    if (viewMode === "meeting") {
+      desc.textContent = "일곱 부서 대기 " + totalPending() + "건 · 한자리에서 확인하고 체크";
+      return;
+    }
     if (!openId) return;
     var d = deptById(openId);
-    document.getElementById("sheet-desc").textContent = d.line + " · 대기 " + pending(openId) + "건";
+    desc.textContent = d.line + " · 대기 " + pending(openId) + "건";
+  }
+
+  function afterChange() {
+    var keep = body.scrollTop;
+    save();
+    if (viewMode === "meeting") renderMeeting();
+    else renderItems();
+    refreshSheetDesc();
+    renderStatus();
+    refreshCounts();
+    body.scrollTop = keep;
   }
 
   function renderItems() {
@@ -919,6 +1093,12 @@
     body.innerHTML = "";
     var items = state.items[openId];
     var d = deptById(openId);
+    if (fromMeeting) {
+      var back = el("button", "back-link", "‹ 전체 회의실");
+      back.type = "button";
+      back.addEventListener("click", openMeeting);
+      body.appendChild(back);
+    }
     if (items.length === 0) {
       var e = el("div", "empty-state");
       e.innerHTML = '<span class="big">' + d.emoji + "</span>아직 맡겨 둔 업무가 없어요.<br>아래에서 첫 업무를 추가해 보세요.";
@@ -935,11 +1115,7 @@
       chk.setAttribute("aria-label", it.text + " 완료 표시");
       chk.addEventListener("click", function () {
         it.done = !it.done;
-        save();
-        renderItems();
-        refreshSheetDesc();
-        renderStatus();
-        refreshCounts();
+        afterChange();
       });
 
       var text = el("button", "text", it.text);
@@ -956,6 +1132,54 @@
       row.appendChild(text);
       row.appendChild(del);
       body.appendChild(row);
+    });
+  }
+
+  /* 대회의실: 일곱 부서의 대기 업무를 한 화면에 */
+  function renderMeeting() {
+    body.innerHTML = "";
+    if (totalPending() === 0) {
+      var e = el("div", "empty-state");
+      e.innerHTML = '<span class="big">🏢</span>일곱 부서 모두 대기 중인 업무가 없어요.<br>아래 리스트에서 부서를 열어 새 업무를 맡겨 보세요.';
+      body.appendChild(e);
+      return;
+    }
+    DEPTS.forEach(function (d) {
+      var waiting = state.items[d.id].filter(function (i) { return !i.done; });
+      var g = el("div", "mtg-group");
+
+      var head = el("div", "mtg-head");
+      head.appendChild(el("span", "em", d.emoji));
+      head.appendChild(el("span", "nm", d.name));
+      head.appendChild(el("span", "ct" + (waiting.length === 0 ? " zero" : ""), String(waiting.length)));
+      var go = el("button", "go", "회의실로 ›");
+      go.type = "button";
+      go.setAttribute("aria-label", d.name + " 회의실로 이동");
+      go.addEventListener("click", function () { openSheet(d.id, true); });
+      head.appendChild(go);
+      g.appendChild(head);
+
+      if (waiting.length === 0) {
+        g.appendChild(el("div", "mtg-empty", "대기 중인 업무가 없어요."));
+      } else {
+        waiting.forEach(function (it) {
+          var row = el("div", "item");
+          var chk = el("button", "chk", "");
+          chk.type = "button";
+          chk.setAttribute("role", "checkbox");
+          chk.setAttribute("aria-checked", "false");
+          chk.setAttribute("aria-label", it.text + " 완료 표시");
+          chk.addEventListener("click", function () {
+            it.done = true;
+            afterChange();
+            toast(d.short + " 업무를 완료했어요.");
+          });
+          row.appendChild(chk);
+          row.appendChild(el("span", "text", it.text));
+          g.appendChild(row);
+        });
+      }
+      body.appendChild(g);
     });
   }
 
@@ -990,21 +1214,13 @@
     var idx = list.indexOf(item);
     if (idx === -1) return;
     list.splice(idx, 1);
-    save();
     lastDeleted = { deptId: deptId, idx: idx, item: item };
-    renderItems();
-    refreshSheetDesc();
-    renderStatus();
-    refreshCounts();
+    afterChange();
     toast("삭제했어요.", "되돌리기", function () {
       if (!lastDeleted) return;
       state.items[lastDeleted.deptId].splice(lastDeleted.idx, 0, lastDeleted.item);
       lastDeleted = null;
-      save();
-      renderItems();
-      refreshSheetDesc();
-      renderStatus();
-      refreshCounts();
+      afterChange();
     });
   }
 
@@ -1030,12 +1246,8 @@
     var val = input.value.trim();
     if (!val) return;
     state.items[openId].push({ id: uid(), text: val, done: false });
-    save();
     input.value = "";
-    renderItems();
-    refreshSheetDesc();
-    renderStatus();
-    refreshCounts();
+    afterChange();
     input.focus();
   });
 
@@ -1080,10 +1292,7 @@
           });
         });
         state = next;
-        save();
-        renderStatus();
-        refreshCounts();
-        if (openId) { renderItems(); refreshSheetDesc(); }
+        afterChange();
         toast("백업을 불러왔어요.");
       } catch (e) { toast("백업 파일을 읽지 못했어요."); }
     };
