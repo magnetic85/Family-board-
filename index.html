@@ -28,6 +28,7 @@
     --shadow-lg: 0 18px 50px rgba(13, 32, 68, 0.24);
     --glass: rgba(255, 255, 255, 0.78);
     --glass-line: rgba(255, 255, 255, 0.96);
+    --pin-ink: #17263C;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -41,8 +42,9 @@
       --accent-ink: #08131F;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
       --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.65);
-      --glass: rgba(18, 28, 46, 0.74);
-      --glass-line: rgba(255, 255, 255, 0.14);
+      --glass: rgba(255, 255, 255, 0.86);
+      --glass-line: rgba(255, 255, 255, 0.98);
+      --pin-ink: #0D1A2B;
     }
   }
 
@@ -183,7 +185,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
-    color: #17263C;
+    color: var(--pin-ink);
     white-space: nowrap;
     cursor: pointer;
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
