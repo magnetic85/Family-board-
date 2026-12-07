@@ -777,43 +777,71 @@
       id: "ddang", emoji: "💛", name: "땡이 전담실", short: "땡이", role: "와이프 케어",
       line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
       pin: { x: 18, y: 34, place: "c" },
-      items: ["좋아하는 간식 채워 두기", "기념일 챙길 목록 정리"]
+      items: [
+        { id: "ddang-trip-lodging", text: "연말 가족 여행(12/26~30) 숙소·렌터카 상의" }
+      ]
     },
     {
       id: "ddoi", emoji: "💙", name: "또이 성장지원팀", short: "또이", role: "아들 성장",
       line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
       pin: { x: 34, y: 29, place: "c" },
-      items: ["학교 준비물 챙기기", "관심 분야 책 한 권 골라 주기"]
+      items: [
+        { id: "ddoi-1208-flu-doc", text: "[12/8 화] 독감 진단서 제출 마감" },
+        { id: "ddoi-1208-council-election", text: "[12/8 화] 학생자치회장 선거" },
+        { id: "ddoi-1218-festival", text: "[12/18 금] 학교 페스티벌" },
+        { id: "ddoi-1222-closing", text: "[12/22 화] 종업식 · 12/23 겨울방학 시작" }
+      ]
     },
     {
       id: "ddomi", emoji: "💖", name: "또미 케어본부", short: "또미", role: "딸 케어",
       line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
       pin: { x: 50, y: 25, place: "c" },
-      items: ["학원·방과후 일정 확인"]
+      items: [
+        { id: "ddomi-1208-vice-chair", text: "[12/8 화] 전교임원선거 (부회장 지원)" },
+        { id: "ddomi-1228-field-trip", text: "[12/28~30] 여행 기간 체험학습 확인" },
+        { id: "ddomi-1231-closing", text: "[12/31 목] 겨울방학식 · 종업식" }
+      ]
     },
     {
       id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
       pin: { x: 12, y: 57, place: "c" },
-      items: ["이번 주 병원·약국 일정", "꼭 끝내야 할 일 3가지", "가계부 이번 주 정리"]
+      items: [
+        { id: "personal-1208-team-dinner", text: "[12/8 화] 팀 회식" },
+        { id: "personal-1210-contract", text: "[12/10 목] 계약종료 확인 · 저녁 약속" },
+        { id: "personal-1211-kimjang", text: "[12/11 금] 김장" },
+        { id: "personal-1213-gocheok", text: "[12/13 일 14:00] 고척 일정" },
+        { id: "personal-yearend-settle", text: "연말정산 · 자동차보험 비교" }
+      ]
     },
     {
       id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", short: "행정", role: "행정지원",
       line: "서류와 신청, 꼼꼼히 챙길게요.", color: "#A6B0F0", tint: "#EBEDFC",
       pin: { x: 30, y: 53, place: "c" },
-      items: ["신청할 혜택·지원금 확인"]
+      items: [
+        { id: "admin-1223-quiz", text: "[12/23 수] 퀴즈 발표 확인" },
+        { id: "admin-1224-quiz", text: "[12/24 목] 퀴즈 발표 확인" },
+        { id: "admin-benefits-signup", text: "맞춤 혜택 · 다자녀 등록 확인" }
+      ]
     },
     {
       id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
       line: "다음 큰 걸음, 어디로 갈까요?", color: "#C3A9F2", tint: "#F2EBFF",
       pin: { x: 45.5, y: 49, place: "c" },
-      items: ["가족 여행 후보지 비교"]
+      items: [
+        { id: "future-1216-awards", text: "[12/16 수] 시상식" },
+        { id: "future-1217-business-trip", text: "[12/17 목~19 토] 지방 출장" },
+        { id: "future-1220-contract", text: "[12/20 일] 계약종료 확인" },
+        { id: "future-1226-family-trip", text: "[12/26 토~30 수] 연말 가족 여행" }
+      ]
     },
     {
       id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
       line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
       pin: { x: 61, y: 45, place: "c" },
-      items: ["집에 사야 할 물건"]
+      items: [
+        { id: "etc-memo-ideas", text: "중요 메모 · 아이디어 기록" }
+      ]
     }
   ];
 
@@ -832,32 +860,66 @@
   var lastDeleted = null;
   var toastTimer = null;
 
+  /* 기본 일정 ID 목록 (사용자가 지운 기본 항목을 기억하는 데 씁니다) */
+  var DEFAULT_IDS = {};
+  DEPTS.forEach(function (d) {
+    d.items.forEach(function (def) { DEFAULT_IDS[def.id] = true; });
+  });
+
   function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function blank() {
     var items = {};
     DEPTS.forEach(function (d) {
-      items[d.id] = d.items.map(function (t) { return { id: uid(), text: t, done: false }; });
+      items[d.id] = d.items.map(function (def) {
+        return { id: def.id, text: def.text, done: false };
+      });
     });
-    return { version: 1, items: items };
+    return { version: 2, items: items, dismissed: [] };
   }
+
+  /* 저장된 내용과 새 기본 일정을 병합합니다.
+     - 사용자가 추가·수정·체크한 항목은 그대로 유지
+     - 아직 없는 기본 일정 ID만 앞쪽에 자동 추가
+     - 사용자가 지운 기본 일정 ID(dismissed)는 다시 넣지 않음 */
+  function merge(data) {
+    var base = blank();
+    var dismissed = [];
+    if (Array.isArray(data.dismissed)) {
+      data.dismissed.forEach(function (id) {
+        if (typeof id === "string" && dismissed.indexOf(id) === -1) dismissed.push(id);
+      });
+    }
+    base.dismissed = dismissed;
+    DEPTS.forEach(function (d) {
+      var arr = data.items && data.items[d.id];
+      var kept = [];
+      var seen = {};
+      if (Array.isArray(arr)) {
+        arr.forEach(function (it) {
+          if (!it || typeof it.text !== "string" || it.text.trim() === "") return;
+          var id = String(it.id || uid());
+          if (seen[id]) return;
+          seen[id] = true;
+          kept.push({ id: id, text: it.text, done: !!it.done });
+        });
+      }
+      var fresh = d.items.filter(function (def) {
+        return dismissed.indexOf(def.id) === -1 && !seen[def.id];
+      }).map(function (def) {
+        return { id: def.id, text: def.text, done: false };
+      });
+      base.items[d.id] = fresh.concat(kept);
+    });
+    return base;
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
       if (!raw) return blank();
       var data = JSON.parse(raw);
       if (!data || !data.items) return blank();
-      var base = blank();
-      DEPTS.forEach(function (d) {
-        var arr = data.items[d.id];
-        if (Array.isArray(arr)) {
-          base.items[d.id] = arr.filter(function (it) {
-            return it && typeof it.text === "string" && it.text.trim() !== "";
-          }).map(function (it) {
-            return { id: String(it.id || uid()), text: it.text, done: !!it.done };
-          });
-        }
-      });
-      return base;
+      return merge(data);
     } catch (e) { return blank(); }
   }
   function save() {
@@ -1221,11 +1283,20 @@
     var idx = list.indexOf(item);
     if (idx === -1) return;
     list.splice(idx, 1);
-    lastDeleted = { deptId: deptId, idx: idx, item: item };
+    var hidDefault = false;
+    if (DEFAULT_IDS[item.id] && state.dismissed.indexOf(item.id) === -1) {
+      state.dismissed.push(item.id);
+      hidDefault = true;
+    }
+    lastDeleted = { deptId: deptId, idx: idx, item: item, hidDefault: hidDefault };
     afterChange();
     toast("삭제했어요.", "되돌리기", function () {
       if (!lastDeleted) return;
       state.items[lastDeleted.deptId].splice(lastDeleted.idx, 0, lastDeleted.item);
+      if (lastDeleted.hidDefault) {
+        var k = state.dismissed.indexOf(lastDeleted.item.id);
+        if (k !== -1) state.dismissed.splice(k, 1);
+      }
       lastDeleted = null;
       afterChange();
     });
@@ -1288,17 +1359,10 @@
         var data = JSON.parse(String(reader.result));
         if (!data || !data.items) throw new Error("bad");
         if (!window.confirm("지금 내용을 백업 파일로 바꿀까요?\n(현재 내용은 사라집니다)")) return;
-        var next = blank();
-        DEPTS.forEach(function (d) {
-          var arr = data.items[d.id];
-          if (!Array.isArray(arr)) return;
-          next.items[d.id] = arr.filter(function (it) {
-            return it && typeof it.text === "string" && it.text.trim() !== "";
-          }).map(function (it) {
-            return { id: String(it.id || uid()), text: it.text, done: !!it.done };
-          });
+        state = merge({
+          items: data.items,
+          dismissed: Array.isArray(data.dismissed) ? data.dismissed : []
         });
-        state = next;
         afterChange();
         toast("백업을 불러왔어요.");
       } catch (e) { toast("백업 파일을 읽지 못했어요."); }
