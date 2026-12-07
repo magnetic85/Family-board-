@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리 집 비서 본부</title>
-<meta name="description" content="일곱 부서가 오늘의 가족 업무를 나눠 맡은 나만의 3D 오피스 본부">
-<meta name="theme-color" content="#F4EEE3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+<meta name="description" content="일곱 부서가 각자의 방에서 오늘의 가족 업무를 맡은 나만의 3D 오피스 본부">
+<meta name="theme-color" content="#F4F8FE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,32 +16,32 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
   :root {
-    --bg: #F4EEE3;
+    --bg: #F4F8FE;
     --surface: #FFFFFF;
-    --surface-soft: #F1E9DB;
-    --ink: #2A241C;
-    --ink-muted: #7B7264;
-    --line: #E5DAC7;
-    --accent: #2F6B4F;
+    --surface-soft: #EDF3FC;
+    --ink: #0F1B2E;
+    --ink-muted: #5E6E86;
+    --line: #DFE8F6;
+    --accent: #2563EB;
     --accent-ink: #FFFFFF;
-    --shadow: 0 2px 10px rgba(72, 56, 34, 0.08);
-    --shadow-lg: 0 18px 50px rgba(40, 30, 16, 0.28);
-    --glass: rgba(255, 255, 255, 0.74);
-    --glass-line: rgba(255, 255, 255, 0.9);
+    --shadow: 0 2px 10px rgba(30, 64, 130, 0.09);
+    --shadow-lg: 0 18px 50px rgba(13, 32, 68, 0.24);
+    --glass: rgba(255, 255, 255, 0.78);
+    --glass-line: rgba(255, 255, 255, 0.96);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14120F;
-      --surface: #211E1A;
-      --surface-soft: #2A2622;
-      --ink: #F3EDE3;
-      --ink-muted: #A79C8C;
-      --line: #38322A;
-      --accent: #7BC8A4;
-      --accent-ink: #10211A;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.6);
-      --glass: rgba(38, 33, 28, 0.72);
+      --bg: #0B1220;
+      --surface: #131E33;
+      --surface-soft: #1B2A45;
+      --ink: #EAF1FB;
+      --ink-muted: #97A8C2;
+      --line: #24344F;
+      --accent: #6BA6FF;
+      --accent-ink: #08131F;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.65);
+      --glass: rgba(18, 28, 46, 0.74);
       --glass-line: rgba(255, 255, 255, 0.14);
     }
   }
@@ -128,23 +128,23 @@
   .st.live b { color: var(--accent); }
   .live-dot {
     width: 7px; height: 7px; border-radius: 50%;
-    background: #35B87C;
-    box-shadow: 0 0 0 3px rgba(53, 184, 124, 0.16);
+    background: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     animation: pulse 2.4s ease-in-out infinite;
   }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 3px rgba(53, 184, 124, 0.16); }
-    50% { box-shadow: 0 0 0 5px rgba(53, 184, 124, 0.08); }
+    0%, 100% { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+    50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.08); }
   }
-  .st.busy b { color: #C4492B; }
+  .st.busy b { color: #1D4ED8; }
 
   /* 히어로 */
   .hero {
     position: relative;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 26px rgba(66, 48, 26, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
-    background: #E7D9C4;
+    box-shadow: 0 10px 26px rgba(23, 49, 94, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    background: #DCE9FA;
     container-type: inline-size;
     aspect-ratio: 1402 / 1122;
     isolation: isolate;
@@ -161,7 +161,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(38, 26, 12, 0.24) 0%, rgba(38, 26, 12, 0.03) 26%, rgba(38, 26, 12, 0) 52%);
+    background: linear-gradient(to top, rgba(10, 28, 56, 0.2) 0%, rgba(10, 28, 56, 0.03) 26%, rgba(10, 28, 56, 0) 52%);
     pointer-events: none;
   }
 
@@ -177,13 +177,13 @@
     -webkit-backdrop-filter: blur(7px) saturate(1.25);
     backdrop-filter: blur(7px) saturate(1.25);
     border: 1px solid var(--glass-line);
-    box-shadow: 0 3px 10px rgba(50, 32, 14, 0.26);
+    box-shadow: 0 3px 10px rgba(22, 44, 88, 0.24);
     font-family: inherit;
     font-size: clamp(8.5px, 2.9cqw, 13px);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
-    color: #2C2620;
+    color: #17263C;
     white-space: nowrap;
     cursor: pointer;
     transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
@@ -199,7 +199,7 @@
     height: clamp(12px, 3.9cqw, 18px);
     padding: 0 clamp(2px, 0.8cqw, 5px);
     border-radius: 999px;
-    background: #D9522F;
+    background: #2563EB;
     color: #fff;
     font-size: clamp(8.5px, 2.4cqw, 11px);
     line-height: clamp(12px, 3.9cqw, 18px);
@@ -207,12 +207,12 @@
     font-weight: 800;
     flex: 0 0 auto;
   }
-  .pin .cnt.zero { background: #8D98A3; }
+  .pin .cnt.zero { background: #9AAEC7; }
   @media (hover: hover) {
-    .pin:hover { transform: translate(var(--tx), var(--ty)) translateY(-2px); box-shadow: 0 0.8cqw 1.8cqw rgba(50, 32, 14, 0.3); }
+    .pin:hover { transform: translate(var(--tx), var(--ty)) translateY(-2px); box-shadow: 0 0.8cqw 1.8cqw rgba(22, 44, 88, 0.3); }
   }
   .pin:active { filter: brightness(0.97); }
-  .pin:focus-visible { outline: 2px solid #2F6B4F; outline-offset: 2px; }
+  .pin:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
 
   .hero-hint {
     position: absolute;
@@ -225,10 +225,10 @@
     gap: 5px;
     padding: clamp(5px, 0.85cqw, 7px) clamp(10px, 2.2cqw, 16px);
     border-radius: 999px;
-    background: rgba(28, 20, 10, 0.42);
+    background: rgba(11, 31, 62, 0.44);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
-    color: #FFFDF7;
+    color: #F8FBFF;
     font-size: clamp(10.5px, 2.75cqw, 12px);
     font-weight: 600;
     white-space: nowrap;
@@ -276,7 +276,7 @@
   }
   .dept:active { transform: scale(0.994); }
   @media (hover: hover) {
-    .dept:hover { border-color: #D6C8B1; box-shadow: 0 6px 16px rgba(72, 56, 34, 0.1); }
+    .dept:hover { border-color: #BBD4F6; box-shadow: 0 6px 16px rgba(30, 64, 130, 0.11); }
   }
   .dept:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -321,7 +321,7 @@
     height: 24px;
     padding: 0 7px;
     border-radius: 999px;
-    background: #D9522F;
+    background: #2563EB;
     color: #fff;
     font-size: 11.5px;
     font-weight: 800;
@@ -358,7 +358,7 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(26, 18, 10, 0.44);
+    background: rgba(8, 20, 40, 0.5);
     opacity: 0;
     pointer-events: none;
     transition: opacity .2s ease;
@@ -402,7 +402,7 @@
     transform: translateX(-50%);
     width: 38px; height: 4px;
     border-radius: 99px;
-    background: #D9CFBD;
+    background: #C9DAF0;
   }
   @media (min-width: 700px) { .handle { display: none; } }
 
@@ -425,7 +425,7 @@
     justify-content: center;
     font-size: 22px;
     background: var(--tint, #F1E9DB);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(60, 40, 20, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(30, 60, 110, 0.12);
   }
   .sheet-title { flex: 1 1 auto; min-width: 0; }
   .sheet-title .n {
@@ -472,7 +472,7 @@
     width: 22px; height: 22px;
     flex: 0 0 22px;
     border-radius: 7px;
-    border: 2px solid #B7AC99;
+    border: 2px solid #A9BDD8;
     background: var(--surface);
     display: inline-flex;
     align-items: center;
@@ -552,7 +552,7 @@
     font-size: 14.5px;
     font-family: inherit;
   }
-  .add-row input:focus { outline: 2px solid #DCEFE4; border-color: var(--accent); }
+  .add-row input:focus { outline: 2px solid #D7E7FF; border-color: var(--accent); }
   .add-row button {
     flex: 0 0 auto;
     border: none;
@@ -630,7 +630,7 @@
   <section class="hero" id="hero" aria-label="3D 오피스 본부">
     <picture>
       <source srcset="./office-bg.webp" type="image/webp">
-      <img src="./office-bg.jpg" width="1200" height="960" alt="우드 톤 3D 아이소메트릭 오피스에서 일곱 마스코트가 원탁에 모여 회의하는 모습" fetchpriority="high" decoding="async">
+      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스에서 일곱 캐릭터가 각자 방에서 업무하는 모습" fetchpriority="high" decoding="async">
     </picture>
     <div id="pins"></div>
     <div class="hero-hint">👆 부서 핀을 누르면 업무 회의실이 열립니다</div>
@@ -686,43 +686,43 @@
     {
       id: "ddang", emoji: "💛", name: "땡이 전담실", short: "땡이", role: "와이프 케어",
       line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
-      pin: { x: 16, y: 46, place: "c" },
+      pin: { x: 22, y: 23, place: "c" },
       items: ["좋아하는 간식 채워 두기", "기념일 챙길 목록 정리"]
     },
     {
       id: "ddoi", emoji: "💙", name: "또이 성장지원팀", short: "또이", role: "아들 성장",
       line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
-      pin: { x: 23, y: 36, place: "above" },
+      pin: { x: 48, y: 19, place: "c" },
       items: ["학교 준비물 챙기기", "관심 분야 책 한 권 골라 주기"]
     },
     {
       id: "ddomi", emoji: "💖", name: "또미 케어본부", short: "또미", role: "딸 케어",
       line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
-      pin: { x: 33, y: 36, place: "below" },
+      pin: { x: 74, y: 15, place: "c" },
       items: ["학원·방과후 일정 확인"]
     },
     {
       id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
-      pin: { x: 42, y: 44, place: "right", tx: "-4%" },
+      pin: { x: 17, y: 60, place: "c" },
       items: ["이번 주 병원·약국 일정", "꼭 끝내야 할 일 3가지", "가계부 이번 주 정리"]
     },
     {
       id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", short: "행정", role: "행정지원",
       line: "서류와 신청, 꼼꼼히 챙길게요.", color: "#A6B0F0", tint: "#EBEDFC",
-      pin: { x: 17, y: 59, place: "above" },
+      pin: { x: 39, y: 56, place: "c" },
       items: ["신청할 혜택·지원금 확인"]
     },
     {
       id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
       line: "다음 큰 걸음, 어디로 갈까요?", color: "#C3A9F2", tint: "#F2EBFF",
-      pin: { x: 29, y: 62, place: "below" },
+      pin: { x: 62, y: 51, place: "c" },
       items: ["가족 여행 후보지 비교"]
     },
     {
       id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
       line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
-      pin: { x: 39, y: 56, place: "right" },
+      pin: { x: 85, y: 46, place: "c" },
       items: ["집에 사야 할 물건"]
     }
   ];

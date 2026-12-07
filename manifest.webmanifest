@@ -1,7 +1,7 @@
 {
   "name": "우리 집 비서 본부",
   "short_name": "비서 본부",
-  "description": "일곱 부서가 오늘의 가족 업무를 나눠 맡은 나만의 3D 오피스 본부",
+  "description": "일곱 부서가 각자의 방에서 오늘의 가족 업무를 맡은 나만의 3D 오피스 본부",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -9,8 +9,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#F4EEE3",
-  "theme_color": "#2F6B4F",
+  "background_color": "#F4F8FE",
+  "theme_color": "#2563EB",
   "categories": ["productivity", "lifestyle"],
   "icons": [
     {
