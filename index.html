@@ -657,6 +657,107 @@
   }
   .save-note { margin-top: 7px; font-size: 11px; color: var(--ink-muted); text-align: center; }
 
+  /* 특수임무·기타팀 — 이벤트 참여현황 */
+  .ev-block { margin-bottom: 13px; }
+  .ev-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .ev-head .h { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .ev-head .n { font-size: 10.5px; color: var(--ink-muted); font-weight: 700; white-space: nowrap; }
+  .ev-sum { display: flex; gap: 6px; margin-bottom: 9px; }
+  .ev-sum .t {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .ev-sum .t b {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+  .ev-sum .t span { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
+  .ev-sum .t.win b { color: #059669; }
+
+  .ev {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    margin-bottom: 6px;
+  }
+  .ev.win { border-color: #34C08A; background: #F0FBF6; }
+  @media (prefers-color-scheme: dark) {
+    .ev.win { background: #10291F; border-color: #2E8B6B; }
+  }
+  .ev-date { flex: 0 0 46px; text-align: center; }
+  .ev-date .d {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+  .ev-date .dd {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+  .ev.win .ev-date .dd { color: #059669; }
+  .ev-main { flex: 1 1 auto; min-width: 0; }
+  .ev-host {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ev-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .ev-prize { display: block; font-size: 10.5px; color: var(--ink-muted); margin-top: 1px; }
+  .ev-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ev-chip:hover { border-color: #BBD4F6; color: var(--accent); }
+  .ev-chip.win { background: #059669; border-color: #059669; color: #fff; }
+  .ev-chip.miss { text-decoration: line-through; opacity: .8; }
+  .ev-sec {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    margin: 12px 0 7px;
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -836,14 +937,31 @@
       ]
     },
     {
-      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "기타 메모",
-      line: "잊으면 안 될 건 여기 붙여 둘게요.", color: "#C8CFD9", tint: "#F0F3F7",
+      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "이벤트·기타 메모",
+      line: "이벤트 참여현황과 잊으면 안 될 메모를 모아 뒀어요.", color: "#C8CFD9", tint: "#F0F3F7",
       pin: { x: 61, y: 45, place: "c" },
       items: [
         { id: "etc-memo-ideas", text: "중요 메모 · 아이디어 기록" }
       ]
     }
   ];
+
+  /* 특수임무·기타팀 — 공공기관·지자체 퀴즈 이벤트 참여현황
+     주최 · 이벤트명 · 발표일 · 경품 · 상태만 담습니다(개인정보 없음). */
+  var EVENTS = [
+    { id: "ev-rice",  host: "한국쌀산업연합회", name: "2026 쌀력고사 듣기평가", date: "2026-12-17", when: "12/17(목) 개별 발송", prize: "네이버페이 5천원 · 1,000명" },
+    { id: "ev-food",  host: "식품안전정보원", name: "식품이력 퀴즈 – 이력제품 찾아보자!", date: "2026-12-18", when: "12/18(금) 개별 연락", prize: "아이스 아메리카노 쿠폰 · 100명" },
+    { id: "ev-seocho", host: "서초여성가족플라자 잠원센터", name: "12월호 서초구 통계 퀴즈", date: "2026-12-21", when: "12/21(월) 문자", prize: "커피 기프티콘 · 추첨" },
+    { id: "ev-stats", host: "통계청·방통위 방송통계포털", name: "12월 OX 퀴즈", date: "2026-12-23", when: "12/23(수) 14:00", prize: "상품권·치킨·커피 · 204명" },
+    { id: "ev-mois1", host: "행정안전부", name: "쉽게 배우는 사회연대경제 01 능력고사", date: "2026-12-24", when: "12/24(목) 11:00", prize: "BBQ 치킨 20명 · 투썸 아메리카노 100명" },
+    { id: "ev-mois2", host: "행정안전부", name: "캠페인 02 타입테스트", date: "2026-12-24", when: "12/24(목) 11:00", prize: "도미노피자 20명 · 이디야 아메리카노 100명" },
+    { id: "ev-mois3", host: "행정안전부", name: "캠페인 03 퍼즐", date: "2026-12-24", when: "12/24(목) 11:00", prize: "BHC 치킨 20명 · 메가커피 5천원 100명" },
+    { id: "ev-hanam", host: "하남시", name: "12월 청정하남 독자퀴즈", date: "2026-12-27", when: "12/27(일) 전후", prize: "기프티콘 · 추첨" },
+    { id: "ev-nps-ox", host: "국민연금공단", name: "웹진 Vol.206 OX 퀴즈", date: "2026-12-31", when: "12/31(목) 17:00", prize: "편의점 1만원 금액권 · 15명" },
+    { id: "ev-nps-cho", host: "국민연금공단", name: "웹진 Vol.206 초성 퀴즈", date: "2026-12-31", when: "12/31(목) 17:00", prize: "커피 기프티콘 · 15명" },
+    { id: "ev-kead", host: "한국장애인고용공단", name: "웹진 〈장애인과 일터〉 12월 초성퀴즈", date: "2026-12-31", when: "12월호 지면", prize: "음료 기프티콘 · 10명", noDday: true }
+  ];
+  var EVENTS_DEPT = "etc";
 
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
@@ -874,7 +992,7 @@
         return { id: def.id, text: def.text, done: false };
       });
     });
-    return { version: 2, items: items, dismissed: [] };
+    return { version: 3, items: items, dismissed: [], evt: {} };
   }
 
   /* 저장된 내용과 새 기본 일정을 병합합니다.
@@ -890,6 +1008,14 @@
       });
     }
     base.dismissed = dismissed;
+    var evt = {};
+    if (data.evt && typeof data.evt === "object") {
+      EVENTS.forEach(function (e) {
+        var v = data.evt[e.id];
+        if (v === "win" || v === "miss") evt[e.id] = v;
+      });
+    }
+    base.evt = evt;
     DEPTS.forEach(function (d) {
       var arr = data.items && data.items[d.id];
       var kept = [];
@@ -935,7 +1061,101 @@
   function totalPending() {
     var n = 0;
     DEPTS.forEach(function (d) { n += pending(d.id); });
+    return n + evPending();
+  }
+
+  /* ---------------- 이벤트 참여현황 ---------------- */
+  function evStatus(id) { return (state.evt && state.evt[id]) || "pending"; }
+  function evPending() {
+    var n = 0;
+    EVENTS.forEach(function (e) { if (evStatus(e.id) === "pending") n++; });
     return n;
+  }
+  function evWin() {
+    var n = 0;
+    EVENTS.forEach(function (e) { if (evStatus(e.id) === "win") n++; });
+    return n;
+  }
+  function pendingAll(id) {
+    return pending(id) + (id === EVENTS_DEPT ? evPending() : 0);
+  }
+  function evCycle(id) {
+    var order = ["pending", "win", "miss"];
+    var next = order[(order.indexOf(evStatus(id)) + 1) % 3];
+    if (next === "pending") delete state.evt[id];
+    else state.evt[id] = next;
+    afterChange();
+    toast(next === "win" ? "당첨으로 표시했어요 🎉"
+      : next === "miss" ? "미당첨으로 표시했어요." : "발표 대기로 되돌렸어요.");
+  }
+  function evDiff(dateStr) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = new Date(dateStr + "T00:00:00");
+    return Math.round((d - today) / 86400000);
+  }
+  function evDDay(e) {
+    if (e.noDday) return "지면";
+    var d = evDiff(e.date);
+    if (d > 0) return "D-" + d;
+    if (d === 0) return "오늘";
+    return "발표지남";
+  }
+  function evDayMonth(s) {
+    var p = s.split("-");
+    return p[1].replace(/^0/, "") + "/" + p[2];
+  }
+
+  function evRow(e) {
+    var st = evStatus(e.id);
+    var row = el("div", "ev" + (st === "win" ? " win" : ""));
+
+    var date = el("div", "ev-date");
+    date.appendChild(el("span", "d", evDayMonth(e.date)));
+    date.appendChild(el("span", "dd", evDDay(e)));
+
+    var main = el("div", "ev-main");
+    main.appendChild(el("span", "ev-host", e.host));
+    main.appendChild(el("span", "ev-name", e.name));
+    main.appendChild(el("span", "ev-prize", "🎁 " + e.prize));
+
+    var chip = el("button", "ev-chip" + (st === "win" ? " win" : st === "miss" ? " miss" : ""),
+      st === "win" ? "🎉 당첨" : st === "miss" ? "미당첨" : "대기");
+    chip.type = "button";
+    chip.setAttribute("aria-label", e.name + " 결과 표시");
+    chip.addEventListener("click", function () { evCycle(e.id); });
+
+    row.appendChild(date);
+    row.appendChild(main);
+    row.appendChild(chip);
+    return row;
+  }
+
+  function evBlock() {
+    var box = el("div", "ev-block");
+
+    var head = el("div", "ev-head");
+    head.appendChild(el("span", "h", "🎁 이벤트 참여현황"));
+    head.appendChild(el("span", "n", "총 " + EVENTS.length + "건 응모"));
+    box.appendChild(head);
+
+    var sum = el("div", "ev-sum");
+    [["응모", EVENTS.length + "건", ""], ["발표 대기", evPending() + "건", ""], ["당첨", evWin() + "건", "win"]]
+      .forEach(function (t) {
+        var tile = el("div", "t" + (t[2] ? " " + t[2] : ""));
+        tile.appendChild(el("b", null, t[1]));
+        tile.appendChild(el("span", null, t[0]));
+        sum.appendChild(tile);
+      });
+    box.appendChild(sum);
+
+    EVENTS.slice().sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    }).forEach(function (e) {
+      box.appendChild(evRow(e));
+    });
+
+    return box;
   }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -974,7 +1194,7 @@
 
     b.appendChild(el("span", "short", d.short));
 
-    var p = isMeeting ? totalPending() : pending(d.id);
+    var p = isMeeting ? totalPending() : pendingAll(d.id);
     var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
     b.appendChild(cnt);
 
@@ -996,7 +1216,7 @@
     for (var i = 0; i < pins.length; i++) {
       var pid = pins[i].getAttribute("data-dept");
       var isM = pid === MEETING.id;
-      var p = isM ? totalPending() : pending(pid);
+      var p = isM ? totalPending() : pendingAll(pid);
       var cnt = pins[i].querySelector(".cnt");
       cnt.textContent = p > 0 ? String(p) : "0";
       cnt.className = "cnt" + (p === 0 ? " zero" : "");
@@ -1005,7 +1225,7 @@
     var rows = document.querySelectorAll(".dept");
     for (var j = 0; j < rows.length; j++) {
       var id2 = rows[j].getAttribute("data-id");
-      var p2 = id2 === MEETING.id ? totalPending() : pending(id2);
+      var p2 = id2 === MEETING.id ? totalPending() : pendingAll(id2);
       var c2 = rows[j].querySelector(".dcnt");
       c2.textContent = p2 > 0 ? String(p2) : "0";
       c2.className = "dcnt" + (p2 === 0 ? " zero" : "");
@@ -1017,6 +1237,8 @@
     DEPTS.forEach(function (d) {
       state.items[d.id].forEach(function (it) { if (it.done) done++; else left++; });
     });
+    left += evPending();
+    done += EVENTS.length - evPending();
     document.getElementById("st-left").textContent = String(left);
     document.getElementById("st-done").textContent = String(done);
   }
@@ -1041,7 +1263,7 @@
       info.appendChild(name);
       info.appendChild(el("span", "dline", d.line));
 
-      var p = pending(d.id);
+      var p = pendingAll(d.id);
       var cnt = el("span", "dcnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
       var chev = el("span", "chev", "›");
 
@@ -1143,7 +1365,7 @@
     }
     if (!openId) return;
     var d = deptById(openId);
-    desc.textContent = d.line + " · 대기 " + pending(openId) + "건";
+    desc.textContent = d.line + " · 대기 " + pendingAll(openId) + "건";
   }
 
   function afterChange() {
@@ -1168,10 +1390,17 @@
       back.addEventListener("click", openMeeting);
       body.appendChild(back);
     }
+    var showEvents = openId === EVENTS_DEPT;
+    if (showEvents) {
+      body.appendChild(evBlock());
+      body.appendChild(el("div", "ev-sec", "기타 메모"));
+    }
     if (items.length === 0) {
-      var e = el("div", "empty-state");
-      e.innerHTML = '<span class="big">' + d.emoji + "</span>아직 맡겨 둔 업무가 없어요.<br>아래에서 첫 업무를 추가해 보세요.";
-      body.appendChild(e);
+      if (!showEvents) {
+        var e = el("div", "empty-state");
+        e.innerHTML = '<span class="big">' + d.emoji + "</span>아직 맡겨 둔 업무가 없어요.<br>아래에서 첫 업무를 추가해 보세요.";
+        body.appendChild(e);
+      }
       return;
     }
     items.forEach(function (it) {
@@ -1215,12 +1444,13 @@
     }
     DEPTS.forEach(function (d) {
       var waiting = state.items[d.id].filter(function (i) { return !i.done; });
+      var evExtra = d.id === EVENTS_DEPT ? evPending() : 0;
       var g = el("div", "mtg-group");
 
       var head = el("div", "mtg-head");
       head.appendChild(el("span", "em", d.emoji));
       head.appendChild(el("span", "nm", d.name));
-      head.appendChild(el("span", "ct" + (waiting.length === 0 ? " zero" : ""), String(waiting.length)));
+      head.appendChild(el("span", "ct" + (waiting.length + evExtra === 0 ? " zero" : ""), String(waiting.length + evExtra)));
       var go = el("button", "go", "회의실로 ›");
       go.type = "button";
       go.setAttribute("aria-label", d.name + " 회의실로 이동");
@@ -1228,8 +1458,10 @@
       head.appendChild(go);
       g.appendChild(head);
 
+      if (d.id === EVENTS_DEPT) g.appendChild(evBlock());
+
       if (waiting.length === 0) {
-        g.appendChild(el("div", "mtg-empty", "대기 중인 업무가 없어요."));
+        if (evExtra === 0) g.appendChild(el("div", "mtg-empty", "대기 중인 업무가 없어요."));
       } else {
         waiting.forEach(function (it) {
           var row = el("div", "item");
@@ -1361,7 +1593,8 @@
         if (!window.confirm("지금 내용을 백업 파일로 바꿀까요?\n(현재 내용은 사라집니다)")) return;
         state = merge({
           items: data.items,
-          dismissed: Array.isArray(data.dismissed) ? data.dismissed : []
+          dismissed: Array.isArray(data.dismissed) ? data.dismissed : [],
+          evt: data.evt && typeof data.evt === "object" ? data.evt : {}
         });
         afterChange();
         toast("백업을 불러왔어요.");
