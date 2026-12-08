@@ -758,6 +758,73 @@
     margin: 12px 0 7px;
   }
 
+  /* 🚀 미래기획실 — 하루 한 단어 */
+  .study {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+    padding: 12px 12px 11px;
+    margin-bottom: 12px;
+  }
+  .study-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .study-t { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .study-day {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-kw { display: flex; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+  .study-kw b { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .study-kw span { font-size: 11px; color: var(--ink-muted); font-weight: 700; }
+  .lang {
+    border-radius: 11px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 9px 10px;
+    margin-bottom: 7px;
+  }
+  .lang .lh {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .lang .w { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .lang .w b { font-size: 16px; font-weight: 800; }
+  .lang .w .p { font-size: 10.5px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .lang .w .m { font-size: 11px; color: var(--ink-muted); }
+  .lang .ex { font-size: 13px; line-height: 1.5; margin-top: 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .lang .exko { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; margin-top: 2px; word-break: keep-all; }
+  .study-nav { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .study-nav button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .study-nav button:hover { border-color: #BBD4F6; color: var(--accent); }
+  .study-nav .done { margin-left: auto; }
+  .study-nav .done.on { background: #059669; border-color: #059669; color: #fff; }
+  .study-nav .done.on:hover { color: #fff; }
+  .study-streak { font-size: 10.5px; color: var(--ink-muted); margin-top: 7px; line-height: 1.5; }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -927,7 +994,7 @@
     },
     {
       id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
-      line: "다음 큰 걸음, 어디로 갈까요?", color: "#C3A9F2", tint: "#F2EBFF",
+      line: "하루 한 단어 학습과 다음 계획을 모았어요.", color: "#C3A9F2", tint: "#F2EBFF",
       pin: { x: 45.5, y: 49, place: "c" },
       items: [
         { id: "future-1216-awards", text: "[12/16 수] 시상식" },
@@ -962,6 +1029,43 @@
     { id: "ev-kead", host: "한국장애인고용공단", name: "웹진 〈장애인과 일터〉 12월 초성퀴즈", date: "2026-12-31", when: "12월호 지면", prize: "음료 기프티콘 · 10명", noDday: true }
   ];
   var EVENTS_DEPT = "etc";
+
+var STUDY_WORDS = [
+    ["아침", "morning", "[ˈmɔːrnɪŋ]", "아침, 오전", "I always drink a glass of water in the morning.", "나는 아침에 항상 물 한 잔을 마신다.", "朝", "あさ (asa)", "아침", "毎朝(まいあさ)、水(みず)を一杯(いっぱい)飲(の)みます。", "매일 아침 물을 한 잔 마십니다."],
+    ["약속", "promise", "[ˈprɑːmɪs]", "약속", "I made a promise to my daughter.", "나는 딸과 약속을 했다.", "約束", "やくそく (yakusoku)", "약속", "娘(むすめ)と約束(やくそく)をしました。", "딸과 약속을 했습니다."],
+    ["준비", "preparation", "[ˌprepəˈreɪʃn]", "준비", "Preparation is half the work.", "준비가 일의 절반이다.", "準備", "じゅんび (junbi)", "준비", "旅行(りょこう)の準備(じゅんび)をしています。", "여행 준비를 하고 있습니다."],
+    ["날씨", "weather", "[ˈweðər]", "날씨", "The weather is colder than yesterday.", "날씨가 어제보다 춥다.", "天気", "てんき (tenki)", "날씨", "今日(きょう)はいい天気(てんき)ですね。", "오늘은 날씨가 좋네요."],
+    ["여행", "trip", "[trɪp]", "여행, 짧은 여행", "We are planning a family trip to Jeju.", "우리는 제주도로 가족 여행을 계획하고 있다.", "旅行", "りょこう (ryokō)", "여행", "家族(かぞく)と旅行(りょこう)に行(い)きます。", "가족과 여행을 갑니다."],
+    ["지하철", "subway", "[ˈsʌbweɪ]", "지하철", "I take the subway to work every day.", "나는 매일 지하철로 출근한다.", "地下鉄", "ちかてつ (chikatetsu)", "지하철", "地下鉄(ちかてつ)で会社(かいしゃ)に行(い)きます。", "지하철로 회사에 갑니다."],
+    ["병원", "hospital", "[ˈhɑːspɪtl]", "병원", "He went to the hospital with a fever.", "그는 열이 나서 병원에 갔다.", "病院", "びょういん (byōin)", "병원", "熱(ねつ)があるので病院(びょういん)へ行(い)きます。", "열이 있어서 병원에 갑니다."],
+    ["숙제", "homework", "[ˈhoʊmwɜːrk]", "숙제", "Finish your homework before dinner.", "저녁 먹기 전에 숙제를 끝내라.", "宿題", "しゅくだい (shukudai)", "숙제", "宿題(しゅくだい)はもう終(お)わりましたか。", "숙제는 벌써 끝났나요?"],
+    ["저녁", "dinner", "[ˈdɪnər]", "저녁 식사", "We have dinner together at eight.", "우리는 여덟 시에 함께 저녁을 먹는다.", "夕食", "ゆうしょく (yūshoku)", "저녁 식사", "家族(かぞく)と夕食(ゆうしょく)を食(た)べます。", "가족과 저녁을 먹습니다."],
+    ["전화", "call", "[kɔːl]", "전화(하다)", "I'll call you after work.", "퇴근하고 전화할게.", "電話", "でんわ (denwa)", "전화", "後(あと)で電話(でんわ)します。", "나중에 전화하겠습니다."],
+    ["선물", "gift", "[ɡɪft]", "선물", "She bought a small gift for her teacher.", "그녀는 선생님께 작은 선물을 샀다.", "プレゼント", "ぷれぜんと (purezento)", "선물", "誕生日(たんじょうび)にプレゼントをもらいました。", "생일에 선물을 받았습니다."],
+    ["청소", "cleaning", "[ˈkliːnɪŋ]", "청소", "We do the cleaning every Saturday morning.", "우리는 토요일 아침마다 청소를 한다.", "掃除", "そうじ (sōji)", "청소", "部屋(へや)の掃除(そうじ)をします。", "방 청소를 합니다."],
+    ["요리", "cooking", "[ˈkʊkɪŋ]", "요리", "My wife is good at cooking.", "아내는 요리를 잘한다.", "料理", "りょうり (ryōri)", "요리", "母(はは)の料理(りょうり)はおいしいです。", "어머니의 요리는 맛있습니다."],
+    ["운동", "exercise", "[ˈeksərsaɪz]", "운동", "I try to exercise three times a week.", "나는 일주일에 세 번 운동하려고 한다.", "運動", "うんどう (undō)", "운동", "毎日(まいにち)少(すこ)し運動(うんどう)しています。", "매일 조금씩 운동하고 있습니다."],
+    ["도서관", "library", "[ˈlaɪbreri]", "도서관", "The library closes at six.", "도서관은 여섯 시에 문을 닫는다.", "図書館", "としょかん (toshokan)", "도서관", "図書館(としょかん)で本(ほん)を借(か)りました。", "도서관에서 책을 빌렸습니다."],
+    ["공항", "airport", "[ˈerpɔːrt]", "공항", "We should leave for the airport early.", "우리는 공항에 일찍 출발해야 한다.", "空港", "くうこう (kūkō)", "공항", "空港(くうこう)まで何分(なんぷん)かかりますか。", "공항까지 몇 분 걸립니까?"],
+    ["호텔", "hotel", "[hoʊˈtel]", "호텔", "The hotel is near the beach.", "그 호텔은 해변 근처에 있다.", "ホテル", "ほてる (hoteru)", "호텔", "ホテルを予約(よやく)しました。", "호텔을 예약했습니다."],
+    ["계산", "bill", "[bɪl]", "계산서, 청구서", "Could we have the bill, please?", "계산서 좀 주시겠어요?", "お会計", "おかいけい (okaikei)", "계산", "お会計(おかいけい)をお願(ねが)いします。", "계산 부탁드립니다."],
+    ["길", "way", "[weɪ]", "길, 방법", "Could you tell me the way to the station?", "역으로 가는 길을 알려 주시겠어요?", "道", "みち (michi)", "길", "駅(えき)までの道(みち)を教(おし)えてください。", "역까지 가는 길을 알려 주세요."],
+    ["시간", "time", "[taɪm]", "시간", "What time does the movie start?", "영화는 몇 시에 시작하나요?", "時間", "じかん (jikan)", "시간", "時間(じかん)がありません。", "시간이 없습니다."],
+    ["가족", "family", "[ˈfæməli]", "가족", "My family has four members.", "우리 가족은 네 명이다.", "家族", "かぞく (kazoku)", "가족", "家族(かぞく)と一緒(いっしょ)に住(す)んでいます。", "가족과 함께 살고 있습니다."],
+    ["친구", "friend", "[frend]", "친구", "He is my oldest friend.", "그는 나의 가장 오랜 친구다.", "友達", "ともだち (tomodachi)", "친구", "友達(ともだち)と映画(えいが)を見(み)ました。", "친구와 영화를 봤습니다."],
+    ["회사", "company", "[ˈkʌmpəni]", "회사", "She works for a small company.", "그녀는 작은 회사에서 일한다.", "会社", "かいしゃ (kaisha)", "회사", "会社(かいしゃ)は駅(えき)の近(ちか)くです。", "회사는 역 근처입니다."],
+    ["공부", "study", "[ˈstʌdi]", "공부(하다)", "I study English for an hour every night.", "나는 매일 밤 한 시간씩 영어를 공부한다.", "勉強", "べんきょう (benkyō)", "공부", "日本語(にほんご)を勉強(べんきょう)しています。", "일본어를 공부하고 있습니다."],
+    ["취미", "hobby", "[ˈhɑːbi]", "취미", "Reading is my favorite hobby.", "독서는 내가 가장 좋아하는 취미다.", "趣味", "しゅみ (shumi)", "취미", "趣味(しゅみ)は写真(しゃしん)を撮(と)ることです。", "취미는 사진 찍는 것입니다."],
+    ["건강", "health", "[helθ]", "건강", "Walking is good for your health.", "걷기는 건강에 좋다.", "健康", "けんこう (kenkō)", "건강", "健康(けんこう)に気(き)をつけてください。", "건강에 유의하세요."],
+    ["빌리다", "borrow", "[ˈbɑːroʊ]", "빌리다", "Can I borrow your umbrella?", "네 우산을 빌려도 될까요?", "借りる", "かりる (kariru)", "빌리다", "ペンを借(か)りてもいいですか。", "펜을 빌려도 될까요?"],
+    ["예약", "reservation", "[ˌrezərˈveɪʃn]", "예약", "I'd like to make a reservation for two.", "두 명 예약하고 싶습니다.", "予約", "よやく (yoyaku)", "예약", "レストランを予約(よやく)しておきます。", "식당을 예약해 두겠습니다."],
+    ["돕다", "help", "[help]", "돕다, 도움", "Thank you for your help.", "도와주셔서 감사합니다.", "手伝う", "てつだう (tetsudau)", "돕다", "宿題(しゅくだい)を手伝(てつだ)いましょうか。", "숙제를 도와드릴까요?"],
+    ["기다리다", "wait", "[weɪt]", "기다리다", "I'm waiting for the bus.", "나는 버스를 기다리고 있다.", "待つ", "まつ (matsu)", "기다리다", "ここで少(すこ)し待(ま)ってください。", "여기서 조금 기다려 주세요."],
+    ["사진", "photo", "[ˈfoʊtoʊ]", "사진", "She took a photo of the sea.", "그녀는 바다 사진을 찍었다.", "写真", "しゃしん (shashin)", "사진", "家族(かぞく)と写真(しゃしん)を撮(と)りました。", "가족과 사진을 찍었습니다."]
+  ];
+  /* 하루 한 단어: 2026-12-08을 1일차로 보고 매일 다음 단어로 넘어갑니다. */
+var STUDY_START = "2026-12-08";
+
 
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
@@ -1157,6 +1261,129 @@
 
     return box;
   }
+
+  /* ---------------- 🚀 미래기획실 : 하루 한 단어 (영어 ↔ 일본어) ---------------- */
+  var studyOffset = 0;
+
+  function studyDateFor(offset) {
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+  }
+  function studyDayNumber(date) {
+    var start = new Date(STUDY_START + "T00:00:00");
+    var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    return Math.floor((d - start) / 86400000) + 1;
+  }
+  function studyIndexFor(date) {
+    var n = STUDY_WORDS.length;
+    return (((studyDayNumber(date) - 1) % n) + n) % n;
+  }
+  function studyKey(date) {
+    var m = String(date.getMonth() + 1).padStart(2, "0");
+    var d = String(date.getDate()).padStart(2, "0");
+    return "fo-study-" + date.getFullYear() + "-" + m + "-" + d;
+  }
+  function studyDone(date) {
+    try { return localStorage.getItem(studyKey(date)) === "1"; } catch (e) { return false; }
+  }
+  function studyToggle(date) {
+    var key = studyKey(date);
+    try {
+      if (studyDone(date)) localStorage.removeItem(key);
+      else localStorage.setItem(key, "1");
+    } catch (e) {}
+    afterChange();
+  }
+  function studyCounts() {
+    var now = new Date();
+    var month = 0;
+    for (var d = 1; d <= now.getDate(); d++) {
+      if (studyDone(new Date(now.getFullYear(), now.getMonth(), d))) month++;
+    }
+    var streak = 0;
+    var i = studyDone(now) ? 0 : 1;
+    while (i < 90) {
+      var dd = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      if (!studyDone(dd)) break;
+      streak++;
+      i++;
+    }
+    return { month: month, streak: streak };
+  }
+
+  function studyLang(flag, label, word, sub, meaning, ex, exko) {
+    var box = el("div", "lang");
+    box.appendChild(el("div", "lh", flag + " " + label));
+    var w = el("div", "w");
+    w.appendChild(el("b", null, word));
+    if (sub) w.appendChild(el("span", "p", sub));
+    if (meaning) w.appendChild(el("span", "m", "= " + meaning));
+    box.appendChild(w);
+    box.appendChild(el("div", "ex", ex));
+    box.appendChild(el("div", "exko", exko));
+    return box;
+  }
+
+  function studyBlock() {
+    var date = studyDateFor(studyOffset);
+    var w = STUDY_WORDS[studyIndexFor(date)];
+    var done = studyDone(date);
+    var dnames = ["일", "월", "화", "수", "목", "금", "토"];
+    var isToday = studyOffset === 0;
+
+    var box = el("div", "study");
+
+    var top = el("div", "study-top");
+    top.appendChild(el("span", "study-t", "📚 하루 한 단어 · 영어 & 일본어"));
+    top.appendChild(el("span", "study-day",
+      (date.getMonth() + 1) + "/" + date.getDate() + " (" + dnames[date.getDay()] + ") · Day " + studyDayNumber(date)));
+    box.appendChild(top);
+
+    var kw = el("div", "study-kw");
+    kw.appendChild(el("b", null, w[0]));
+    kw.appendChild(el("span", null, done ? "✓ 학습 완료" : (isToday ? "오늘의 키워드" : "이 날의 키워드")));
+    box.appendChild(kw);
+
+    box.appendChild(studyLang("🇬🇧", "ENGLISH", w[1], w[2], w[3], w[4], w[5]));
+    box.appendChild(studyLang("🇯🇵", "日本語", w[6], w[7], w[8], w[9], w[10]));
+
+    var nav = el("div", "study-nav");
+
+    var prev = el("button", null, "‹ 이전");
+    prev.type = "button";
+    prev.addEventListener("click", function () { studyOffset -= 1; afterChange(); });
+
+    var next = el("button", null, "다음 ›");
+    next.type = "button";
+    next.addEventListener("click", function () { studyOffset += 1; afterChange(); });
+
+    nav.appendChild(prev);
+    nav.appendChild(next);
+
+    if (!isToday) {
+      var todayBtn = el("button", null, "오늘");
+      todayBtn.type = "button";
+      todayBtn.addEventListener("click", function () { studyOffset = 0; afterChange(); });
+      nav.appendChild(todayBtn);
+    }
+
+    var doneBtn = el("button", "done" + (done ? " on" : ""),
+      done ? "✓ 학습 완료" : (isToday ? "오늘 학습 완료" : "이 날 학습 완료"));
+    doneBtn.type = "button";
+    doneBtn.setAttribute("aria-pressed", done ? "true" : "false");
+    doneBtn.addEventListener("click", function () { studyToggle(date); });
+    nav.appendChild(doneBtn);
+
+    box.appendChild(nav);
+
+    var c = studyCounts();
+    box.appendChild(el("div", "study-streak",
+      "이번 달 " + c.month + "일 완료 · 연속 " + c.streak + "일" +
+      (isToday ? "" : " · ‘오늘’을 누르면 오늘로 돌아옵니다")));
+
+    return box;
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -1394,6 +1621,10 @@
     if (showEvents) {
       body.appendChild(evBlock());
       body.appendChild(el("div", "ev-sec", "기타 메모"));
+    }
+    if (openId === "future") {
+      body.appendChild(studyBlock());
+      body.appendChild(el("div", "ev-sec", "미래 To-Do"));
     }
     if (items.length === 0) {
       if (!showEvents) {
