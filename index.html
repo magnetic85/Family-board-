@@ -1445,6 +1445,7 @@ var STUDY_START = "2026-12-08";
   var ttsActiveBtn = null;
   var ttsNoteEl = null;
   var ttsNoteTimer = null;
+  var ttsStartTimer = null;
 
   function ttsSupported() {
     return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function");
@@ -1514,11 +1515,13 @@ var STUDY_START = "2026-12-08";
       u.volume = 1;
       var v = ttsVoiceFor(lang);
       if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      u.onstart = function () { clearTimeout(ttsStartTimer); };
       u.onend = function () {
         if (btn) btn.classList.remove("on");
         if (ttsActiveBtn === btn) ttsActiveBtn = null;
       };
       u.onerror = function (ev) {
+        clearTimeout(ttsStartTimer);
         if (btn) btn.classList.remove("on");
         if (ttsActiveBtn === btn) ttsActiveBtn = null;
         var err = ev && ev.error;
@@ -1528,6 +1531,17 @@ var STUDY_START = "2026-12-08";
       synth.speak(u);
       ttsActiveBtn = btn || null;
       if (btn) btn.classList.add("on");
+      /* speechSynthesis가 있어도 소리 없이 끝나는 기기를 위한 안전장치 */
+      clearTimeout(ttsStartTimer);
+      ttsStartTimer = setTimeout(function () {
+        try {
+          if (synth.speaking === false && synth.pending === false && ttsActiveBtn === btn) {
+            if (btn) btn.classList.remove("on");
+            ttsActiveBtn = null;
+            ttsNotice("이 기기에서는 음성을 재생하지 못했어요. 아래 발음 표기를 참고해 주세요.");
+          }
+        } catch (e) {}
+      }, 1500);
     } catch (e) {
       if (btn) btn.classList.remove("on");
       ttsNotice("이 기기에서는 음성 재생을 지원하지 않아 발음을 들을 수 없습니다.");
@@ -1569,6 +1583,7 @@ var STUDY_START = "2026-12-08";
   function studyBlock() {
     /* 날짜를 넘기면 읽던 발음은 멈춥니다. */
     if (ttsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    clearTimeout(ttsStartTimer);
     ttsClearActive();
     var date = studyDateFor(studyOffset);
     var w = STUDY_WORDS[studyIndexFor(date)];
