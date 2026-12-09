@@ -879,6 +879,39 @@
   .study-nav .done.on:hover { color: #fff; }
   .study-streak { font-size: 10.5px; color: var(--ink-muted); margin-top: 7px; line-height: 1.5; }
 
+  /* 🔊 발음 듣기 */
+  .tts {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 11px;
+    line-height: 1.5;
+    font-family: inherit;
+    cursor: pointer;
+    align-self: center;
+    flex: 0 0 auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tts:hover { border-color: #BBD4F6; color: var(--accent); }
+  .tts:active { transform: scale(0.96); }
+  .tts.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .lang .ex-row { display: flex; align-items: flex-start; gap: 6px; margin-top: 5px; }
+  .lang .ex-row .ex { margin-top: 0; flex: 1 1 auto; min-width: 0; }
+  .lang .ex-row .tts { margin-top: 1px; }
+  .tts-note {
+    margin-top: 8px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .tts-note[hidden] { display: none; }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -1406,21 +1439,137 @@ var STUDY_START = "2026-12-08";
     return { month: month, streak: streak };
   }
 
-  function studyLang(flag, label, word, sub, meaning, ex, exko, pron) {
+  /* ---------------- 🔊 발음 듣기 (TTS) : 영어 en-US / 일본어 ja-JP ---------------- */
+  var TTS_LANG = { en: "en-US", jp: "ja-JP" };
+  var TTS_KO = { en: "영어", jp: "일본어" };
+  var ttsActiveBtn = null;
+  var ttsNoteEl = null;
+  var ttsNoteTimer = null;
+
+  function ttsSupported() {
+    return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function");
+  }
+
+  /* voices 목록은 비어 있거나 늦게 채워질 수 있어, 있으면 언어가 맞는 음성을 고르고
+     없으면 utterance.lang만으로 재생합니다. */
+  function ttsVoiceFor(lang) {
+    try {
+      var synth = window.speechSynthesis;
+      if (!synth || typeof synth.getVoices !== "function") return null;
+      var voices = synth.getVoices() || [];
+      if (!voices.length) return null;
+      var want = String(lang).toLowerCase();
+      var base = want.split("-")[0];
+      var norm = function (v) {
+        return String((v && (v.lang || v.language)) || "").toLowerCase().replace("_", "-");
+      };
+      var exact = voices.filter(function (v) { return norm(v) === want; });
+      if (exact.length) return exact.filter(function (v) { return v.localService; })[0] || exact[0];
+      var same = voices.filter(function (v) { return norm(v).indexOf(base) === 0; });
+      if (same.length) return same.filter(function (v) { return v.localService; })[0] || same[0];
+    } catch (e) {}
+    return null;
+  }
+
+  /* 일본어 예문의 후리가나(漢字(かな)) 괄호를 걷어내 순수 일본어만 남깁니다. */
+  function ttsJaPure(text) {
+    return String(text || "").replace(/[（(][^）)]*[）)]/g, "").replace(/\s{2,}/g, " ").trim();
+  }
+
+  /* 일본어 단어는 읽기(かな) 부분만 씁니다 — 로마자·한글 표기는 읽지 않습니다. */
+  function ttsJaWord(word, reading) {
+    var r = String(reading || "").split(/[（(\s]/)[0].trim();
+    return r || String(word || "").trim();
+  }
+
+  function ttsNotice(text) {
+    if (!ttsNoteEl) return;
+    ttsNoteEl.textContent = text;
+    ttsNoteEl.hidden = false;
+    clearTimeout(ttsNoteTimer);
+    ttsNoteTimer = setTimeout(function () { if (ttsNoteEl) ttsNoteEl.hidden = true; }, 5000);
+  }
+
+  function ttsClearActive() {
+    if (ttsActiveBtn) ttsActiveBtn.classList.remove("on");
+    ttsActiveBtn = null;
+  }
+
+  function ttsSpeak(text, langKey, btn) {
+    var clean = String(text || "").trim();
+    if (!clean) return;
+    if (!ttsSupported()) {
+      ttsNotice("이 기기에서는 음성 재생을 지원하지 않아 발음을 들을 수 없습니다.");
+      return;
+    }
+    var lang = TTS_LANG[langKey] || "en-US";
+    try {
+      var synth = window.speechSynthesis;
+      synth.cancel();
+      ttsClearActive();
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = lang;
+      u.rate = langKey === "jp" ? 0.9 : 0.85;
+      u.pitch = 1;
+      u.volume = 1;
+      var v = ttsVoiceFor(lang);
+      if (v) { u.voice = v; if (v.lang) u.lang = v.lang; }
+      u.onend = function () {
+        if (btn) btn.classList.remove("on");
+        if (ttsActiveBtn === btn) ttsActiveBtn = null;
+      };
+      u.onerror = function (ev) {
+        if (btn) btn.classList.remove("on");
+        if (ttsActiveBtn === btn) ttsActiveBtn = null;
+        var err = ev && ev.error;
+        if (err === "canceled" || err === "interrupted") return;
+        ttsNotice("발음을 재생하지 못했습니다. 잠시 후 다시 눌러 주세요.");
+      };
+      synth.speak(u);
+      ttsActiveBtn = btn || null;
+      if (btn) btn.classList.add("on");
+    } catch (e) {
+      if (btn) btn.classList.remove("on");
+      ttsNotice("이 기기에서는 음성 재생을 지원하지 않아 발음을 들을 수 없습니다.");
+    }
+  }
+
+  function ttsButton(langKey, text, what) {
+    var b = el("button", "tts", "🔊");
+    b.type = "button";
+    var label = (TTS_KO[langKey] || "") + " " + what + " 발음 듣기";
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      ttsSpeak(text, langKey, b);
+    });
+    return b;
+  }
+
+  function studyLang(langKey, flag, label, word, sub, meaning, ex, exko, pron) {
     var box = el("div", "lang");
     box.appendChild(el("div", "lh", flag + " " + label));
     var w = el("div", "w");
     w.appendChild(el("b", null, word));
+    w.appendChild(ttsButton(langKey, langKey === "jp" ? ttsJaWord(word, sub) : word, "단어"));
     if (sub) w.appendChild(el("span", "p", sub));
     if (meaning) w.appendChild(el("span", "m", "= " + meaning));
     box.appendChild(w);
-    box.appendChild(el("div", "ex", ex));
+    var exRow = el("div", "ex-row");
+    exRow.appendChild(ttsButton(langKey, langKey === "jp" ? ttsJaPure(ex) : ex, "예문"));
+    exRow.appendChild(el("div", "ex", ex));
+    box.appendChild(exRow);
     if (pron) box.appendChild(el("div", "expron", "발음 · " + pron));
     box.appendChild(el("div", "exko", exko));
     return box;
   }
 
   function studyBlock() {
+    /* 날짜를 넘기면 읽던 발음은 멈춥니다. */
+    if (ttsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    ttsClearActive();
     var date = studyDateFor(studyOffset);
     var w = STUDY_WORDS[studyIndexFor(date)];
     var done = studyDone(date);
@@ -1440,8 +1589,8 @@ var STUDY_START = "2026-12-08";
     kw.appendChild(el("span", null, done ? "✓ 학습 완료" : (isToday ? "오늘의 키워드" : "이 날의 키워드")));
     box.appendChild(kw);
 
-    box.appendChild(studyLang("🇬🇧", "ENGLISH", w[1], w[2], w[3], w[4], w[5]));
-    box.appendChild(studyLang("🇯🇵", "日本語", w[6], w[7], w[8], w[9], w[10], w[11]));
+    box.appendChild(studyLang("en", "🇬🇧", "ENGLISH", w[1], w[2], w[3], w[4], w[5]));
+    box.appendChild(studyLang("jp", "🇯🇵", "日本語", w[6], w[7], w[8], w[9], w[10], w[11]));
 
     var nav = el("div", "study-nav");
 
@@ -1473,6 +1622,11 @@ var STUDY_START = "2026-12-08";
     box.appendChild(nav);
 
     var c = studyCounts();
+    var note = el("div", "tts-note");
+    note.setAttribute("role", "status");
+    note.hidden = true;
+    ttsNoteEl = note;
+    box.appendChild(note);
     box.appendChild(el("div", "study-streak",
       "이번 달 " + c.month + "일 완료 · 연속 " + c.streak + "일" +
       (isToday ? "" : " · ‘오늘’을 누르면 오늘로 돌아옵니다")));
