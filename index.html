@@ -710,7 +710,7 @@
   }
   .save-note { margin-top: 7px; font-size: 11px; color: var(--ink-muted); text-align: center; }
 
-  /* 특수임무·기타팀 — 이벤트 참여현황 */
+  /* 특수임무지원팀 — 이벤트 참여현황 */
   .ev-block { margin-bottom: 13px; }
   .ev-head {
     display: flex;
@@ -1077,14 +1077,14 @@
       ]
     },
     {
-      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "이벤트 참여현황",
+      id: "etc", emoji: "📌", name: "특수임무지원팀", short: "특수임무", role: "이벤트 참여현황",
       line: "이벤트 참여현황만 깔끔하게 모아 뒀어요.", color: "#C8CFD9", tint: "#F0F3F7",
       pin: { x: 61, y: 45, place: "c" },
       items: []
     }
   ];
 
-  /* 특수임무·기타팀 — 공공기관·기업·민간 이벤트 참여현황
+  /* 특수임무지원팀 — 공공기관·기업·민간 이벤트 참여현황
      주최 · 이벤트명 · 발표일 · 경품 · 상태만 담습니다(개인정보 없음). */
   var EVENTS = [
     { id: "ev-rice",  host: "한국쌀산업연합회", name: "2026 쌀력고사 듣기평가", date: "2026-12-17", when: "12/17(목) 개별 발송", prize: "네이버페이 5천원 · 1,000명" },
@@ -1114,7 +1114,8 @@
     { id: "ev-moducard", host: "대한민국 정부", name: "「모두의 카드」 정책 홍보 설문", date: "2026-12-18", when: "12/18(금) 개별 안내", prize: "백화점 3만원 5명·치킨 10명·커피 85명" },
     { id: "ev-anyang", host: "안양시", name: "2026 시민이 뽑은 10대 뉴스 투표", date: "2026-12-31", when: "12월 중 상품권 발송 · 발표일 미공지", prize: "메가커피 기프티콘 · 50명", noDday: true },
     { id: "ev-gyeyang-tour", host: "인천 계양구", name: "함께 만드는 계양 관광 설문+퀴즈", date: "2026-12-21", when: "12/21(월) 발표", prize: "네이버페이 1만원 100명·투썸 200명" },
-    { id: "ev-goodprice", host: "행정안전부 착한가격업소", name: "이용자 만족도 설문조사", date: "2026-12-31", when: "12월 중 공지사항 게시", prize: "편의점 5천원 100명·아이스크림 1만원 3명", noDday: true }
+    { id: "ev-goodprice", host: "행정안전부 착한가격업소", name: "이용자 만족도 설문조사", date: "2026-12-31", when: "12월 중 공지사항 게시", prize: "편의점 5천원 100명·아이스크림 1만원 3명", noDday: true },
+    { id: "ev-gsis", host: "한국여성정책연구원 성인지통계", name: "12월 성인지통계 퀴즈 이벤트", date: "2027-01-14", when: "2027.1.14(목) 발표", prize: "모바일 문화상품권 · 30명" }
   ];
   var EVENTS_DEPT = "etc";
 
