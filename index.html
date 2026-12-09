@@ -1077,16 +1077,14 @@
       ]
     },
     {
-      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "이벤트·기타 메모",
+      id: "etc", emoji: "📌", name: "특수임무·기타팀", short: "기타", role: "이벤트 참여현황",
       line: "이벤트 참여현황과 잊으면 안 될 메모를 모아 뒀어요.", color: "#C8CFD9", tint: "#F0F3F7",
       pin: { x: 61, y: 45, place: "c" },
-      items: [
-        { id: "etc-memo-ideas", text: "중요 메모 · 아이디어 기록" }
-      ]
+      items: []
     }
   ];
 
-  /* 특수임무·기타팀 — 공공기관·지자체 퀴즈 이벤트 참여현황
+  /* 특수임무·기타팀 — 공공기관·기업·민간 이벤트 참여현황
      주최 · 이벤트명 · 발표일 · 경품 · 상태만 담습니다(개인정보 없음). */
   var EVENTS = [
     { id: "ev-rice",  host: "한국쌀산업연합회", name: "2026 쌀력고사 듣기평가", date: "2026-12-17", when: "12/17(목) 개별 발송", prize: "네이버페이 5천원 · 1,000명" },
@@ -1107,7 +1105,14 @@
     { id: "ev-daedeok", host: "대전 대덕구", name: "「대덕라이프」 12월호 십자말풀이", date: "2026-12-20", when: "12/20(일) 마감 · 이후 개별 문자", prize: "기프티콘 · 추첨" },
     { id: "ev-happyedu", host: "교육부", name: "「행복한교육」 2026 겨울호 빈칸 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 상품권 · 추첨" },
     { id: "ev-icouncil", host: "인천광역시의회", name: "「인천의정소식」 166호 숨은공간 퀴즈", date: "2027-01-30", when: "1/30(토) 마감 · 제167호 발간 시 개별 안내", prize: "커피 기프티콘 · 6명" },
-    { id: "ev-gangnamlife", host: "강남구 「강남라이프」", name: "Vol.376 12월 가로세로퀴즈", date: "2027-01-01", when: "12/20(일) 마감 · 2027.1.1 이후 발표", prize: "이마트 3만원권 · 20명" }
+    { id: "ev-gangnamlife", host: "강남구 「강남라이프」", name: "Vol.376 12월 가로세로퀴즈", date: "2027-01-01", when: "12/20(일) 마감 · 2027.1.1 이후 발표", prize: "이마트 3만원권 · 20명" },
+    { id: "ev-kspo-axis", host: "축산물품질평가원", name: "2026 홍보 만족도 조사", date: "2026-12-11", when: "12/11(금) 발표", prize: "투썸플레이스 5천원권 · 40명" },
+    { id: "ev-mcst-sns", host: "문화체육관광부", name: "2026 정부 SNS 디지털 소통 온라인 조사", date: "2026-12-17", when: "12/17(목) 발표 · 12/23 지급", prize: "온누리상품권 3만원 50명·커피 450명" },
+    { id: "ev-tongyeong", host: "통영시", name: "통영 대표 명품 수산물 선정 설문", date: "2026-12-23", when: "12/23(수) 발표", prize: "스타벅스 5천원권 · 100명" },
+    { id: "ev-gwangsan", host: "광주 광산구", name: "2026 SNS 채널 만족도 조사", date: "2026-12-15", when: "12/15(화) 발표", prize: "배달앱 1만원 쿠폰 · 100명" },
+    { id: "ev-yangcheon", host: "서울 양천구", name: "2026 양천구 10대 뉴스 투표", date: "2026-12-18", when: "12/18(금) 발표", prize: "모바일 상품권 1만원 · 200명" },
+    { id: "ev-moducard", host: "대한민국 정부", name: "「모두의 카드」 정책 홍보 설문", date: "2026-12-18", when: "12/18(금) 개별 안내", prize: "백화점 3만원 5명·치킨 10명·커피 85명" },
+    { id: "ev-anyang", host: "안양시", name: "2026 시민이 뽑은 10대 뉴스 투표", date: "2026-12-31", when: "12월 중 상품권 발송 · 발표일 미공지", prize: "메가커피 기프티콘 · 50명", noDday: true }
   ];
   var EVENTS_DEPT = "etc";
 
@@ -1165,7 +1170,7 @@ var STUDY_START = "2026-12-08";
 
   /* 이전 버전에서 땡이 전담실에만 들어 있던 제주 항공편 기본 일정.
      가족 전체 일정으로 옮겼으므로 이미 저장된 사본에서도 걷어냅니다. */
-  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true };
+  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true, "etc-memo-ideas": true };
 
   /* 기본 일정 ID 목록 (사용자가 지운 기본 항목을 기억하는 데 씁니다) */
   var DEFAULT_IDS = {};
@@ -1707,7 +1712,6 @@ var STUDY_START = "2026-12-08";
     var showEvents = openId === EVENTS_DEPT;
     if (showEvents) {
       body.appendChild(evBlock());
-      body.appendChild(el("div", "ev-sec", "기타 메모"));
     }
     if (openId === "future") {
       body.appendChild(studyBlock());
