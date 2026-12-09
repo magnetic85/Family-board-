@@ -248,6 +248,46 @@
     .hero-hint { font-size: 11px; }
   }
 
+  /* 가족 전체 일정 (모두의 일정) */
+  .fam {
+    margin-top: 14px;
+    background: linear-gradient(180deg, #EFF6FF, var(--surface) 62%);
+    border: 1px solid #BFD9FF;
+    border-radius: 16px;
+    padding: 12px 14px 11px;
+    box-shadow: var(--shadow);
+  }
+  .fam-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .fam-head .t { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
+  .fam-head .dday {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 800;
+    color: #1D4ED8;
+    background: #E7F1FD;
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+  .fam-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 5px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .fam-row .em { flex: 0 0 auto; font-size: 13px; line-height: 1.4; }
+  .fam-row .tx { min-width: 0; }
+  .fam-row .sub { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+
   /* 지금 본부에서는 */
   .now { margin-top: 18px; }
   .now-head {
@@ -558,6 +598,19 @@
   .sheet-foot.hide { display: none; }
 
   /* 대회의실(전체 통합) */
+  .mtg-fam {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 5px 8px;
+    background: linear-gradient(180deg, #EFF6FF, var(--surface));
+    border: 1px solid #BFD9FF;
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 13px;
+  }
+  .mtg-fam .t { font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .mtg-fam .l { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; }
   .mtg-group {
     margin-bottom: 12px;
     padding-bottom: 4px;
@@ -894,6 +947,16 @@
     <div class="hero-hint">👆 핀을 누르면 부서별 · 전체 통합 회의실이 열립니다</div>
   </section>
 
+  <section class="fam" aria-label="가족 전체 일정">
+    <div class="fam-head">
+      <span class="t">👨‍👩‍👧‍👦 가족 전체 일정</span>
+      <span class="dday" id="fam-dday">제주 여행</span>
+    </div>
+    <div class="fam-row"><span class="em">🏝️</span><span class="tx">12/26(토)~30(수) 제주 4박 5일 가족 여행 (4인 전원)<span class="sub">제주시 2박 + 서귀포 2박 · 네 명 모두의 일정입니다</span></span></div>
+    <div class="fam-row"><span class="em">🛫</span><span class="tx">12/26(토) 16:15~17:30 KE1149 김포 → 제주<span class="sub">출발편 · 가족 4인 탑승</span></span></div>
+    <div class="fam-row"><span class="em">🛬</span><span class="tx">12/30(수) 19:40~20:55 KE1316 제주 → 김포<span class="sub">귀국편 · 16:00 렌터카 반납 후 공항</span></span></div>
+  </section>
+
   <section class="now">
     <div class="now-head">
       <h2>지금 본부에서는</h2>
@@ -946,9 +1009,8 @@
       line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
       pin: { x: 18, y: 34, place: "c" },
       items: [
-        { id: "ddang-trip-lodging", text: "연말 가족 여행(12/26~30) 숙소·렌터카 상의" },
-        { id: "ddang-flight-1226", text: "[12/26 토 16:15~17:30] KE1149 김포 → 제주" },
-        { id: "ddang-flight-1230", text: "[12/30 수 19:40~20:55] KE1316 제주 → 김포" },
+        { id: "ddang-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
+        { id: "ddang-trip-lodging", text: "여행 숙소·렌터카 상의 (제주시 2박 + 서귀포 2박)" },
         { id: "ddang-rise-briefing-1216", text: "[12/16 수 10:30] 라이즈마두 2027 입학설명회 (오후유치부·초등부, 사전예약)" },
         { id: "ddang-rise-winter-0106", text: "[1/6 수~1/19 화] 라이즈마두 겨울특강 직업체험 교실 (초1~3, 09:40~14:40)" },
         { id: "ddang-rise-notice", text: "라이즈마두 12월 원내 방학·행사는 키즈노트 공지 (일정표 수신 시 추가)" }
@@ -959,6 +1021,7 @@
       line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
       pin: { x: 34, y: 29, place: "c" },
       items: [
+        { id: "ddoi-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "ddoi-1208-flu-doc", text: "[12/8 화] 독감 진단서 제출 마감" },
         { id: "ddoi-1208-council-election", text: "[12/8 화] 학생자치회장 선거" },
         { id: "ddoi-1218-festival", text: "[12/18 금] 학교 페스티벌" },
@@ -970,6 +1033,7 @@
       line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
       pin: { x: 50, y: 25, place: "c" },
       items: [
+        { id: "ddomi-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "ddomi-1208-vice-chair", text: "[12/8 화] 전교임원선거 (부회장 지원)" },
         { id: "ddomi-1228-field-trip", text: "[12/28~30] 여행 기간 체험학습 확인" },
         { id: "ddomi-1231-closing", text: "[12/31 목] 겨울방학식 · 종업식" }
@@ -980,6 +1044,7 @@
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
       pin: { x: 12, y: 57, place: "c" },
       items: [
+        { id: "personal-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "personal-1208-team-dinner", text: "[12/8 화] 팀 회식" },
         { id: "personal-1210-contract", text: "[12/10 목] 계약종료 확인 · 저녁 약속" },
         { id: "personal-1211-kimjang", text: "[12/11 금] 김장" },
@@ -1097,6 +1162,10 @@ var STUDY_START = "2026-12-08";
   var lastDeleted = null;
   var toastTimer = null;
 
+  /* 이전 버전에서 땡이 전담실에만 들어 있던 제주 항공편 기본 일정.
+     가족 전체 일정으로 옮겼으므로 이미 저장된 사본에서도 걷어냅니다. */
+  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true };
+
   /* 기본 일정 ID 목록 (사용자가 지운 기본 항목을 기억하는 데 씁니다) */
   var DEFAULT_IDS = {};
   DEPTS.forEach(function (d) {
@@ -1143,6 +1212,7 @@ var STUDY_START = "2026-12-08";
         arr.forEach(function (it) {
           if (!it || typeof it.text !== "string" || it.text.trim() === "") return;
           var id = String(it.id || uid());
+          if (RETIRED_IDS[id]) return;
           if (seen[id]) return;
           seen[id] = true;
           kept.push({ id: id, text: it.text, done: !!it.done });
@@ -1688,6 +1758,13 @@ var STUDY_START = "2026-12-08";
       body.appendChild(e);
       return;
     }
+
+    /* 가족 전체 일정 — 어느 부서에도 속하지 않는 모두의 일정을 맨 위에 */
+    var famBox = el("div", "mtg-fam");
+    famBox.appendChild(el("span", "t", "👨‍👩‍👧‍👦 가족 전체 일정"));
+    famBox.appendChild(el("span", "l", "12/26(토)~30(수) 제주 4박 5일 (4인 전원) · KE1149 12/26 16:15 / KE1316 12/30 19:40"));
+    body.appendChild(famBox);
+
     DEPTS.forEach(function (d) {
       var waiting = state.items[d.id].filter(function (i) { return !i.done; });
       var evExtra = d.id === EVENTS_DEPT ? evPending() : 0;
@@ -1894,6 +1971,17 @@ var STUDY_START = "2026-12-08";
   document.getElementById("today-sub").textContent =
     now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." +
     String(now.getDate()).padStart(2, "0") + " (" + dnames[now.getDay()] + ") · 일곱 부서가 오늘을 함께 굴러갑니다";
+
+  /* 가족 전체 일정 — 제주 여행 D-day */
+  (function famDday() {
+    var box = document.getElementById("fam-dday");
+    if (!box) return;
+    var n = new Date();
+    var start = new Date(2026, 11, 26);
+    var todayMid = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    var d = Math.round((start - todayMid) / 86400000);
+    box.textContent = d > 0 ? "제주 여행 D-" + d : d === 0 ? "오늘 제주 출발!" : "제주 여행 기록";
+  })();
 
   renderPins();
   renderList();
