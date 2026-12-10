@@ -91,7 +91,7 @@
   }
   function hair(g, color, o) {
     o = o || {};
-    var mat = m(color);
+    var mat = m("#ff00ff");
     cap(g, 0.575, mat, [0, 1.155, -0.03], [-(0.06 + (o.tilt || 0)), 0, 0], o.theta || 0.40);
     if (o.back) { ball(g, 0.44, mat, [0, 1.04, -0.2], [1.02, 0.92, 0.72]); }
     if (o.side) {
