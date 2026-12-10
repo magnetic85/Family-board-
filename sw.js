@@ -11,8 +11,8 @@ const ASSETS = [
   "./apple-touch-icon.png",
   "./three.min.js?v=36",
   "./heroes3d.js?v=36",
-  "./office-bg.webp",
-  "./office-bg.jpg"
+  "./office-bg.webp?v=36",
+  "./office-bg.jpg?v=36"
 ];
 
 self.addEventListener("install", (event) => {
