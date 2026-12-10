@@ -1,5 +1,5 @@
 /* 우리 집 비서 본부 - 오프라인 우선 서비스 워커 */
-const CACHE = "family-office-v38";
+const CACHE = "family-office-v39";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,10 +9,10 @@ const ASSETS = [
   "./icon-512.png",
   "./icon-maskable-512.png",
   "./apple-touch-icon.png",
-  "./three.min.js?v=38",
-  "./heroes3d.js?v=38",
-  "./office-bg.webp?v=38",
-  "./office-bg.jpg?v=38"
+  "./three.min.js?v=39",
+  "./heroes3d.js?v=39",
+  "./office-bg.webp?v=39",
+  "./office-bg.jpg?v=39"
 ];
 
 self.addEventListener("install", (event) => {
