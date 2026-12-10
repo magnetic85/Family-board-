@@ -1,5 +1,5 @@
 /* 우리 집 비서 본부 - 오프라인 우선 서비스 워커 */
-const CACHE = "family-office-v33";
+const CACHE = "family-office-v34";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,8 +9,8 @@ const ASSETS = [
   "./icon-512.png",
   "./icon-maskable-512.png",
   "./apple-touch-icon.png",
-  "./three.min.js?v=33",
-  "./heroes3d.js?v=33",
+  "./three.min.js?v=34",
+  "./heroes3d.js?v=34",
   "./office-bg.webp",
   "./office-bg.jpg"
 ];
