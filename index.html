@@ -926,6 +926,39 @@
     .ipo-sell { background: rgba(107, 166, 255, 0.14); }
   }
   .ipo-sell .i { flex: 0 0 auto; font-size: 12px; line-height: 1.4; }
+  .ipo-guide {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    margin-top: 7px;
+    overflow: hidden;
+  }
+  .ipo-guide summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .ipo-guide summary::-webkit-details-marker { display: none; }
+  .ipo-guide summary .ar {
+    flex: 0 0 auto;
+    font-size: 10px;
+    color: var(--ink-muted);
+    transition: transform 0.15s ease;
+  }
+  .ipo-guide:not([open]) summary .ar { transform: rotate(-90deg); }
+  .ipo-guide[open] summary { border-bottom: 1px solid var(--line); }
+  .ipo-guide .body { display: grid; gap: 8px; padding: 9px 10px 10px; }
+  .ipo-guide .g { font-size: 11px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+  .ipo-guide .g b { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 2px; }
+  .ipo-guide .g .std { display: block; margin-top: 2px; font-weight: 800; color: var(--accent); }
+  .ipo-guide .g .note { display: block; margin-top: 1px; color: var(--ink-muted); font-size: 10.5px; }
   .ipo-grp {
     display: flex;
     align-items: center;
@@ -1849,6 +1882,28 @@ var STUDY_START = "2026-12-08";
     sell.appendChild(el("span", "i", "💡"));
     sell.appendChild(el("span", null, IPO_SELL));
     box.appendChild(sell);
+
+    var guide = document.createElement("details");
+    guide.className = "ipo-guide";
+    guide.open = true;
+    var gsum = document.createElement("summary");
+    gsum.appendChild(el("span", null, "📖 공모주 핵심 지표 보는 법"));
+    gsum.appendChild(el("span", "ar", "▾"));
+    var gbody = el("div", "body");
+    [
+      ["1) 기관 수요예측 경쟁률", "개인 청약 전에 큰손(기관)들이 사겠다고 줄 선 비율이에요.", "탄탄 기준 500:1~1,000:1 이상 + 공모가 밴드 상단 확정", ""],
+      ["2) 의무보유확약 비율", "기관이 배정 물량 중 상장 후 15일~6개월간 안 팔겠다고 잠근 비율이에요.", "탄탄 기준 15% 이상 — 높을수록 첫날 기관 매도 물량이 줄어 안전해요.", "확약 안 한 기관 물량과 개인 물량은 상장 당일부터 팔 수 있어요."]
+    ].forEach(function (it) {
+      var g = el("div", "g");
+      g.appendChild(el("b", null, it[0]));
+      g.appendChild(el("span", null, it[1]));
+      g.appendChild(el("span", "std", it[2]));
+      if (it[3]) g.appendChild(el("span", "note", it[3]));
+      gbody.appendChild(g);
+    });
+    guide.appendChild(gsum);
+    guide.appendChild(gbody);
+    box.appendChild(guide);
 
     box.appendChild(el("div", "ipo-grp", "이번 주 청약 (12/9~14)"));
     IPOS.forEach(function (c) { box.appendChild(ipoCard(c)); });
