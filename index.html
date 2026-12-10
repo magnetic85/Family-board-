@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리 집 비서 본부</title>
-<meta name="description" content="여덟 개 실이 각자의 방에서 오늘의 가족 업무를 맡고, 이사장석과 대회의실에서 한자리에 모으는 나만의 3D 오피스 본부">
+<meta name="description" content="여덟 개 실이 각자의 방에서 오늘의 가족 업무를 맡고, 같은 크기의 이사장실과 대회의실에서 한자리에 모으는 나만의 3D 오피스 본부">
 <meta name="theme-color" content="#F4F8FE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1109,7 +1109,7 @@
   .sav-meta { margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
   .sav-foot { margin-top: 9px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
 
-  /* 👑 이사장석 — 전체 현황 */
+  /* 👑 이사장실 — 전체 현황 */
   .chair-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
   .chair-top .t { font-size: 13px; font-weight: 800; }
   .chair-top .d { font-size: 10.5px; color: var(--ink-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -1262,7 +1262,7 @@
   <section class="hero" id="hero" aria-label="3D 오피스 본부">
     <picture>
       <source srcset="./office-bg.webp" type="image/webp">
-      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스의 빈 유리 방들 위로 어벤져스 히어로 피규어들이 서 있고, 왼쪽 앞 이사장석과 오른쪽 유리 대회의실에 긴 회의 테이블이 놓인 모습" fetchpriority="high" decoding="async">
+      <img src="./office-bg.jpg" width="1402" height="1122" alt="하얗고 파란 3D 아이소메트릭 오피스의 유리 방들 위로 어벤져스 히어로 피규어들이 서 있고, 오른쪽 유리 대회의실 뒤로 팀원 방과 같은 크기의 이사장실이 나란히 놓인 모습" fetchpriority="high" decoding="async">
     </picture>
     <canvas id="hero3d" aria-hidden="true"></canvas>
     <div id="pins"></div>
@@ -1321,8 +1321,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
-<script src="./three.min.js?v=35"></script>
-<script src="./heroes3d.js?v=35"></script>
+<script src="./three.min.js?v=36"></script>
+<script src="./heroes3d.js?v=36"></script>
 <script>
 (function () {
   "use strict";
@@ -1498,21 +1498,21 @@ var STUDY_START = "2026-12-08";
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
     line: "여덟 개 실의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
-    pin: { x: 82, y: 39 }
+    pin: { x: 86, y: 49.5 }
   };
 
-  /* 👑 이사장석 — 어벤져스 히어로 피규어가 서는 자리 (이사장 = 토르) */
+  /* 👑 이사장실 — 대회의실 뒤, 팀원 방과 똑같은 크기의 사무실 (이사장 = 토르) */
   var CHAIR = {
-    id: "chair", emoji: "👑", name: "이사장석", short: "이사장", role: "전체 총괄",
-    line: "여덟 개 실과 대회의실을 한자리에서 봅니다.", color: "#D6A448", tint: "#FFF6E3",
-    pin: { x: 17, y: 59 }
+    id: "chair", emoji: "👑", name: "이사장실", short: "이사장", role: "전체 총괄",
+    line: "팀원과 같은 사무실에서, 여덟 개 실과 한 팀으로 일합니다.", color: "#D6A448", tint: "#FFF6E3",
+    pin: { x: 83.6, y: 19.5 }
   };
 
   /* ✈️ 가족 여행 마스코트 (가족 전체 일정으로 이어집니다) */
   var TRIP = {
     id: "trip", emoji: "✈️", name: "가족 여행", short: "가족여행", role: "제주 4박 5일",
     line: "12/26(토)~30(수) 제주 4박 5일 · 4인 전원", color: "#39A0D8", tint: "#E4F4FD",
-    pin: { x: 69.5, y: 57 }
+    pin: { x: 68.5, y: 53 }
   };
 
   /* 어벤져스 히어로 SD 피규어 — x·y는 발끝 위치(이미지 %), h는 키(이미지 높이 %)
@@ -1520,16 +1520,16 @@ var STUDY_START = "2026-12-08";
      또미=캡틴 마블, 행정=헐크, 미래기획=비전, 재무투자=아이언맨,
      특수임무=호크아이, 가족여행=닥터 스트레인지 */
   var HERO_FIGURES = [
-    { id: "chair",    kind: "thor",    x: 17,   y: 67.6, h: 10.6, ry: 0.16 },
-    { id: "ddang",    kind: "witch",   x: 23,   y: 27.0, h: 8.2, ry: -0.12 },
-    { id: "ddoi",     kind: "spider",  x: 39,   y: 27.8, h: 8.0, ry: -0.06 },
-    { id: "ddomi",    kind: "marvel",  x: 54,   y: 28.6, h: 8.0, ry: 0.05 },
-    { id: "personal", kind: "cap",     x: 72.5, y: 29.4, h: 8.2, ry: 0.1 },
-    { id: "admin",    kind: "hulk",    x: 16.7, y: 48.6, h: 8.0, ry: -0.1 },
-    { id: "future",   kind: "vision",  x: 32.4, y: 49.6, h: 8.0, ry: 0.06 },
-    { id: "finance",  kind: "iron",    x: 47.8, y: 50.6, h: 8.0, ry: -0.05 },
-    { id: "etc",      kind: "hawk",    x: 63.5, y: 51.6, h: 8.0, ry: 0.08 },
-    { id: "trip",     kind: "strange", x: 69.5, y: 65,   h: 9.4, ry: -0.2 }
+    { id: "chair",    kind: "thor",    x: 83.6, y: 30.7, h: 8.6, ry: -0.06 },
+    { id: "ddang",    kind: "witch",   x: 23.0, y: 27.2, h: 8.2, ry: -0.12 },
+    { id: "ddoi",     kind: "spider",  x: 35.5, y: 28.1, h: 8.0, ry: -0.06 },
+    { id: "ddomi",    kind: "marvel",  x: 50.1, y: 28.7, h: 8.0, ry: 0.05 },
+    { id: "personal", kind: "cap",     x: 65.3, y: 29.7, h: 8.2, ry: 0.1 },
+    { id: "admin",    kind: "hulk",    x: 21.0, y: 49.1, h: 8.0, ry: -0.1 },
+    { id: "future",   kind: "vision",  x: 34.6, y: 50.0, h: 8.0, ry: 0.06 },
+    { id: "finance",  kind: "iron",    x: 48.0, y: 50.4, h: 8.0, ry: -0.05 },
+    { id: "etc",      kind: "hawk",    x: 62.1, y: 51.5, h: 8.0, ry: 0.08 },
+    { id: "trip",     kind: "strange", x: 68.5, y: 65,   h: 9.4, ry: -0.2 }
   ];
 
   function figureById(id) {
@@ -2271,7 +2271,7 @@ var STUDY_START = "2026-12-08";
     b.appendChild(el("span", "short", d.short));
 
     if (kind === "chair") {
-      b.setAttribute("aria-label", "이사장석 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
+      b.setAttribute("aria-label", "이사장실 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
     } else if (kind === "trip") {
       b.setAttribute("aria-label", "가족 여행 일정으로 이동");
     } else {
@@ -2309,7 +2309,7 @@ var STUDY_START = "2026-12-08";
       var pid = pins[i].getAttribute("data-dept");
       if (pid === CHAIR.id || pid === TRIP.id) {
         if (pid === CHAIR.id) {
-          pins[i].setAttribute("aria-label", "이사장석 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
+          pins[i].setAttribute("aria-label", "이사장실 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
         }
         continue;
       }
@@ -2465,7 +2465,7 @@ var STUDY_START = "2026-12-08";
     body.scrollTop = 0;
   }
 
-  /* 이사장석: 여덟 개 실의 오늘을 한 장으로 */
+  /* 이사장실: 여덟 개 실의 오늘을 한 장으로 */
   function renderChair() {
     body.innerHTML = "";
     var now = new Date();
