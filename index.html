@@ -1520,16 +1520,16 @@ var STUDY_START = "2026-12-08";
      또미=캡틴 마블, 행정=헐크, 미래기획=비전, 재무투자=아이언맨,
      특수임무=호크아이, 가족여행=닥터 스트레인지 */
   var HERO_FIGURES = [
-    { id: "chair",    kind: "thor",    x: 17,   y: 70,   h: 9.4, ry: 0.16 },
-    { id: "ddang",    kind: "witch",   x: 23,   y: 27.6, h: 7.4, ry: -0.12 },
-    { id: "ddoi",     kind: "spider",  x: 39,   y: 28.4, h: 7.2, ry: -0.06 },
-    { id: "ddomi",    kind: "marvel",  x: 54,   y: 29.2, h: 7.2, ry: 0.05 },
-    { id: "personal", kind: "cap",     x: 72.5, y: 30,   h: 7.4, ry: 0.1 },
-    { id: "admin",    kind: "hulk",    x: 16.7, y: 49.2, h: 7.2, ry: -0.1 },
-    { id: "future",   kind: "vision",  x: 32.4, y: 50.2, h: 7.2, ry: 0.06 },
-    { id: "finance",  kind: "iron",    x: 47.8, y: 51.2, h: 7.2, ry: -0.05 },
-    { id: "etc",      kind: "hawk",    x: 63.5, y: 52.2, h: 7.2, ry: 0.08 },
-    { id: "trip",     kind: "strange", x: 69.5, y: 66,   h: 8.4, ry: -0.2 }
+    { id: "chair",    kind: "thor",    x: 17,   y: 67.6, h: 10.6, ry: 0.16 },
+    { id: "ddang",    kind: "witch",   x: 23,   y: 27.0, h: 8.2, ry: -0.12 },
+    { id: "ddoi",     kind: "spider",  x: 39,   y: 27.8, h: 8.0, ry: -0.06 },
+    { id: "ddomi",    kind: "marvel",  x: 54,   y: 28.6, h: 8.0, ry: 0.05 },
+    { id: "personal", kind: "cap",     x: 72.5, y: 29.4, h: 8.2, ry: 0.1 },
+    { id: "admin",    kind: "hulk",    x: 16.7, y: 48.6, h: 8.0, ry: -0.1 },
+    { id: "future",   kind: "vision",  x: 32.4, y: 49.6, h: 8.0, ry: 0.06 },
+    { id: "finance",  kind: "iron",    x: 47.8, y: 50.6, h: 8.0, ry: -0.05 },
+    { id: "etc",      kind: "hawk",    x: 63.5, y: 51.6, h: 8.0, ry: 0.08 },
+    { id: "trip",     kind: "strange", x: 69.5, y: 65,   h: 9.4, ry: -0.2 }
   ];
 
   function figureById(id) {
@@ -1541,7 +1541,7 @@ var STUDY_START = "2026-12-08";
 
   /* 핀은 각 피규어 머리 바로 위에 오도록 맞춥니다. */
   HERO_FIGURES.forEach(function (f) {
-    var pin = { x: f.x, y: f.y - f.h - 1.4 };
+    var pin = { x: f.x, y: f.y - f.h - 2.6 };
     if (f.id === "chair") { CHAIR.pin = pin; }
     else if (f.id === "trip") { TRIP.pin = pin; }
     else {
