@@ -29,6 +29,9 @@
     --glass: rgba(255, 255, 255, 0.78);
     --glass-line: rgba(255, 255, 255, 0.96);
     --pin-ink: #17263C;
+    --ipo-red: #B42318; --ipo-red-bg: #FEE4E2;
+    --ipo-blue: #1D4ED8; --ipo-blue-bg: #DBEAFE;
+    --ipo-gray: #475569; --ipo-gray-bg: #E2E8F0;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -45,6 +48,9 @@
       --glass: rgba(255, 255, 255, 0.86);
       --glass-line: rgba(255, 255, 255, 0.98);
       --pin-ink: #0D1A2B;
+      --ipo-red: #FCA5A5; --ipo-red-bg: #3A1C1A;
+      --ipo-blue: #93C5FD; --ipo-blue-bg: #16243D;
+      --ipo-gray: #C3CEDA; --ipo-gray-bg: #232A34;
     }
   }
 
@@ -879,6 +885,140 @@
   .study-nav .done.on:hover { color: #fff; }
   .study-streak { font-size: 10.5px; color: var(--ink-muted); margin-top: 7px; line-height: 1.5; }
 
+  /* 📈 미래기획실 — 공모주 청약 정보 */
+  .ipo {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+    padding: 12px 12px 11px;
+    margin-bottom: 12px;
+  }
+  .ipo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .ipo-t { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .ipo-asof {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .ipo-sell {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 2px;
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .ipo-sell { background: rgba(107, 166, 255, 0.14); }
+  }
+  .ipo-sell .i { flex: 0 0 auto; font-size: 12px; line-height: 1.4; }
+  .ipo-grp {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 12px 0 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+  }
+  .ipo-grp::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--line); }
+  .ipo-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 10px 11px 11px;
+    margin-bottom: 8px;
+  }
+  .ipo-card:last-child { margin-bottom: 0; }
+  .ipo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ipo-nm { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .ipo-list {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ipo-list em { font-style: normal; font-size: 9.5px; font-weight: 800; opacity: 0.72; letter-spacing: 0.04em; }
+  .ipo-list b { font-size: 13.5px; font-weight: 800; }
+  .ipo-list i { font-style: normal; font-size: 9.5px; opacity: 0.72; }
+  .ipo-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .ipo-tag {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: var(--surface-soft);
+    color: var(--ink-muted);
+  }
+  .ipo-tag.red { background: var(--ipo-red-bg); color: var(--ipo-red); border-color: transparent; }
+  .ipo-tag.blue { background: var(--ipo-blue-bg); color: var(--ipo-blue); border-color: transparent; }
+  .ipo-tag.gray { background: var(--ipo-gray-bg); color: var(--ipo-gray); border-color: transparent; }
+  .ipo-rows { margin-top: 9px; display: grid; gap: 3px; }
+  .ipo-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 7px; font-size: 11.5px; line-height: 1.45; }
+  .ipo-row .k { color: var(--ink-muted); font-weight: 800; }
+  .ipo-row .v { color: var(--ink); word-break: keep-all; }
+  .ipo-idx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+  .ipo-idx > div {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    padding: 6px 8px;
+  }
+  .ipo-idx .k { display: block; font-size: 9.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+  .ipo-idx .v { display: block; margin-top: 1px; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ipo-idx .v.dim { font-size: 11px; color: var(--ink-muted); }
+  .ipo-view { margin-top: 9px; border-radius: 10px; padding: 8px 10px; background: rgba(180, 83, 9, 0.1); }
+  @media (prefers-color-scheme: dark) {
+    .ipo-view { background: rgba(251, 191, 36, 0.14); }
+    .ipo-view.wait { background: var(--surface-soft); }
+  }
+  .ipo-view .tag { font-size: 10.5px; font-weight: 800; color: #B45309; }
+  @media (prefers-color-scheme: dark) { .ipo-view .tag { color: #FBBF24; } }
+  .ipo-view p { margin: 3px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+  .ipo-view.wait { background: var(--surface-soft); }
+  .ipo-view.wait .tag { color: var(--ink-muted); }
+  .ipo-mini {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    padding: 9px 10px;
+    margin-bottom: 7px;
+  }
+  .ipo-mini .m { min-width: 0; }
+  .ipo-mini .nm { font-size: 14px; font-weight: 800; }
+  .ipo-mini .sub { margin-top: 2px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.45; word-break: keep-all; }
+  .ipo-mini .right { flex: 0 0 auto; text-align: right; }
+  .ipo-mini .right .lb { display: block; font-size: 9px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.04em; }
+  .ipo-mini .right .dd { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ipo-foot { margin-top: 9px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+
   /* 🔊 발음 듣기 */
   .tts {
     border: 1px solid var(--line);
@@ -1584,6 +1724,144 @@ var STUDY_START = "2026-12-08";
     return box;
   }
 
+  /* ---------------- 📈 미래기획실 : 공모주 청약 정보 ---------------- */
+  var IPO_ASOF = "12/10 12:20 기준";
+  var IPO_SELL = "매도 기준 메모 · 상장일 09:00~09:30 장 초반 매도 검토";
+
+  var IPOS = [
+    {
+      name: "다비오",
+      listDate: "12/18", listDay: "(금)", listNote: "",
+      tags: [["오늘 마감", "red"], ["확정 10,000원", ""]],
+      rows: [
+        ["청약", "12/9(수)~12/10(목) · 오늘 16:00 마감"],
+        ["공모가", "10,000원 확정 · 희망 12,300~16,600 (하단 -18.7%)"],
+        ["환불", "12/14(월)"],
+        ["주관", "대신증권 · 최소 10주(증거금 5만원)"]
+      ],
+      rate: "74.28 : 1", lock: "0.01%",
+      viewKind: "warn", viewTag: "주의 · 수요 약함",
+      view: "공모가가 희망밴드 하단 밑으로 내려갔고 의무보유확약이 사실상 없어 상장 첫날 매도 물량 부담이 큰 편이에요."
+    },
+    {
+      name: "인터엑스",
+      listDate: "12/21", listDay: "(월)", listNote: "",
+      tags: [["오늘 마감", "red"], ["확정 8,000원", ""]],
+      rows: [
+        ["청약", "12/9(수)~12/10(목) · 오늘 16:00 마감"],
+        ["공모가", "8,000원 확정 · 희망 10,000~13,000 (하단 -20%)"],
+        ["환불", "12/14(월)"],
+        ["주관", "한국투자증권(대표)·BNK투자증권"]
+      ],
+      rate: "83.81 : 1", lock: "0.08%",
+      viewKind: "warn", viewTag: "주의 · 수요 약함",
+      view: "공모가 하단 미만 확정·확약 0%대로 기관 수요가 약한 편이라 보수적으로 보는 게 좋아요."
+    },
+    {
+      name: "데스틴파워",
+      listDate: "12/22", listDay: "(화)", listNote: "예정",
+      tags: [["청약 예정 12/11~14", "blue"], ["확정가 공시 대기", ""]],
+      rows: [
+        ["청약", "12/11(금)~12/14(월) · 16:00 마감"],
+        ["공모가", "희망 8,000~11,000원 · 확정가는 12/10 공시 대기"],
+        ["환불", "12/16(수)"],
+        ["주관", "한국투자증권 단독"]
+      ],
+      rate: "", lock: "",
+      viewKind: "wait", viewTag: "판단 보류 · 공시 대기",
+      view: "확정 공모가·기관 경쟁률·의무보유확약이 오늘(12/10) 공시되면 수치로 다시 볼게요. 기술특례 상장이고 올해 상반기 매출의 87%가 두산퓨얼셀 한 곳에서 나와 고객 편중 위험은 짚어볼 부분이에요."
+    }
+  ];
+
+  var IPO_NEXT = [
+    { name: "KTE", when: "12/14(월)~15(화)", price: "19,000~23,000원", broker: "NH투자증권" },
+    { name: "엠디에스코리아", when: "12/14(월)~15(화)", price: "9,500~11,500원", broker: "미래에셋증권" },
+    { name: "제논", when: "12/14(월)~15(화)", price: "9,700~12,200원", broker: "삼성증권" }
+  ];
+
+  function ipoCard(c) {
+    var card = el("div", "ipo-card");
+
+    var head = el("div", "ipo-head");
+    head.appendChild(el("div", "ipo-nm", c.name));
+    var list = el("div", "ipo-list");
+    list.appendChild(el("em", null, "상장"));
+    list.appendChild(el("b", null, c.listDate));
+    if (c.listNote) list.appendChild(el("i", null, c.listNote));
+    list.appendChild(el("i", null, c.listDay));
+    head.appendChild(list);
+    card.appendChild(head);
+
+    var tags = el("div", "ipo-tags");
+    c.tags.forEach(function (t) {
+      tags.appendChild(el("span", "ipo-tag" + (t[1] ? " " + t[1] : ""), t[0]));
+    });
+    card.appendChild(tags);
+
+    var rows = el("div", "ipo-rows");
+    c.rows.forEach(function (r) {
+      var row = el("div", "ipo-row");
+      row.appendChild(el("span", "k", r[0]));
+      row.appendChild(el("span", "v", r[1]));
+      rows.appendChild(row);
+    });
+    card.appendChild(rows);
+
+    var idx = el("div", "ipo-idx");
+    [["기관 경쟁률", c.rate], ["의무보유확약", c.lock]].forEach(function (p) {
+      var d = el("div");
+      d.appendChild(el("span", "k", p[0]));
+      d.appendChild(el("span", "v" + (p[1] ? "" : " dim"), p[1] || "발표 대기"));
+      idx.appendChild(d);
+    });
+    card.appendChild(idx);
+
+    var view = el("div", "ipo-view" + (c.viewKind === "wait" ? " wait" : ""));
+    view.appendChild(el("span", "tag", c.viewTag));
+    view.appendChild(el("p", null, c.view));
+    card.appendChild(view);
+
+    return card;
+  }
+
+  function ipoMini(n) {
+    var row = el("div", "ipo-mini");
+    var m = el("div", "m");
+    m.appendChild(el("div", "nm", n.name));
+    m.appendChild(el("div", "sub", "청약 " + n.when + " · 희망 " + n.price + " · " + n.broker));
+    var right = el("div", "right");
+    right.appendChild(el("span", "lb", "상장"));
+    right.appendChild(el("span", "dd", n.listDate || "미정"));
+    row.appendChild(m);
+    row.appendChild(right);
+    return row;
+  }
+
+  function ipoBlock() {
+    var box = el("div", "ipo");
+
+    var top = el("div", "ipo-top");
+    top.appendChild(el("span", "ipo-t", "📈 공모주 청약 정보"));
+    top.appendChild(el("span", "ipo-asof", IPO_ASOF));
+    box.appendChild(top);
+
+    var sell = el("div", "ipo-sell");
+    sell.appendChild(el("span", "i", "💡"));
+    sell.appendChild(el("span", null, IPO_SELL));
+    box.appendChild(sell);
+
+    box.appendChild(el("div", "ipo-grp", "이번 주 청약 (12/9~14)"));
+    IPOS.forEach(function (c) { box.appendChild(ipoCard(c)); });
+
+    box.appendChild(el("div", "ipo-grp", "다음 주 청약 (12/14~15 · 확정가 12/10~11 공고)"));
+    IPO_NEXT.forEach(function (n) { box.appendChild(ipoMini(n)); });
+
+    box.appendChild(el("div", "ipo-foot",
+      "청약은 그 종목 주관 증권사의 계좌로만 가능해요 — 이번 주·다음 주 종목은 모두 타사 주관(대신·한국투자·NH·미래에셋·삼성)입니다. 투자 권유가 아닌 일정·수치 참고용입니다."));
+
+    return box;
+  }
+
   function studyBlock() {
     /* 날짜를 넘기면 읽던 발음은 멈춥니다. */
     if (ttsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1891,6 +2169,7 @@ var STUDY_START = "2026-12-08";
       body.appendChild(evBlock());
     }
     if (openId === "future") {
+      body.appendChild(ipoBlock());
       body.appendChild(studyBlock());
       body.appendChild(el("div", "ev-sec", "미래 To-Do"));
     }
