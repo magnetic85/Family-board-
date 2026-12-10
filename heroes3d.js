@@ -30,7 +30,7 @@
     return new T.MeshStandardMaterial({
       color: new T.Color(color),
       emissive: new T.Color(color),
-      emissiveIntensity: k == null ? 1.1 : k,
+      emissiveIntensity: k == null ? 0.9 : k,
       roughness: 0.32,
       metalness: 0
     });
@@ -187,8 +187,8 @@
     eyes(g, { r: 0.12 });
     smile(g, 1.02, 0.47, 0.1, "#a8454d");
     [-1, 1].forEach(function (s) {
-      ball(g, 0.125, em("#ff3b4e", 1.45), [0.5 * s, 0.29, 0.14]);
-      tor(g, 0.17, 0.012, em("#ff6b78", 1.2), [0.5 * s, 0.29, 0.12], [0.3, 0, 0.25 * s]);
+      ball(g, 0.125, em("#ff2f43", 1.1), [0.5 * s, 0.29, 0.14]);
+      tor(g, 0.17, 0.012, em("#ff5a68", 0.9), [0.5 * s, 0.29, 0.12], [0.3, 0, 0.25 * s]);
     });
   }
 
@@ -268,12 +268,12 @@
     shadow(g, 0.5);
     body(g, { suit: "#b3251c", sleeve: "#b3251c", skin: "#b3251c", legs: "#8f1c15", boots: "#8f1c15", gloves: "#e3a93c" });
     boxm(g, 0.42, 0.18, 0.04, m("#e3a93c", { metalness: 0.75, roughness: 0.28 }), [0, 0.47, 0.28]);
-    ball(g, 0.1, em("#9beeff", 1.6), [0, 0.6, 0.3], [1, 1, 0.5]);
+    ball(g, 0.1, em("#57d8f5", 1.0), [0, 0.6, 0.3], [1, 1, 0.5]);
     tor(g, 0.135, 0.022, m("#f3dca6", { metalness: 0.85, roughness: 0.22 }), [0, 0.6, 0.29]);
     head(g, { face: "#b3251c" });
     ball(g, 0.45, m("#e3a93c", { metalness: 0.8, roughness: 0.25 }), [0, 1.13, 0.14], [1, 0.9, 0.7]);
     [-1, 1].forEach(function (s) {
-      ball(g, 0.085, em("#c8f6ff", 1.5), [0.17 * s, 1.18, 0.47], [1.3, 0.7, 0.55]);
+      ball(g, 0.085, em("#bdf0ff", 0.95), [0.17 * s, 1.18, 0.47], [1.3, 0.7, 0.55]);
     });
     boxm(g, 0.16, 0.02, 0.02, m("#9a6a1c"), [0, 1.02, 0.46]);
     [-1, 1].forEach(function (s) {
@@ -328,8 +328,8 @@
     g.add(ring);
     ring.position.set(0.66, 0.74, -0.06);
     ring.rotation.set(0.28, -0.5, 0.2);
-    tor(ring, 0.34, 0.022, em("#ffcf5c", 1.1), [0, 0, 0]);
-    tor(ring, 0.27, 0.008, em("#ffe9a8", 0.9), [0, 0, 0]);
+    tor(ring, 0.34, 0.022, em("#f0b93c", 0.8), [0, 0, 0]);
+    tor(ring, 0.27, 0.008, em("#ffe09a", 0.7), [0, 0, 0]);
   }
 
   var BUILDERS = {
@@ -348,18 +348,17 @@
       return null;
     }
     renderer.setClearAlpha(0);
-    if (T.sRGBEncoding !== undefined) { renderer.outputEncoding = T.sRGBEncoding; }
 
     var scene = new T.Scene();
     var camera = new T.OrthographicCamera(-WORLD_W / 2, WORLD_W / 2, WORLD_H / 2, -WORLD_H / 2, 0.1, 400);
     camera.position.set(0, 0, 120);
     camera.lookAt(0, 0, 0);
 
-    scene.add(new T.HemisphereLight(0xffffff, 0x9fb8d8, 1.0));
-    var key = new T.DirectionalLight(0xffffff, 0.85);
+    scene.add(new T.HemisphereLight(0xffffff, 0x9fb8d8, 0.78));
+    var key = new T.DirectionalLight(0xffffff, 0.68);
     key.position.set(6, 12, 16);
     scene.add(key);
-    var fill = new T.DirectionalLight(0xbcd6ff, 0.35);
+    var fill = new T.DirectionalLight(0xbcd6ff, 0.26);
     fill.position.set(-12, 5, 9);
     scene.add(fill);
 
