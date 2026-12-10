@@ -356,13 +356,21 @@
     camera.position.set(0, 0, 120);
     camera.lookAt(0, 0, 0);
 
-    scene.add(new T.HemisphereLight(0xffffff, 0x9fb8d8, 0.78));
-    var key = new T.DirectionalLight(0xffffff, 0.68);
-    key.position.set(6, 12, 16);
+    scene.add(new T.HemisphereLight(0xf2f8ff, 0x9fb8d8, 0.52));
+    var key = new T.DirectionalLight(0xffffff, 1.05);
+    key.position.set(7, 14, 18);
     scene.add(key);
-    var fill = new T.DirectionalLight(0xbcd6ff, 0.26);
+    var fill = new T.DirectionalLight(0xbcd6ff, 0.20);
     fill.position.set(-12, 5, 9);
     scene.add(fill);
+    /* 뒤쪽 밝은 유리·벽에서 피규어 윤곽을 떼어 주는 림 라이트 */
+    var rim = new T.DirectionalLight(0xfff2d8, 0.42);
+    rim.position.set(-6, 9, -12);
+    scene.add(rim);
+    /* 아래에서 살짝 받쳐 어두운 하체가 바닥에 묻히지 않게 */
+    var bounce = new T.DirectionalLight(0xdce9ff, 0.22);
+    bounce.position.set(2, -8, 10);
+    scene.add(bounce);
 
     var items = [];
     (opts.heroes || []).forEach(function (h) {

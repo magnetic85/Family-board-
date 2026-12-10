@@ -183,6 +183,8 @@
     z-index: 2;
     display: block;
     pointer-events: none;
+    /* 흰 벽·유리 위에서도 피규어 윤곽이 또렷이 떼어 보이게 */
+    filter: drop-shadow(0 2px 2px rgba(10, 30, 62, 0.42)) drop-shadow(0 0 1px rgba(10, 30, 62, 0.3)) saturate(1.12) contrast(1.05);
   }
 
   .pin {
@@ -257,7 +259,7 @@
   .hero-hint {
     position: absolute;
     left: 50%;
-    bottom: 2.6%;
+    top: 2.4%;
     transform: translateX(-50%);
     z-index: 4;
     display: inline-flex;
@@ -1261,12 +1263,12 @@
 
   <section class="hero" id="hero" aria-label="3D 오피스 본부">
     <picture>
-      <source srcset="./office-bg.webp?v=36" type="image/webp">
-      <img src="./office-bg.jpg?v=36" width="1402" height="1122" alt="하얗고 파란 3D 아이소메트릭 오피스의 유리 방들 위로 어벤져스 히어로 피규어들이 서 있고, 오른쪽 유리 대회의실 뒤로 팀원 방과 같은 크기의 이사장실이 나란히 놓인 모습" fetchpriority="high" decoding="async">
+      <source srcset="./office-bg.webp?v=37" type="image/webp">
+      <img src="./office-bg.jpg?v=37" width="1402" height="1122" alt="하얗고 파란 3D 아이소메트릭 오피스가 화면을 꽉 채운 모습. 윗줄에 다섯 개 방(맨 오른쪽은 월넛 원목 책상의 이사장실), 아랫줄에 네 개 방, 오른쪽에 유리 대회의실이 앞쪽까지 가득 차 있고 그 위로 어벤져스 히어로 피규어들이 서 있다" fetchpriority="high" decoding="async">
     </picture>
     <canvas id="hero3d" aria-hidden="true"></canvas>
     <div id="pins"></div>
-    <div class="hero-hint">👆 핀을 누르면 부서별 · 전체 통합 회의실이 열립니다</div>
+    <div class="hero-hint">👆 방 위의 핀을 누르면 부서별 · 통합 회의실이 열립니다</div>
   </section>
 
   <section class="fam" aria-label="가족 전체 일정">
@@ -1321,8 +1323,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
-<script src="./three.min.js?v=36"></script>
-<script src="./heroes3d.js?v=36"></script>
+<script src="./three.min.js?v=37"></script>
+<script src="./heroes3d.js?v=37"></script>
 <script>
 (function () {
   "use strict";
@@ -1498,7 +1500,7 @@ var STUDY_START = "2026-12-08";
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
     line: "여덟 개 실의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
-    pin: { x: 86, y: 49.5 }
+    pin: { x: 85.5, y: 59.5 }
   };
 
   /* 👑 이사장실 — 대회의실 뒤, 팀원 방과 똑같은 크기의 사무실 (이사장 = 토르) */
@@ -1520,16 +1522,16 @@ var STUDY_START = "2026-12-08";
      또미=캡틴 마블, 행정=헐크, 미래기획=비전, 재무투자=아이언맨,
      특수임무=호크아이, 가족여행=닥터 스트레인지 */
   var HERO_FIGURES = [
-    { id: "chair",    kind: "thor",    x: 83.6, y: 30.7, h: 8.6, ry: -0.06 },
-    { id: "ddang",    kind: "witch",   x: 23.0, y: 27.2, h: 8.2, ry: -0.12 },
-    { id: "ddoi",     kind: "spider",  x: 35.5, y: 28.1, h: 8.0, ry: -0.06 },
-    { id: "ddomi",    kind: "marvel",  x: 50.1, y: 28.7, h: 8.0, ry: 0.05 },
-    { id: "personal", kind: "cap",     x: 65.3, y: 29.7, h: 8.2, ry: 0.1 },
-    { id: "admin",    kind: "hulk",    x: 21.0, y: 49.1, h: 8.0, ry: -0.1 },
-    { id: "future",   kind: "vision",  x: 34.6, y: 50.0, h: 8.0, ry: 0.06 },
-    { id: "finance",  kind: "iron",    x: 48.0, y: 50.4, h: 8.0, ry: -0.05 },
-    { id: "etc",      kind: "hawk",    x: 62.1, y: 51.5, h: 8.0, ry: 0.08 },
-    { id: "trip",     kind: "strange", x: 68.5, y: 65,   h: 9.4, ry: -0.2 }
+    { id: "chair",    kind: "thor",    x: 85.5, y: 49.4, h: 12.6, ry: -0.06 },
+    { id: "ddang",    kind: "witch",   x: 11.0, y: 47.6, h: 12.2, ry: -0.12 },
+    { id: "ddoi",     kind: "spider",  x: 28.0, y: 47.9, h: 12.0, ry: -0.06 },
+    { id: "ddomi",    kind: "marvel",  x: 46.5, y: 48.2, h: 12.0, ry: 0.05 },
+    { id: "personal", kind: "cap",     x: 65.5, y: 48.6, h: 12.2, ry: 0.1 },
+    { id: "admin",    kind: "hulk",    x: 10.2, y: 83.6, h: 12.4, ry: -0.1 },
+    { id: "future",   kind: "vision",  x: 28.0, y: 84.0, h: 12.2, ry: 0.06 },
+    { id: "finance",  kind: "iron",    x: 45.5, y: 84.4, h: 12.2, ry: -0.05 },
+    { id: "etc",      kind: "hawk",    x: 64.2, y: 84.8, h: 12.2, ry: 0.08 },
+    { id: "trip",     kind: "strange", x: 50.0, y: 100.0, h: 11.6, ry: -0.2 }
   ];
 
   function figureById(id) {
