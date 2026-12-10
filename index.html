@@ -1087,6 +1087,10 @@
   .ipo-mini .right { flex: 0 0 auto; text-align: right; }
   .ipo-mini .right .lb { display: block; font-size: 9px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.04em; }
   .ipo-mini .right .dd { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ipo-mini .right .dd.red { color: var(--ipo-red); }
+  .ipo-mini.off { background: var(--ipo-gray-bg); border-style: dashed; }
+  .ipo-mini.off .nm { color: var(--ink-muted); text-decoration: line-through; }
+  .ipo-mini.off .sub { color: var(--ipo-red); }
   .ipo-foot { margin-top: 9px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
 
   /* 📈 재무투자전략실 — 고금리 특판 */
@@ -1413,10 +1417,11 @@
       line: "공모주 일정과 금리 특판을 숫자로 정리해 뒀어요.", color: "#9FB3C8", tint: "#EAF0F6",
       pin: { x: 47, y: 44.5 },
       items: [
-        { id: "finance-1210-ipo-close", text: "[12/10 목 16:00] 다비오·인터엑스 청약 마감" },
-        { id: "finance-1211-destin", text: "[12/11 금~14 월] 데스틴파워 청약 (한국투자증권)" },
+        { id: "finance-1211-destin", text: "[12/11 금~14 월] 데스틴파워 청약 중 · 확정 6,000원" },
+        { id: "finance-1214-refund", text: "[12/14 월] 다비오·인터엑스 환불금 입금" },
         { id: "finance-1218-davio-list", text: "[12/18 금] 다비오 상장 · 장 초반 매도 검토" },
-        { id: "finance-1221-ibk", text: "[12/21 월 마감] IBK D-day 적금 이벤트 · 출석체크 20회" }
+        { id: "finance-1221-ibk", text: "[12/21 월 마감] IBK D-day 적금 이벤트 · 출석체크 20회" },
+        { id: "finance-kte-cancel", text: "KTE 상장 철회 (12/10 철회신고서) · 청약 취소" }
       ]
     },
     {
@@ -1569,7 +1574,7 @@ var STUDY_START = "2026-12-08";
 
   /* 이전 버전에서 땡이 부서에만 들어 있던 제주 항공편 기본 일정.
      가족 전체 일정으로 옮겼으므로 이미 저장된 사본에서도 걷어냅니다. */
-  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true, "etc-memo-ideas": true, "personal-1220-judo": true };
+  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true, "etc-memo-ideas": true, "personal-1220-judo": true, "finance-1210-ipo-close": true };
 
   /* 기본 일정 ID 목록 (사용자가 지운 기본 항목을 기억하는 데 씁니다) */
   var DEFAULT_IDS = {};
@@ -1943,16 +1948,16 @@ var STUDY_START = "2026-12-08";
   }
 
   /* ---------------- 📈 재무투자전략실 : 공모주 청약 정보 ---------------- */
-  var IPO_ASOF = "12/10 오후 기준";
+  var IPO_ASOF = "12/11 오전 기준";
   var IPO_SELL = "매도 기준 메모 · 상장일 09:00~09:30 장 초반 매도 검토";
 
   var IPOS = [
     {
       name: "다비오",
       listDate: "12/18", listDay: "(금)", listNote: "",
-      tags: [["오늘 마감", "red"], ["확정 10,000원", ""]],
+      tags: [["청약 마감", "gray"], ["확정 10,000원", ""]],
       rows: [
-        ["청약", "12/9(수)~12/10(목) · 오늘 16:00 마감"],
+        ["청약", "12/9(수)~12/10(목) · 마감"],
         ["공모가", "10,000원 확정 · 희망 12,300~16,600 (하단 -18.7%)"],
         ["환불", "12/14(월)"],
         ["주관", "대신증권 · 최소 10주(증거금 5만원)"]
@@ -1964,9 +1969,9 @@ var STUDY_START = "2026-12-08";
     {
       name: "인터엑스",
       listDate: "12/21", listDay: "(월)", listNote: "",
-      tags: [["오늘 마감", "red"], ["확정 8,000원", ""]],
+      tags: [["청약 마감", "gray"], ["확정 8,000원", ""]],
       rows: [
-        ["청약", "12/9(수)~12/10(목) · 오늘 16:00 마감"],
+        ["청약", "12/9(수)~12/10(목) · 마감"],
         ["공모가", "8,000원 확정 · 희망 10,000~13,000 (하단 -20%)"],
         ["환불", "12/14(월)"],
         ["주관", "한국투자증권(대표)·BNK투자증권"]
@@ -1978,21 +1983,21 @@ var STUDY_START = "2026-12-08";
     {
       name: "데스틴파워",
       listDate: "12/22", listDay: "(화)", listNote: "예정",
-      tags: [["청약 예정 12/11~14", "blue"], ["확정가 공시 대기", ""]],
+      tags: [["청약 중 12/11~14", "blue"], ["확정 6,000원", ""]],
       rows: [
-        ["청약", "12/11(금)~12/14(월) · 16:00 마감"],
-        ["공모가", "희망 8,000~11,000원 · 확정가는 12/10 공시 대기"],
+        ["청약", "12/11(금)~12/14(월) · 오늘 시작 · 16:00 마감"],
+        ["공모가", "6,000원 확정 · 희망 8,000~11,000 (하단 -25%)"],
         ["환불", "12/16(수)"],
-        ["주관", "한국투자증권 단독"]
+        ["주관", "한국투자증권 · 최소 20주(증거금 6만원)"]
       ],
-      rate: "", lock: "",
-      viewKind: "wait", viewTag: "판단 보류 · 공시 대기",
-      view: "확정 공모가·기관 경쟁률·의무보유확약이 오늘(12/10) 공시되면 수치로 다시 볼게요. 기술특례 상장이고 올해 상반기 매출의 87%가 두산퓨얼셀 한 곳에서 나와 고객 편중 위험은 짚어볼 부분이에요."
+      rate: "217.02 : 1", lock: "1.85%",
+      viewKind: "warn", viewTag: "⚠️ 보수적 관망",
+      view: "밴드 하단 밑 6,000원 확정으로 가격 부담은 줄었으나 기관 경쟁률(217:1)·의무보유확약(1.85%) 모두 약하고 상장일 유통물량도 39.25%로 적지 않아요. 참여한다면 소액 균등 20주만 신중히."
     }
   ];
 
   var IPO_NEXT = [
-    { name: "KTE", when: "12/14(월)~15(화)", price: "19,000~23,000원", broker: "NH투자증권" },
+    { name: "KTE", when: "12/14(월)~15(화)", price: "19,000~23,000원", broker: "NH투자증권", cancelled: true },
     { name: "엠디에스코리아", when: "12/14(월)~15(화)", price: "9,500~11,500원", broker: "미래에셋증권" },
     { name: "제논", when: "12/14(월)~15(화)", price: "9,700~12,200원", broker: "삼성증권" }
   ];
@@ -2043,13 +2048,15 @@ var STUDY_START = "2026-12-08";
   }
 
   function ipoMini(n) {
-    var row = el("div", "ipo-mini");
+    var row = el("div", "ipo-mini" + (n.cancelled ? " off" : ""));
     var m = el("div", "m");
-    m.appendChild(el("div", "nm", n.name));
-    m.appendChild(el("div", "sub", "청약 " + n.when + " · 희망 " + n.price + " · " + n.broker));
+    m.appendChild(el("div", "nm", n.cancelled ? n.name + " (철회)" : n.name));
+    m.appendChild(el("div", "sub", n.cancelled
+      ? "12/10 상장 철회신고서 제출 · 청약 취소 · " + n.broker
+      : "청약 " + n.when + " · 희망 " + n.price + " · " + n.broker));
     var right = el("div", "right");
-    right.appendChild(el("span", "lb", "상장"));
-    right.appendChild(el("span", "dd", n.listDate || "미정"));
+    right.appendChild(el("span", "lb", n.cancelled ? "상태" : "상장"));
+    right.appendChild(el("span", "dd" + (n.cancelled ? " red" : ""), n.cancelled ? "철회" : (n.listDate || "미정")));
     row.appendChild(m);
     row.appendChild(right);
     return row;
@@ -2093,7 +2100,7 @@ var STUDY_START = "2026-12-08";
     box.appendChild(el("div", "ipo-grp", "이번 주 청약 (12/9~14)"));
     IPOS.forEach(function (c) { box.appendChild(ipoCard(c)); });
 
-    box.appendChild(el("div", "ipo-grp", "다음 주 청약 (12/14~15 · 확정가 12/10~11 공고)"));
+    box.appendChild(el("div", "ipo-grp", "다음 주 청약 (12/14~15 · 확정가 12/11 공고)"));
     IPO_NEXT.forEach(function (n) { box.appendChild(ipoMini(n)); });
 
     box.appendChild(el("div", "ipo-foot",
@@ -2103,7 +2110,7 @@ var STUDY_START = "2026-12-08";
   }
 
   /* ---------------- 📈 재무투자전략실 : 고금리 특판 · 소자본 운용 ---------------- */
-  var SAV_ASOF = "12/9 확인 기준";
+  var SAV_ASOF = "12/11 확인 기준";
   var SAVINGS = [
     {
       bank: "IBK기업은행", name: "IBK D-day 적금 (미리 메리크리스마스)",
@@ -2128,6 +2135,12 @@ var STUDY_START = "2026-12-08";
       base: "3.60%", top: "4.00%", hot: false,
       cond: "12개월 기준 · 슈퍼SOL 접속 +0.2%p · 급여이체 +0.2%p",
       meta: "1인 50만~2,000만원 · 12/31 마감 · 5,000억 한도 · 신한 SOL"
+    },
+    {
+      bank: "우리은행", name: "우리VIP 정기예금",
+      base: "4.00%", top: "4.00%", hot: true,
+      cond: "우대조건 없음 (기본 = 최고) · 6개월·13개월",
+      meta: "1인 1계좌 · 최소 1억~최대 3억원 · 12/31 마감 · 3조원 한도 · 우리 WON 뱅킹"
     },
     {
       bank: "동양저축은행", name: "비대면 정기예금",
