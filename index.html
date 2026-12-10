@@ -1321,8 +1321,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
-<script src="./three.min.js?v=34"></script>
-<script src="./heroes3d.js?v=34"></script>
+<script src="./three.min.js?v=35"></script>
+<script src="./heroes3d.js?v=35"></script>
 <script>
 (function () {
   "use strict";
@@ -1405,9 +1405,9 @@
       line: "공모주 일정과 금리 특판을 숫자로 정리해 뒀어요.", color: "#9FB3C8", tint: "#EAF0F6",
       pin: { x: 47, y: 44.5 },
       items: [
-        { id: "finance-1210-ipo-close", text: "[12/10 목 16:00] 다바오·인터엑스 청약 마감" },
+        { id: "finance-1210-ipo-close", text: "[12/10 목 16:00] 다비오·인터엑스 청약 마감" },
         { id: "finance-1211-destin", text: "[12/11 금~14 월] 데스틴파워 청약 (한국투자증권)" },
-        { id: "finance-1218-davio-list", text: "[12/18 금] 다바오 상장 · 장 초반 매도 검토" },
+        { id: "finance-1218-davio-list", text: "[12/18 금] 다비오 상장 · 장 초반 매도 검토" },
         { id: "finance-1221-ibk", text: "[12/21 월 마감] IBK D-day 적금 이벤트 · 출석체크 20회" }
       ]
     },
@@ -1935,7 +1935,7 @@ var STUDY_START = "2026-12-08";
   }
 
   /* ---------------- 📈 재무투자전략실 : 공모주 청약 정보 ---------------- */
-  var IPO_ASOF = "12/10 12:20 기준";
+  var IPO_ASOF = "12/10 오후 기준";
   var IPO_SELL = "매도 기준 메모 · 상장일 09:00~09:30 장 초반 매도 검토";
 
   var IPOS = [
@@ -2122,10 +2122,10 @@ var STUDY_START = "2026-12-08";
       meta: "1인 50만~2,000만원 · 12/31 마감 · 5,000억 한도 · 신한 SOL"
     },
     {
-      bank: "동양지축은행", name: "비대면 정기예금",
+      bank: "동양저축은행", name: "비대면 정기예금",
       base: "4.35%", top: "4.35%", hot: false,
       cond: "우대조건 없음 (기본 = 최고)",
-      meta: "12개월 · 상시 · 지축은행중앙회 공시 12/6~7 기준"
+      meta: "12개월 · 상시 · 저축은행중앙회 공시 12/6~7 기준"
     }
   ];
 
@@ -2493,7 +2493,7 @@ var STUDY_START = "2026-12-08";
 
     var fam = el("div", "mtg-fam");
     fam.appendChild(el("span", "t", "👨‍👩‍👧‍👦 가족 전체 일정"));
-    fam.appendChild(el("span", "l", "12/26(토)~30(수) 제주 4벽 5일 (4인 전원) · KE1149 12/26 16:15 / KE1316 12/30 19:40"));
+    fam.appendChild(el("span", "l", "12/26(토)~30(수) 제주 4박 5일 (4인 전원) · KE1149 12/26 16:15 / KE1316 12/30 19:40"));
     body.appendChild(fam);
 
     body.appendChild(el("div", "ev-sec", "실별 대기 현황"));
