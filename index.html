@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>우리 집 비서 본부</title>
-<meta name="description" content="일곱 부서가 각자의 방에서 오늘의 가족 업무를 맡고, 대회의실에서 한자리에 모으는 나만의 3D 오피스 본부">
+<meta name="description" content="여덟 개 실이 각자의 방에서 오늘의 가족 업무를 맡고, 이사장석과 대회의실에서 한자리에 모으는 나만의 3D 오피스 본부">
 <meta name="theme-color" content="#F4F8FE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,6 +32,7 @@
     --ipo-red: #B42318; --ipo-red-bg: #FEE4E2;
     --ipo-blue: #1D4ED8; --ipo-blue-bg: #DBEAFE;
     --ipo-gray: #475569; --ipo-gray-bg: #E2E8F0;
+    --fin: #0E7490; --fin-soft: #E0F7FA;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -51,6 +52,7 @@
       --ipo-red: #FCA5A5; --ipo-red-bg: #3A1C1A;
       --ipo-blue: #93C5FD; --ipo-blue-bg: #16243D;
       --ipo-gray: #C3CEDA; --ipo-gray-bg: #232A34;
+      --fin: #67E8F9; --fin-soft: #10333D;
     }
   }
 
@@ -173,6 +175,16 @@
     pointer-events: none;
   }
 
+  .hero canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+  }
+
   .pin {
     position: absolute;
     z-index: 3;
@@ -222,6 +234,20 @@
     box-shadow: 0 3px 12px rgba(37, 99, 235, 0.3);
   }
   .pin.meeting .cnt { background: #0F4FB8; }
+  .pin.chair {
+    background: linear-gradient(180deg, rgba(255, 249, 236, 0.94), rgba(255, 240, 208, 0.9));
+    border-color: rgba(206, 158, 66, 0.6);
+    color: #6A4A0F;
+    box-shadow: 0 3px 12px rgba(178, 128, 28, 0.32);
+  }
+  .pin.chair .dot { background: #D6A448; }
+  .pin.trip {
+    background: linear-gradient(180deg, rgba(232, 247, 255, 0.94), rgba(210, 236, 255, 0.9));
+    border-color: rgba(56, 140, 214, 0.5);
+    color: #14507A;
+    box-shadow: 0 3px 12px rgba(35, 110, 180, 0.28);
+  }
+  .pin.trip .dot { background: #39A0D8; }
   @media (hover: hover) {
     .pin:hover { transform: translate(var(--tx), var(--ty)) translateY(-2px); box-shadow: 0 0.8cqw 1.8cqw rgba(22, 44, 88, 0.3); }
   }
@@ -1052,6 +1078,94 @@
   .ipo-mini .right .dd { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .ipo-foot { margin-top: 9px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
 
+  /* 📈 재무투자전략실 — 고금리 특판 */
+  .sav {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+    padding: 12px 12px 11px;
+    margin-top: 12px;
+  }
+  .sav-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .sav-t { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .sav-asof { font-size: 10.5px; color: var(--ink-muted); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sav-row {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    padding: 9px 10px;
+    margin-bottom: 7px;
+  }
+  .sav-row:last-of-type { margin-bottom: 0; }
+  .sav-row.hot { border-color: transparent; background: var(--fin-soft); }
+  .sav-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sav-nm { min-width: 0; }
+  .sav-nm .bank { display: block; font-size: 9.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+  .sav-nm b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+  .sav-rate { flex: 0 0 auto; text-align: right; }
+  .sav-rate b { display: block; font-size: 16px; font-weight: 700; color: var(--fin); font-variant-numeric: tabular-nums; }
+  .sav-rate span { display: block; font-size: 9.5px; color: var(--ink-muted); font-weight: 700; }
+  .sav-cond { margin-top: 5px; font-size: 11px; line-height: 1.45; color: var(--ink); word-break: keep-all; }
+  .sav-meta { margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: var(--ink-muted); word-break: keep-all; }
+  .sav-foot { margin-top: 9px; font-size: 10.5px; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+
+  /* 👑 이사장석 — 전체 현황 */
+  .chair-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+  .chair-top .t { font-size: 13px; font-weight: 800; }
+  .chair-top .d { font-size: 10.5px; color: var(--ink-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chair-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .chair-sum .t {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    padding: 7px 4px;
+    text-align: center;
+    min-width: 0;
+  }
+  .chair-sum b { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .chair-sum span { display: block; font-size: 9.5px; color: var(--ink-muted); font-weight: 700; margin-top: 1px; word-break: keep-all; }
+  .chair-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    font-family: inherit;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .chair-row .ic {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tint, var(--surface-soft));
+    font-size: 14px;
+  }
+  .chair-row .nm { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; word-break: keep-all; }
+  .chair-row .ct {
+    flex: 0 0 auto;
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .chair-row .ct.zero { background: var(--surface-soft); color: var(--ink-muted); }
+  .chair-row .chev { flex: 0 0 auto; color: var(--ink-muted); font-size: 13px; }
+  .chair-note { margin-top: 9px; font-size: 10.5px; line-height: 1.55; color: var(--ink-muted); word-break: keep-all; }
+
   /* 🔊 발음 듣기 */
   .tts {
     border: 1px solid var(--line);
@@ -1133,14 +1247,14 @@
       </div>
       <div>
         <h1>우리 집 비서 본부</h1>
-        <div class="sub" id="today-sub">일곱 부서가 오늘을 함께 굴러갑니다</div>
+        <div class="sub" id="today-sub">여덟 개 실이 오늘을 함께 굴러갑니다</div>
       </div>
     </div>
     <button class="install-btn" id="install-btn" type="button">📲 홈 화면에 추가</button>
   </header>
 
   <div class="status" id="status">
-    <span class="st live"><span class="live-dot"></span><b>7개 부서 가동</b></span>
+    <span class="st live"><span class="live-dot"></span><b>8개 실 가동</b></span>
     <span class="st busy">대기 <b id="st-left">0</b>건</span>
     <span class="st">완료 <b id="st-done">0</b>건</span>
   </div>
@@ -1148,8 +1262,9 @@
   <section class="hero" id="hero" aria-label="3D 오피스 본부">
     <picture>
       <source srcset="./office-bg.webp" type="image/webp">
-      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스에서 일곱 캐릭터가 각자 방에서 업무하고, 오른쪽 유리 대회의실에 긴 회의 테이블이 놓인 모습" fetchpriority="high" decoding="async">
+      <img src="./office-bg.jpg" width="1200" height="960" alt="하얗고 파란 3D 아이소메트릭 오피스의 빈 유리 방들 위로 어벤져스 히어로 피규어들이 서 있고, 왼쪽 앞 이사장석과 오른쪽 유리 대회의실에 긴 회의 테이블이 놓인 모습" fetchpriority="high" decoding="async">
     </picture>
+    <canvas id="hero3d" aria-hidden="true"></canvas>
     <div id="pins"></div>
     <div class="hero-hint">👆 핀을 누르면 부서별 · 전체 통합 회의실이 열립니다</div>
   </section>
@@ -1206,6 +1321,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><p style="padding:20px">이 화면은 자바스크립트가 필요합니다.</p></noscript>
 
+<script src="./three.min.js"></script>
+<script src="./heroes3d.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1214,7 +1331,7 @@
     {
       id: "ddang", emoji: "💛", name: "땡이 전담실", short: "땡이", role: "와이프 케어",
       line: "따뜻한 한 잔, 준비해 뒀어요.", color: "#FFD166", tint: "#FFF4DC",
-      pin: { x: 18, y: 34, place: "c" },
+      pin: { x: 20.5, y: 21 },
       items: [
         { id: "ddang-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "ddang-trip-lodging", text: "여행 숙소·렌터카 상의 (제주시 2박 + 서귀포 2박)" },
@@ -1226,7 +1343,7 @@
     {
       id: "ddoi", emoji: "💙", name: "또이 성장지원팀", short: "또이", role: "아들 성장",
       line: "궁금한 건 끝까지 파고들어요!", color: "#8FB8F2", tint: "#E8F1FF",
-      pin: { x: 34, y: 29, place: "c" },
+      pin: { x: 37, y: 22.5 },
       items: [
         { id: "ddoi-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "ddoi-1208-flu-doc", text: "[12/8 화] 독감 진단서 제출 마감" },
@@ -1238,7 +1355,7 @@
     {
       id: "ddomi", emoji: "💖", name: "또미 케어본부", short: "또미", role: "딸 케어",
       line: "칭찬 한 스푼, 준비 완료!", color: "#FFAFCB", tint: "#FFEAF2",
-      pin: { x: 50, y: 25, place: "c" },
+      pin: { x: 52, y: 23.5 },
       items: [
         { id: "ddomi-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "ddomi-1208-vice-chair", text: "[12/8 화] 전교임원선거 (부회장 지원)" },
@@ -1249,7 +1366,7 @@
     {
       id: "personal", emoji: "✅", name: "개인 일정 비서실", short: "내 일정", role: "일정·체크",
       line: "오늘 할 일, 제가 세어 뒀어요.", color: "#8FD9BE", tint: "#E6FAF1",
-      pin: { x: 12, y: 57, place: "c" },
+      pin: { x: 67.5, y: 25 },
       items: [
         { id: "personal-family-trip", text: "[12/26 토~30 수] 제주 가족 여행 (4인 전원)" },
         { id: "personal-1208-team-dinner", text: "[12/8 화] 팀 회식" },
@@ -1265,7 +1382,7 @@
     {
       id: "admin", emoji: "🏛️", name: "행정·혜택 지원국", short: "행정", role: "행정지원",
       line: "서류와 신청, 꼼꼼히 챙길게요.", color: "#A6B0F0", tint: "#EBEDFC",
-      pin: { x: 30, y: 53, place: "c" },
+      pin: { x: 16, y: 43.5 },
       items: [
         { id: "admin-1223-quiz", text: "[12/23 수] 퀴즈 발표 확인" },
         { id: "admin-1224-quiz", text: "[12/24 목] 퀴즈 발표 확인" },
@@ -1273,9 +1390,9 @@
       ]
     },
     {
-      id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "미래 To-Do",
+      id: "future", emoji: "🚀", name: "미래기획실", short: "미래", role: "하루 한 단어·To-Do",
       line: "하루 한 단어 학습과 다음 계획을 모았어요.", color: "#C3A9F2", tint: "#F2EBFF",
-      pin: { x: 45.5, y: 49, place: "c" },
+      pin: { x: 30, y: 46 },
       items: [
         { id: "future-1216-awards", text: "[12/16 수] 시상식" },
         { id: "future-1217-business-trip", text: "[12/17 목~19 토] 지방 출장" },
@@ -1284,14 +1401,25 @@
       ]
     },
     {
-      id: "etc", emoji: "📌", name: "특수임무지원팀", short: "특수임무", role: "이벤트 참여현황",
-      line: "이벤트 참여현황만 깔끔하게 모아 뒀어요.", color: "#C8CFD9", tint: "#F0F3F7",
-      pin: { x: 61, y: 45, place: "c" },
+      id: "finance", emoji: "📈", name: "재무투자전략실", short: "재무", role: "공모주·금리",
+      line: "공모주 일정과 금리 특판을 숫자로 정리해 뒀어요.", color: "#9FB3C8", tint: "#EAF0F6",
+      pin: { x: 47, y: 44.5 },
+      items: [
+        { id: "finance-1210-ipo-close", text: "[12/10 목 16:00] 다바오·인터엑스 청약 마감" },
+        { id: "finance-1211-destin", text: "[12/11 금~14 월] 데스틴파워 청약 (한국투자증권)" },
+        { id: "finance-1218-davio-list", text: "[12/18 금] 다바오 상장 · 장 초반 매도 검토" },
+        { id: "finance-1221-ibk", text: "[12/21 월 마감] IBK D-day 적금 이벤트 · 출석체크 20회" }
+      ]
+    },
+    {
+      id: "etc", emoji: "📌", name: "특수임무지원실", short: "특수임무", role: "이벤트 참여현황",
+      line: "이벤트 참여현황만 깔끔하게 모아 뒀어요.", color: "#F3A891", tint: "#FDEEE8",
+      pin: { x: 63, y: 47.5 },
       items: []
     }
   ];
 
-  /* 특수임무지원팀 — 공공기관·기업·민간 이벤트 참여현황
+  /* 특수임무지원실 — 공공기관·기업·민간 이벤트 참여현황
      주최 · 이벤트명 · 발표일 · 경품 · 상태만 담습니다(개인정보 없음). */
   var EVENTS = [
     { id: "ev-rice",  host: "한국쌀산업연합회", name: "2026 쌀력고사 듣기평가", date: "2026-12-17", when: "12/17(목) 개별 발송", prize: "네이버페이 5천원 · 1,000명" },
@@ -1369,9 +1497,51 @@ var STUDY_START = "2026-12-08";
 
   var MEETING = {
     id: "meeting", emoji: "🏢", name: "대회의실", short: "대회의실", role: "전체 통합",
-    line: "일곱 부서의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
-    pin: { x: 80, y: 47, place: "c" }
+    line: "여덟 개 실의 대기 업무를 한자리에 모았어요.", color: "#7FB3E8", tint: "#E7F1FD",
+    pin: { x: 82, y: 39 }
   };
+
+  /* ✈️ 가족 여행 마스코트 (가족 전체 일정으로 이어집니다) */
+  var TRIP = {
+    id: "trip", emoji: "✈️", name: "가족 여행", short: "가족여행", role: "제주 4박 5일",
+    line: "12/26(토)~30(수) 제주 4박 5일 · 4인 전원", color: "#39A0D8", tint: "#E4F4FD",
+    pin: { x: 69.5, y: 57 }
+  };
+
+  /* 어벤져스 히어로 SD 피규어 — x·y는 발끝 위치(이미지 %), h는 키(이미지 높이 %)
+     이사장=토르, 개인일정=캡틴 아메리카, 땡이=스칼렛 위치, 또이=스파이더맨,
+     또미=캡틴 마블, 행정=헐크, 미래기획=비전, 재무투자=아이언맨,
+     특수임무=호크아이, 가족여행=닥터 스트레인지 */
+  var HERO_FIGURES = [
+    { id: "chair",    kind: "thor",    x: 17,   y: 70,   h: 9.4, ry: 0.16 },
+    { id: "ddang",    kind: "witch",   x: 23,   y: 27.6, h: 7.4, ry: -0.12 },
+    { id: "ddoi",     kind: "spider",  x: 39,   y: 28.4, h: 7.2, ry: -0.06 },
+    { id: "ddomi",    kind: "marvel",  x: 54,   y: 29.2, h: 7.2, ry: 0.05 },
+    { id: "personal", kind: "cap",     x: 72.5, y: 30,   h: 7.4, ry: 0.1 },
+    { id: "admin",    kind: "hulk",    x: 16.7, y: 49.2, h: 7.2, ry: -0.1 },
+    { id: "future",   kind: "vision",  x: 32.4, y: 50.2, h: 7.2, ry: 0.06 },
+    { id: "finance",  kind: "iron",    x: 47.8, y: 51.2, h: 7.2, ry: -0.05 },
+    { id: "etc",      kind: "hawk",    x: 63.5, y: 52.2, h: 7.2, ry: 0.08 },
+    { id: "trip",     kind: "strange", x: 69.5, y: 66,   h: 8.4, ry: -0.2 }
+  ];
+
+  function figureById(id) {
+    for (var i = 0; i < HERO_FIGURES.length; i++) {
+      if (HERO_FIGURES[i].id === id) { return HERO_FIGURES[i]; }
+    }
+    return null;
+  }
+
+  /* 핀은 각 피규어 머리 바로 위에 오도록 맞춥니다. */
+  HERO_FIGURES.forEach(function (f) {
+    var pin = { x: f.x, y: f.y - f.h - 1.4 };
+    if (f.id === "chair") { CHAIR.pin = pin; }
+    else if (f.id === "trip") { TRIP.pin = pin; }
+    else {
+      var d = deptById(f.id);
+      if (d) { d.pin = pin; }
+    }
+  });
 
   /* ---------------- 저장소 ---------------- */
   var STORE_KEY = "familyOffice.v1";
@@ -1757,7 +1927,7 @@ var STUDY_START = "2026-12-08";
     return box;
   }
 
-  /* ---------------- 📈 미래기획실 : 공모주 청약 정보 ---------------- */
+  /* ---------------- 📈 재무투자전략실 : 공모주 청약 정보 ---------------- */
   var IPO_ASOF = "12/10 12:20 기준";
   var IPO_SELL = "매도 기준 메모 · 상장일 09:00~09:30 장 초반 매도 검토";
 
@@ -1917,6 +2087,74 @@ var STUDY_START = "2026-12-08";
     return box;
   }
 
+  /* ---------------- 📈 재무투자전략실 : 고금리 특판 · 소자본 운용 ---------------- */
+  var SAV_ASOF = "12/9 확인 기준";
+  var SAVINGS = [
+    {
+      bank: "IBK기업은행", name: "IBK D-day 적금 (미리 메리크리스마스)",
+      base: "2.70%", top: "13.75%", hot: true,
+      cond: "출석체크 20회 +9.55%p · 목표달성 +1.00%p · 첫거래 +0.50%p",
+      meta: "31일 · 월 1만~20만원 · 12/21 마감 · 선착순 1만명 · i-ONE Bank 앱 [이벤트]에서 가입"
+    },
+    {
+      bank: "우리은행", name: "우리 FIT 적금",
+      base: "3.00%", top: "8.00%", hot: false,
+      cond: "첫거래 +3.00%p · 선택형(MY FIT) +2.00%p",
+      meta: "12개월 · 월 최대 30만원 · 한도 공지 없음 · 우리 WON 뱅킹"
+    },
+    {
+      bank: "하나은행", name: "오늘부터, 하나 적금",
+      base: "2.00%", top: "7.70%", hot: false,
+      cond: "첫거래 +4.70%p · 자동이체 3회 +0.50%p · 마케팅동의 +0.50%p",
+      meta: "6개월 · 월 1만~20만원 · 12/31 마감 · 5만좌 한정 · 하나원큐"
+    },
+    {
+      bank: "신한은행", name: "슈퍼SOL 웰컴 정기예금 (2차)",
+      base: "3.60%", top: "4.00%", hot: false,
+      cond: "12개월 기준 · 슈퍼SOL 접속 +0.2%p · 급여이체 +0.2%p",
+      meta: "1인 50만~2,000만원 · 12/31 마감 · 5,000억 한도 · 신한 SOL"
+    },
+    {
+      bank: "동양지축은행", name: "비대면 정기예금",
+      base: "4.35%", top: "4.35%", hot: false,
+      cond: "우대조건 없음 (기본 = 최고)",
+      meta: "12개월 · 상시 · 지축은행중앙회 공시 12/6~7 기준"
+    }
+  ];
+
+  function savBlock() {
+    var box = el("div", "sav");
+
+    var top = el("div", "sav-top");
+    top.appendChild(el("span", "sav-t", "💰 고금리 특판 · 소자본 운용 참고"));
+    top.appendChild(el("span", "sav-asof", SAV_ASOF));
+    box.appendChild(top);
+
+    SAVINGS.forEach(function (s) {
+      var row = el("div", "sav-row" + (s.hot ? " hot" : ""));
+
+      var head = el("div", "sav-head");
+      var nm = el("div", "sav-nm");
+      nm.appendChild(el("span", "bank", s.bank));
+      nm.appendChild(el("b", null, s.name));
+      var rate = el("div", "sav-rate");
+      rate.appendChild(el("b", null, s.top));
+      rate.appendChild(el("span", null, "기본 " + s.base));
+      head.appendChild(nm);
+      head.appendChild(rate);
+
+      row.appendChild(head);
+      row.appendChild(el("div", "sav-cond", s.cond));
+      row.appendChild(el("div", "sav-meta", s.meta));
+      box.appendChild(row);
+    });
+
+    box.appendChild(el("div", "sav-foot",
+      "최고금리는 우대조건을 모두 채웠을 때 기준입니다. 금리·한도는 수시로 바뀌니 가입 전 상품 페이지에서 확인하세요. 가입 권유가 아닌 참고용입니다."));
+
+    return box;
+  }
+
   function studyBlock() {
     /* 날짜를 넘기면 읽던 발음은 멈춥니다. */
     if (ttsSupported()) { try { window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1997,12 +2235,14 @@ var STUDY_START = "2026-12-08";
   function renderPins() {
     var box = document.getElementById("pins");
     box.innerHTML = "";
-    DEPTS.forEach(function (d) { box.appendChild(makePin(d, d.pin, false)); });
-    box.appendChild(makePin(MEETING, MEETING.pin, true));
+    DEPTS.forEach(function (d) { box.appendChild(makePin(d, d.pin, "dept")); });
+    box.appendChild(makePin(MEETING, MEETING.pin, "meeting"));
+    box.appendChild(makePin(CHAIR, CHAIR.pin, "chair"));
+    box.appendChild(makePin(TRIP, TRIP.pin, "trip"));
   }
 
-  function makePin(d, pin, isMeeting) {
-    var b = el("button", "pin" + (isMeeting ? " meeting" : ""));
+  function makePin(d, pin, kind) {
+    var b = el("button", "pin" + (kind && kind !== "dept" ? " " + kind : ""));
     b.type = "button";
     b.setAttribute("data-dept", d.id);
     b.style.left = pin.x + "%";
@@ -2023,20 +2263,36 @@ var STUDY_START = "2026-12-08";
 
     b.appendChild(el("span", "short", d.short));
 
-    var p = isMeeting ? totalPending() : pendingAll(d.id);
-    var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
-    b.appendChild(cnt);
-
-    b.setAttribute("aria-label", pinLabel(d, isMeeting, p));
+    if (kind === "chair") {
+      b.setAttribute("aria-label", "이사장석 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
+    } else if (kind === "trip") {
+      b.setAttribute("aria-label", "가족 여행 일정으로 이동");
+    } else {
+      var p = kind === "meeting" ? totalPending() : pendingAll(d.id);
+      var cnt = el("span", "cnt" + (p === 0 ? " zero" : ""), p > 0 ? String(p) : "0");
+      b.appendChild(cnt);
+      b.setAttribute("aria-label", pinLabel(d, kind === "meeting", p));
+    }
     b.addEventListener("click", function () {
-      if (isMeeting) openMeeting(); else openSheet(d.id, false);
+      if (kind === "chair") { openChair(); }
+      else if (kind === "trip") { goFamily(); }
+      else if (kind === "meeting") { openMeeting(); }
+      else { openSheet(d.id, false); }
     });
     return b;
   }
 
+  function goFamily() {
+    var fam = document.querySelector(".fam");
+    if (fam) {
+      fam.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("가족 전체 일정으로 이동했어요.");
+    }
+  }
+
   function pinLabel(d, isMeeting, p) {
     return isMeeting
-      ? "대회의실 열기, 일곱 부서 대기 " + p + "건"
+      ? "대회의실 열기, 여덟 개 실 대기 " + p + "건"
       : d.name + " 업무 회의실 열기, 대기 " + p + "건";
   }
 
@@ -2044,6 +2300,12 @@ var STUDY_START = "2026-12-08";
     var pins = document.querySelectorAll(".pin");
     for (var i = 0; i < pins.length; i++) {
       var pid = pins[i].getAttribute("data-dept");
+      if (pid === CHAIR.id || pid === TRIP.id) {
+        if (pid === CHAIR.id) {
+          pins[i].setAttribute("aria-label", "이사장석 열기, 여덟 개 실 전체 현황 " + totalPending() + "건 대기");
+        }
+        continue;
+      }
       var isM = pid === MEETING.id;
       var p = isM ? totalPending() : pendingAll(pid);
       var cnt = pins[i].querySelector(".cnt");
@@ -2177,6 +2439,76 @@ var STUDY_START = "2026-12-08";
     body.scrollTop = 0;
   }
 
+  function openChair() {
+    viewMode = "chair";
+    openId = null;
+    fromMeeting = false;
+    var av = document.getElementById("sheet-avatar");
+    av.textContent = CHAIR.emoji;
+    av.style.setProperty("--tint", CHAIR.tint);
+    var t = document.getElementById("sheet-name");
+    t.innerHTML = "";
+    t.appendChild(el("span", null, CHAIR.name));
+    refreshSheetDesc();
+    renderChair();
+    document.querySelector(".sheet-foot").classList.add("hide");
+    sheet.classList.add("show");
+    backdrop.classList.add("show");
+    document.body.classList.add("locked");
+    body.scrollTop = 0;
+  }
+
+  /* 이사장석: 여덟 개 실의 오늘을 한 장으로 */
+  function renderChair() {
+    body.innerHTML = "";
+    var now = new Date();
+    var dnames = ["일", "월", "화", "수", "목", "금", "토"];
+    var doneN = 0;
+    DEPTS.forEach(function (d) {
+      state.items[d.id].forEach(function (it) { if (it.done) doneN++; });
+    });
+    doneN += EVENTS.length - evPending();
+
+    var top = el("div", "chair-top");
+    top.appendChild(el("span", "t", "👑 이사장 보고"));
+    top.appendChild(el("span", "d", (now.getMonth() + 1) + "/" + now.getDate() + " (" + dnames[now.getDay()] + ") 기준"));
+    body.appendChild(top);
+
+    var sum = el("div", "chair-sum");
+    [[String(DEPTS.length), "개 실"], [String(totalPending()), "대기"], [String(doneN), "완료"], [String(evPending()), "이벤트 대기"]]
+      .forEach(function (t) {
+        var tile = el("div", "t");
+        tile.appendChild(el("b", null, t[0]));
+        tile.appendChild(el("span", null, t[1]));
+        sum.appendChild(tile);
+      });
+    body.appendChild(sum);
+
+    var fam = el("div", "mtg-fam");
+    fam.appendChild(el("span", "t", "👨‍👩‍👧‍👦 가족 전체 일정"));
+    fam.appendChild(el("span", "l", "12/26(토)~30(수) 제주 4벽 5일 (4인 전원) · KE1149 12/26 16:15 / KE1316 12/30 19:40"));
+    body.appendChild(fam);
+
+    body.appendChild(el("div", "ev-sec", "실별 대기 현황"));
+    DEPTS.forEach(function (d) {
+      var p = pendingAll(d.id);
+      var row = el("button", "chair-row");
+      row.type = "button";
+      row.setAttribute("aria-label", d.name + " 회의실 열기, 대기 " + p + "건");
+      var ic = el("span", "ic", d.emoji);
+      ic.style.setProperty("--tint", d.tint);
+      row.appendChild(ic);
+      row.appendChild(el("span", "nm", d.name));
+      row.appendChild(el("span", "ct" + (p === 0 ? " zero" : ""), String(p)));
+      row.appendChild(el("span", "chev", "›"));
+      row.addEventListener("click", function () { openSheet(d.id, false); });
+      body.appendChild(row);
+    });
+
+    body.appendChild(el("div", "chair-note",
+      "실을 누르면 그 실의 회의실이 열립니다. 모든 실의 대기 업무를 한 번에 보려면 3D 오피스의 🏢 대회의실 핀을 누르세요."));
+  }
+
   function closeSheet() {
     sheet.classList.remove("show");
     backdrop.classList.remove("show");
@@ -2188,8 +2520,12 @@ var STUDY_START = "2026-12-08";
 
   function refreshSheetDesc() {
     var desc = document.getElementById("sheet-desc");
+    if (viewMode === "chair") {
+      desc.textContent = "여덟 개 실 대기 " + totalPending() + "건 · 오늘의 본부 요약";
+      return;
+    }
     if (viewMode === "meeting") {
-      desc.textContent = "일곱 부서 대기 " + totalPending() + "건 · 한자리에서 확인하고 체크";
+      desc.textContent = "여덟 개 실 대기 " + totalPending() + "건 · 한자리에서 확인하고 체크";
       return;
     }
     if (!openId) return;
@@ -2201,6 +2537,7 @@ var STUDY_START = "2026-12-08";
     var keep = body.scrollTop;
     save();
     if (viewMode === "meeting") renderMeeting();
+    else if (viewMode === "chair") renderChair();
     else renderItems();
     refreshSheetDesc();
     renderStatus();
@@ -2224,9 +2561,13 @@ var STUDY_START = "2026-12-08";
       body.appendChild(evBlock());
     }
     if (openId === "future") {
-      body.appendChild(ipoBlock());
       body.appendChild(studyBlock());
       body.appendChild(el("div", "ev-sec", "미래 To-Do"));
+    }
+    if (openId === "finance") {
+      body.appendChild(ipoBlock());
+      body.appendChild(savBlock());
+      body.appendChild(el("div", "ev-sec", "재무 To-Do"));
     }
     if (items.length === 0) {
       if (!showEvents) {
@@ -2266,12 +2607,12 @@ var STUDY_START = "2026-12-08";
     });
   }
 
-  /* 대회의실: 일곱 부서의 대기 업무를 한 화면에 */
+  /* 대회의실: 여덟 개 실의 대기 업무를 한 화면에 */
   function renderMeeting() {
     body.innerHTML = "";
     if (totalPending() === 0) {
       var e = el("div", "empty-state");
-      e.innerHTML = '<span class="big">🏢</span>일곱 부서 모두 대기 중인 업무가 없어요.<br>아래 리스트에서 부서를 열어 새 업무를 맡겨 보세요.';
+      e.innerHTML = '<span class="big">🏢</span>여덟 개 실 모두 대기 중인 업무가 없어요.<br>아래 리스트에서 부서를 열어 새 업무를 맡겨 보세요.';
       body.appendChild(e);
       return;
     }
@@ -2487,7 +2828,7 @@ var STUDY_START = "2026-12-08";
   var dnames = ["일", "월", "화", "수", "목", "금", "토"];
   document.getElementById("today-sub").textContent =
     now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." +
-    String(now.getDate()).padStart(2, "0") + " (" + dnames[now.getDay()] + ") · 일곱 부서가 오늘을 함께 굴러갑니다";
+    String(now.getDate()).padStart(2, "0") + " (" + dnames[now.getDay()] + ") · 여덟 개 실이 오늘을 함께 굴러갑니다";
 
   /* 가족 전체 일정 — 제주 여행 D-day */
   (function famDday() {
@@ -2503,6 +2844,16 @@ var STUDY_START = "2026-12-08";
   renderPins();
   renderList();
   renderStatus();
+
+  /* 어벤져스 히어로 피규어(Three.js) — 빈 방 배경 위에 겹쳐 그립니다. */
+  if (window.OfficeHeroes && window.OfficeHeroes.mount) {
+    try {
+      window.OfficeHeroes.mount({
+        canvas: document.getElementById("hero3d"),
+        heroes: HERO_FIGURES
+      });
+    } catch (e) {}
+  }
 })();
 </script>
 </body>
