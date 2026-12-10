@@ -39,6 +39,24 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  /* 화면(index.html)은 네트워크 우선 — 새 배포가 폰에서 바로 보이게.
+     오프라인이면 캐시로 떨어져 앱은 그대로 열립니다.
+     배경·스크립트는 URL에 붙은 ?v= 버전이 바뀌므로 캐시 우선으로 둡니다. */
+  if (req.mode === "navigate" || /\/index\.html$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)
@@ -49,7 +67,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => cached || (req.mode === "navigate" ? caches.match("./index.html") : undefined));
+        .catch(() => cached);
 
       return cached || network;
     })
