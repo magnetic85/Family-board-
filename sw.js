@@ -1,5 +1,5 @@
 /* 우리 집 비서 본부 - 오프라인 우선 서비스 워커 */
-const CACHE = "family-office-v47";
+const CACHE = "family-office-v48";
 const ASSETS = [
   "./",
   "./index.html",
