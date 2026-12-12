@@ -781,6 +781,7 @@
   }
   .ev-sum .t span { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); }
   .ev-sum .t.win b { color: #059669; }
+  .ev-sum .t.miss b { color: #8A9099; }
 
   .ev {
     display: flex;
@@ -1457,7 +1458,7 @@
     { id: "ev-happyedu", host: "교육부", name: "「행복한교육」 2026 겨울호 빈칸 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 상품권 · 추첨" },
     { id: "ev-icouncil", host: "인천광역시의회", name: "「인천의정소식」 166호 숨은공간 퀴즈", date: "2027-01-30", when: "1/30(토) 마감 · 제167호 발간 시 개별 안내", prize: "커피 기프티콘 · 6명" },
     { id: "ev-gangnamlife", host: "강남구 「강남라이프」", name: "Vol.376 12월 가로세로퀴즈", date: "2027-01-01", when: "12/20(일) 마감 · 2027.1.1 이후 발표", prize: "이마트 3만원권 · 20명" },
-    { id: "ev-kspo-axis", host: "축산물품질평가원", name: "2026 홍보 만족도 조사", date: "2026-12-11", when: "12/11(금) 발표", prize: "투썸플레이스 5천원권 · 40명" },
+    { id: "ev-kspo-axis", host: "축산물품질평가원", name: "2026 홍보 만족도 조사", date: "2026-12-11", when: "12/11(금) 발표 · 명단 확인", prize: "투썸플레이스 5천원권 · 40명", result: "miss" },
     { id: "ev-mcst-sns", host: "문화체육관광부", name: "2026 정부 SNS 디지털 소통 온라인 조사", date: "2026-12-17", when: "12/17(목) 발표 · 12/23 지급", prize: "온누리상품권 3만원 50명·커피 450명" },
     { id: "ev-tongyeong", host: "통영시", name: "통영 대표 명품 수산물 선정 설문", date: "2026-12-23", when: "12/23(수) 발표", prize: "스타벅스 5천원권 · 100명" },
     { id: "ev-gwangsan", host: "광주 광산구", name: "2026 SNS 채널 만족도 조사", date: "2026-12-15", when: "12/15(화) 발표", prize: "배달앱 1만원 쿠폰 · 100명" },
@@ -1686,7 +1687,14 @@ var STUDY_START = "2026-12-08";
   }
 
   /* ---------------- 이벤트 참여현황 ---------------- */
-  function evStatus(id) { return (state.evt && state.evt[id]) || "pending"; }
+  function evDefault(id) {
+    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === id) return EVENTS[i].result || "pending";
+    return "pending";
+  }
+  function evStatus(id) {
+    if (state.evt && state.evt[id]) return state.evt[id];
+    return evDefault(id);
+  }
   function evPending() {
     var n = 0;
     EVENTS.forEach(function (e) { if (evStatus(e.id) === "pending") n++; });
@@ -1697,14 +1705,22 @@ var STUDY_START = "2026-12-08";
     EVENTS.forEach(function (e) { if (evStatus(e.id) === "win") n++; });
     return n;
   }
+  function evLose() {
+    var n = 0;
+    EVENTS.forEach(function (e) { if (evStatus(e.id) === "miss") n++; });
+    return n;
+  }
   function pendingAll(id) {
     return pending(id) + (id === EVENTS_DEPT ? evPending() : 0);
   }
   function evCycle(id) {
     var order = ["pending", "win", "miss"];
     var next = order[(order.indexOf(evStatus(id)) + 1) % 3];
-    if (next === "pending") delete state.evt[id];
-    else state.evt[id] = next;
+    if (next === "pending" && evDefault(id) === "pending") delete state.evt[id];
+    else {
+      if (!state.evt) state.evt = {};
+      state.evt[id] = next;
+    }
     afterChange();
     toast(next === "win" ? "당첨으로 표시했어요 🎉"
       : next === "miss" ? "미당첨으로 표시했어요." : "발표 대기로 되돌렸어요.");
@@ -1761,7 +1777,7 @@ var STUDY_START = "2026-12-08";
     box.appendChild(head);
 
     var sum = el("div", "ev-sum");
-    [["응모", EVENTS.length + "건", ""], ["발표 대기", evPending() + "건", ""], ["당첨", evWin() + "건", "win"]]
+    [["응모", EVENTS.length + "건", ""], ["발표 대기", evPending() + "건", ""], ["미당첨", evLose() + "건", "miss"], ["당첨", evWin() + "건", "win"]]
       .forEach(function (t) {
         var tile = el("div", "t" + (t[2] ? " " + t[2] : ""));
         tile.appendChild(el("b", null, t[1]));
