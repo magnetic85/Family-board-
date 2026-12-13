@@ -1418,8 +1418,10 @@
       line: "공모주 일정과 금리 특판을 숫자로 정리해 뒀어요.", color: "#9FB3C8", tint: "#EAF0F6",
       pin: { x: 47, y: 44.5 },
       items: [
-        { id: "finance-1214-apply", text: "[12/14 월~15 화] 엠디에스코리아·제논 청약 · 미래에셋·삼성증권" },
-        { id: "finance-1211-destin", text: "[12/11 금~14 월] 데스틴파워 청약 중 · 확정 6,000원" },
+        { id: "finance-1214-apply-open", text: "[12/14 월~15 화] 엠디에스코리아·제논 청약 중 · 미래에셋·삼성증권 · 12/15 16:00 마감" },
+        { id: "finance-1214-destin-close", text: "[12/14 월] 데스틴파워 청약 마감(오늘 16:00) · 12/22 상장 예정" },
+        { id: "finance-1217-pgt", text: "[12/17 목~18 금] 피지티 청약 · 12/16 확정가 · 12/29 상장 예정" },
+        { id: "finance-0125-bhm", text: "[2027.1/25 월~26 화] 범한메카텍 청약 (당초 12/17~18 → 연기)" },
         { id: "finance-1214-refund", text: "[12/14 월] 다비오·인터엑스 환불금 입금" },
         { id: "finance-1218-davio-list", text: "[12/18 금] 다비오 상장 · 장 초반 매도 검토" },
         { id: "finance-1221-interx-list", text: "[12/21 월] 인터엑스 상장 · 장 초반 매도 검토" },
@@ -1609,7 +1611,7 @@ var STUDY_START = "2026-12-08";
 
   /* 이전 버전에서 땡이 부서에만 들어 있던 제주 항공편 기본 일정.
      가족 전체 일정으로 옮겼으므로 이미 저장된 사본에서도 걷어냅니다. */
-  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true, "etc-memo-ideas": true, "personal-1220-judo": true, "finance-1210-ipo-close": true };
+  var RETIRED_IDS = { "ddang-flight-1226": true, "ddang-flight-1230": true, "etc-memo-ideas": true, "personal-1220-judo": true, "finance-1210-ipo-close": true, "finance-1211-destin": true, "finance-1214-apply": true };
 
   /* 기본 일정 ID 목록 (사용자가 지운 기본 항목을 기억하는 데 씁니다) */
   var DEFAULT_IDS = {};
