@@ -812,7 +812,19 @@
     color: var(--ink-muted);
     margin-top: 1px;
   }
+  /* 응모 마감만 지나고 발표일이 따로 공지되지 않은 건 — 두 줄로 접어 표시 */
+  .ev-date .dd.manual {
+    white-space: pre-line;
+    font-size: 9px;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: #8A6D3B;
+  }
+  @media (prefers-color-scheme: dark) {
+    .ev-date .dd.manual { color: #C9A96B; }
+  }
   .ev.win .ev-date .dd { color: #059669; }
+  .ev-note { font-size: 10px; font-weight: 600; color: var(--ink-muted); margin: -4px 0 8px; line-height: 1.4; }
   .ev-main { flex: 1 1 auto; min-width: 0; }
   .ev-host {
     display: block;
@@ -1456,10 +1468,10 @@
     { id: "ev-nps-cho", host: "국민연금공단", name: "웹진 Vol.206 초성 퀴즈", date: "2026-12-31", when: "12/31(목) 17:00", prize: "커피 기프티콘 · 15명" },
     { id: "ev-kead", host: "한국장애인고용공단", name: "웹진 〈장애인과 일터〉 12월 초성퀴즈", date: "2026-12-31", when: "12월호 지면", prize: "음료 기프티콘 · 10명", noDday: true },
     { id: "ev-gyeyang", host: "인천 계양구", name: "구독자와 함께하는 계양 퀴즈(계양산메아리 12월호)", date: "2027-01-04", when: "2027.1.4(월) 발표", prize: "커피 기프티콘 · 100명" },
-    { id: "ev-daedeok", host: "대전 대덕구", name: "「대덕라이프」 12월호 십자말풀이", date: "2026-12-20", when: "12/20(일) 마감 · 이후 개별 문자", prize: "기프티콘 · 추첨" },
-    { id: "ev-happyedu", host: "교육부", name: "「행복한교육」 2026 겨울호 빈칸 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 상품권 · 추첨" },
-    { id: "ev-icouncil", host: "인천광역시의회", name: "「인천의정소식」 166호 숨은공간 퀴즈", date: "2027-01-30", when: "1/30(토) 마감 · 제167호 발간 시 개별 안내", prize: "커피 기프티콘 · 6명" },
-    { id: "ev-gangnamlife", host: "강남구 「강남라이프」", name: "Vol.376 12월 가로세로퀴즈", date: "2027-01-01", when: "12/20(일) 마감 · 2027.1.1 이후 발표", prize: "이마트 3만원권 · 20명" },
+    { id: "ev-daedeok", host: "대전 대덕구", name: "「대덕라이프」 12월호 십자말풀이", date: "2026-12-20", when: "12/20(일) 마감 · 이후 개별 문자", prize: "기프티콘 · 추첨", noAnnounceDate: true },
+    { id: "ev-happyedu", host: "교육부", name: "「행복한교육」 2026 겨울호 빈칸 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 상품권 · 추첨", noAnnounceDate: true },
+    { id: "ev-icouncil", host: "인천광역시의회", name: "「인천의정소식」 166호 숨은공간 퀴즈", date: "2027-01-30", when: "1/30(토) 마감 · 제167호 발간 시 개별 안내", prize: "커피 기프티콘 · 6명", noAnnounceDate: true },
+    { id: "ev-gangnamlife", host: "강남구 「강남라이프」", name: "Vol.376 12월 가로세로퀴즈", date: "2027-01-01", when: "12/20(일) 마감 · 2027.1.1 이후 발표", prize: "이마트 3만원권 · 20명", noAnnounceDate: true },
     { id: "ev-kspo-axis", host: "축산물품질평가원", name: "2026 홍보 만족도 조사", date: "2026-12-11", when: "12/11(금) 발표 · 명단 확인", prize: "투썸플레이스 5천원권 · 40명", result: "miss" },
     { id: "ev-mcst-sns", host: "문화체육관광부", name: "2026 정부 SNS 디지털 소통 온라인 조사", date: "2026-12-17", when: "12/17(목) 발표 · 12/23 지급", prize: "온누리상품권 3만원 50명·커피 450명" },
     { id: "ev-tongyeong", host: "통영시", name: "통영 대표 명품 수산물 선정 설문", date: "2026-12-23", when: "12/23(수) 발표", prize: "스타벅스 5천원권 · 100명" },
@@ -1470,44 +1482,44 @@
     { id: "ev-gyeyang-tour", host: "인천 계양구", name: "함께 만드는 계양 관광 설문+퀴즈", date: "2026-12-21", when: "12/21(월) 발표", prize: "네이버페이 1만원 100명·투썸 200명" },
     { id: "ev-goodprice", host: "행정안전부 착한가격업소", name: "이용자 만족도 설문조사", date: "2026-12-31", when: "12월 중 공지사항 게시", prize: "편의점 5천원 100명·아이스크림 1만원 3명", noDday: true },
     { id: "ev-gsis", host: "한국여성정책연구원 성인지통계", name: "12월 성인지통계 퀴즈 이벤트", date: "2027-01-14", when: "2027.1.14(목) 발표", prize: "모바일 문화상품권 · 30명" },
-    { id: "ev-ulsanctf", host: "울산문화관광재단", name: "2026 고객 만족도조사", date: "2026-12-13", when: "12/13(일) 마감 · 발표 미공지", prize: "투썸플레이스 5천원권 · 200명" },
-    { id: "ev-seoulcouncil", host: "서울시의회 「월간 서울의회」", name: "vol.290 12월호 가로세로 낱말퀴즈", date: "2026-12-30", when: "12/30(수) 마감 · 2027년 1월호 발표", prize: "투썸 떠먹는 아박+아메리카노 · 10명" },
+    { id: "ev-ulsanctf", host: "울산문화관광재단", name: "2026 고객 만족도조사", date: "2026-12-13", when: "12/13(일) 마감 · 발표 미공지", prize: "투썸플레이스 5천원권 · 200명", noAnnounceDate: true },
+    { id: "ev-seoulcouncil", host: "서울시의회 「월간 서울의회」", name: "vol.290 12월호 가로세로 낱말퀴즈", date: "2026-12-30", when: "12/30(수) 마감 · 2027년 1월호 발표", prize: "투썸 떠먹는 아박+아메리카노 · 10명", noAnnounceDate: true },
     { id: "ev-tongsang", host: "산업통상부 「월간 통상」", name: "vol.175 12월호 퀴즈 EVENT", date: "2027-01-08", when: "2027.1.8(금) 발표", prize: "커피 기프티콘 · 추첨" },
-    { id: "ev-krail", host: "국가철도공단 「철길로 미래로」", name: "2026 11+12월호 OX 퀴즈 (Vol.131 철도교량)", date: "2026-12-31", when: "12/31(목) 마감 · 2027년 1~2월호 발표", prize: "네이버페이 2만원권 · 10명" },
-    { id: "ev-nier",   host: "국립환경과학원", name: "2026년 대표홈페이지 서비스 만족도 조사", date: "2026-12-13", when: "12/13(일) 18:00 마감 · 발표 미공지", prize: "모바일 기프티콘 · 50명" },
-    { id: "ev-koroad", host: "한국도로교통공단", name: "2026 안전운전통합민원 고객만족도 설문조사", date: "2026-12-11", when: "12/11(금) 마감 · 발표 미공지", prize: "디지털 온누리 1만원 75명·우수 의견 3만원 5명" },
-    { id: "ev-kcti",   host: "한국문화관광연구원", name: "2026년 관광지식정보시스템 만족체감도 조사", date: "2026-12-13", when: "12/13(일) 마감 · 발표 미공지", prize: "올리브영 1만원 · 100명" },
+    { id: "ev-krail", host: "국가철도공단 「철길로 미래로」", name: "2026 11+12월호 OX 퀴즈 (Vol.131 철도교량)", date: "2026-12-31", when: "12/31(목) 마감 · 2027년 1~2월호 발표", prize: "네이버페이 2만원권 · 10명", noAnnounceDate: true },
+    { id: "ev-nier",   host: "국립환경과학원", name: "2026년 대표홈페이지 서비스 만족도 조사", date: "2026-12-13", when: "12/13(일) 18:00 마감 · 발표 미공지", prize: "모바일 기프티콘 · 50명", noAnnounceDate: true },
+    { id: "ev-koroad", host: "한국도로교통공단", name: "2026 안전운전통합민원 고객만족도 설문조사", date: "2026-12-11", when: "12/11(금) 마감 · 발표 미공지", prize: "디지털 온누리 1만원 75명·우수 의견 3만원 5명", noAnnounceDate: true },
+    { id: "ev-kcti",   host: "한국문화관광연구원", name: "2026년 관광지식정보시스템 만족체감도 조사", date: "2026-12-13", when: "12/13(일) 마감 · 발표 미공지", prize: "올리브영 1만원 · 100명", noAnnounceDate: true },
     { id: "ev-kcaf",   host: "한국문화원연합회", name: "2026 지역N문화 만족도 조사 이벤트", date: "2026-12-18", when: "12/18(금) 발표", prize: "카톡 3만원 10명·이디야 100명" },
     { id: "ev-bpa",    host: "부산항만공사", name: "2026년도 부산항 10대 성과 대국민 투표", date: "2026-12-21", when: "12/21(월) 발송", prize: "커피 쿠폰 · 100명" },
-    { id: "ev-koddi-aware", host: "한국장애인개발원", name: "2026년 인지도 설문조사 이벤트", date: "2026-12-14", when: "12/14(월) 마감 · 12월 중 개별 발송", prize: "배달의민족 1만원 · 50명" },
-    { id: "ev-ekr",    host: "한국농어촌공사 사보 〈흙사랑 물사랑〉", name: "11+12월호 독자마당 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 다음 호 웹진 발표", prize: "배민 5만원 2명·투썸 5천원 20명" },
-    { id: "ev-korad",  host: "한국원자력환경공단", name: "2026년 2차 누리집 만족도 조사", date: "2026-12-18", when: "12/18(금) 마감 · 12월 중 공단 공지", prize: "투썸 아메리카노 · 100명" },
+    { id: "ev-koddi-aware", host: "한국장애인개발원", name: "2026년 인지도 설문조사 이벤트", date: "2026-12-14", when: "12/14(월) 마감 · 12월 중 개별 발송", prize: "배달의민족 1만원 · 50명", noAnnounceDate: true },
+    { id: "ev-ekr",    host: "한국농어촌공사 사보 〈흙사랑 물사랑〉", name: "11+12월호 독자마당 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 다음 호 웹진 발표", prize: "배민 5만원 2명·투썸 5천원 20명", noAnnounceDate: true },
+    { id: "ev-korad",  host: "한국원자력환경공단", name: "2026년 2차 누리집 만족도 조사", date: "2026-12-18", when: "12/18(금) 마감 · 12월 중 공단 공지", prize: "투썸 아메리카노 · 100명", noAnnounceDate: true },
     { id: "ev-c24",    host: "공정거래위원회 소비자24", name: "2026년 만족도 조사", date: "2026-12-15", when: "12/12(토) 마감 · 12/15(화) 발표 · 명단 확인", prize: "투썸 커피 쿠폰 · 100명", result: "miss" },
-    { id: "ev-nts-vote", host: "조세심판원", name: "2026년 우수심판례 대국민 투표", date: "2026-12-24", when: "12/17(목) 마감 · 1주일 내 발표", prize: "네이버페이 1만원권 · 100명" },
-    { id: "ev-kofst",  host: "한국과학기술단체총연합회(과총)", name: "2026 올해의 10대 과학기술 뉴스 대국민 투표", date: "2026-12-21", when: "12/14(월) 마감 · 추첨결과 게시판 발표", prize: "갤럭시 Z 폴드8·워치9·버즈·스타벅스 · 259명" },
+    { id: "ev-nts-vote", host: "조세심판원", name: "2026년 우수심판례 대국민 투표", date: "2026-12-24", when: "12/17(목) 마감 · 1주일 내 발표", prize: "네이버페이 1만원권 · 100명", noAnnounceDate: true },
+    { id: "ev-kofst",  host: "한국과학기술단체총연합회(과총)", name: "2026 올해의 10대 과학기술 뉴스 대국민 투표", date: "2026-12-21", when: "12/14(월) 마감 · 추첨결과 게시판 발표", prize: "갤럭시 Z 폴드8·워치9·버즈·스타벅스 · 259명", noAnnounceDate: true },
     { id: "ev-mois-flood", host: "행정안전부", name: "풍수해·지진재해보험 OX 퀴즈", date: "2026-12-12", when: "12/12(토) 마감 · 발표 미공지", prize: "편의점 상품권 5천원권 · 1,000명", result: "win" },
     { id: "ev-mois-ai", host: "행정안전부", name: "AI 민주정부 OX 퀴즈", date: "2026-12-16", when: "12/15(화) 마감 · 12/16(수) 개별 안내", prize: "네이버페이 1만원 · 30명" },
     { id: "ev-bucheon-pay", host: "부천시 생생부천", name: "시민참여 '부천페이' 퀴즈", date: "2026-12-23", when: "12/20(일) 마감 · 12/23(수) 발표", prize: "아메리카노 · 100명" },
-    { id: "ev-donghak", host: "동학농민혁명기념재단", name: "2026년 12월 홈페이지 퀴즈", date: "2026-12-25", when: "12/25(금) 마감 · 재단 공지", prize: "네이버페이 1만원 · 추첨" },
+    { id: "ev-donghak", host: "동학농민혁명기념재단", name: "2026년 12월 홈페이지 퀴즈", date: "2026-12-25", when: "12/25(금) 마감 · 재단 공지", prize: "네이버페이 1만원 · 추첨", noAnnounceDate: true },
     { id: "ev-daegu-quiz382", host: "대구광역시", name: "금주의 퀴즈 제382회", date: "2026-12-14", when: "12/13(일) 마감 · 12/14(월) 예정 · 12/15(화) 게시 · 명단 확인", prize: "모바일 상품권 5천원 · 10명", result: "miss" },
     { id: "ev-bukgu-quiz44", host: "광주광역시 북구", name: "제44회 정책퀴즈", date: "2026-12-14", when: "12/13(일) 마감 · 12/14(월) 발표", prize: "상품권 5천원 상당 · 추첨", result: "miss" },
     { id: "ev-fire-sns", host: "소방청", name: "2026년 공식 SNS 채널 만족도 조사", date: "2026-12-21", when: "12/13(일) 마감 · 12/21(월) 발송 예정", prize: "메가커피 500명·GS25 3천원 64명·올리브영 5천원 26명 · 590명" },
     { id: "ev-mcst-k", host: "문화체육관광부", name: "2026 내가 뽑은 정책소통 K 4분기 국민심사", date: "2026-12-29", when: "12/23(수) 마감 · 12/29(화) 발표", prize: "아메리카노 700명·갤럭시 워치9 등" },
     { id: "ev-gknu", host: "국립경국대학교", name: "의과대학 신설 기념 퀴즈", date: "2026-12-22", when: "12/14(월) 마감 · 12/22(화) 발표", prize: "아이패드 에어 11·닌텐도 스위치2·도미노·BHC·스타벅스 · 240명" },
     { id: "ev-hana-1q", host: "하나자산운용", name: "1Q 200커버드콜액티브 ETF 신규 상장 퀴즈", date: "2027-01-08", when: "12/20(일) 마감 · 2027.1.8(금) 발표", prize: "이디야 딸기주스 · 100명" },
-    { id: "ev-komir", host: "한국광해광업공단", name: "도전! 광업 골든벨 (광업인의 날 기념)", date: "2026-12-25", when: "12/18(금) 마감 · 개별 연락(12/25 전후)", prize: "커피 1만원 쿠폰 · 25명" },
-    { id: "ev-kofice", host: "한국국제문화교류진흥원(KOFICE)", name: "2026년 홈페이지 이용자 만족도 조사", date: "2026-12-18", when: "12/18(금) 23:59 마감 · 발표 미공지", prize: "배민 모바일 상품권 1만원 · 10명" },
+    { id: "ev-komir", host: "한국광해광업공단", name: "도전! 광업 골든벨 (광업인의 날 기념)", date: "2026-12-25", when: "12/18(금) 마감 · 개별 연락(12/25 전후)", prize: "커피 1만원 쿠폰 · 25명", noAnnounceDate: true },
+    { id: "ev-kofice", host: "한국국제문화교류진흥원(KOFICE)", name: "2026년 홈페이지 이용자 만족도 조사", date: "2026-12-18", when: "12/18(금) 23:59 마감 · 발표 미공지", prize: "배민 모바일 상품권 1만원 · 10명", noAnnounceDate: true },
     { id: "ev-daegu-quiz383", host: "대구광역시", name: "금주의 퀴즈 제383회", date: "2026-12-21", when: "12/20(일) 마감 · 12/21(월) 발표", prize: "모바일 상품권 5천원 · 10명" },
-    { id: "ev-hangeul-museum", host: "국립한글박물관 「한박웃음」", name: "12월호 소식지 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 개별 연락", prize: "네이버페이 5천원 · 20명" },
+    { id: "ev-hangeul-museum", host: "국립한글박물관 「한박웃음」", name: "12월호 소식지 퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 개별 연락", prize: "네이버페이 5천원 · 20명", noAnnounceDate: true },
     { id: "ev-hana-fund", host: "하나자산운용", name: "2026 대한민국 펀드대상 혁신ETF 수상 기념 퀴즈", date: "2027-01-08", when: "12/18(금) 마감 · 2027.1.8(금) 발표", prize: "메가MGC커피 아메리카노 · 200명" },
-    { id: "ev-nabo-quiz", host: "국회예산정책처", name: "2026년 12월 재정퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 커피쿠폰 · 30명" },
+    { id: "ev-nabo-quiz", host: "국회예산정책처", name: "2026년 12월 재정퀴즈", date: "2026-12-31", when: "12/31(목) 마감 · 발표 미공지", prize: "모바일 커피쿠폰 · 30명", noAnnounceDate: true },
     { id: "ev-kspo-brand", host: "국민체육진흥공단(경륜경정)", name: "2026 경륜·경정 브랜드 공감도 조사", date: "2026-12-30", when: "12/24(수) 마감 · 12/30(수) 발표", prize: "네이버페이 5천원 · 200명" },
     { id: "ev-at-sul", host: "농림축산식품부·aT", name: "2026 더술닷컴 채널 이용자 만족도 조사", date: "2026-12-24", when: "12/21(월) 마감 · 12/24(목) 발표", prize: "네이버페이 5천원 · 120명" },
     { id: "ev-time-etf", host: "타임폴리오자산운용", name: "TIME 액티브 ETF 연금 고민 설문", date: "2026-12-28", when: "12/15(화) 마감 · 12/28(월) 발표", prize: "투썸 따뜻한 아메리카노R · 200명" },
-    { id: "ev-kotsa-sticker", host: "한국교통안전공단", name: "2026년 화물차 최고속도제한 스티커 대국민 인식도 조사", date: "2026-12-14", when: "12/14(월) 마감 · 발표 미공지", prize: "커피쿠폰 · 100명" },
-    { id: "ev-arko-survey", host: "한국문화예술교육진흥원", name: "대표누리집 만족도 조사 EVENT!", date: "2026-12-15", when: "12/15(화) 24:00 마감 · 발표 추후 개별", prize: "네이버페이 1만원 · 100명" },
-    { id: "ev-koddi-chat", host: "보건복지부·한국장애인개발원", name: "장애인복지서비스 인지조사 및 챗코디 만족도", date: "2026-12-15", when: "12/15(화) 23:30 마감 · 개별 발송", prize: "CU 모바일상품권 5천원 · 200명" },
-    { id: "ev-nps-onair", host: "국민연금공단", name: "국민연금 '온에어' 새 단장 기념 초성 퀴즈", date: "2026-12-17", when: "12/17(목) 23:30 마감 · 12월 중 발송", prize: "다이소 금액권 5천원 · 60명" },
+    { id: "ev-kotsa-sticker", host: "한국교통안전공단", name: "2026년 화물차 최고속도제한 스티커 대국민 인식도 조사", date: "2026-12-14", when: "12/14(월) 마감 · 발표 미공지", prize: "커피쿠폰 · 100명", noAnnounceDate: true },
+    { id: "ev-arko-survey", host: "한국문화예술교육진흥원", name: "대표누리집 만족도 조사 EVENT!", date: "2026-12-15", when: "12/15(화) 24:00 마감 · 발표 추후 개별", prize: "네이버페이 1만원 · 100명", noAnnounceDate: true },
+    { id: "ev-koddi-chat", host: "보건복지부·한국장애인개발원", name: "장애인복지서비스 인지조사 및 챗코디 만족도", date: "2026-12-15", when: "12/15(화) 23:30 마감 · 개별 발송", prize: "CU 모바일상품권 5천원 · 200명", noAnnounceDate: true },
+    { id: "ev-nps-onair", host: "국민연금공단", name: "국민연금 '온에어' 새 단장 기념 초성 퀴즈", date: "2026-12-17", when: "12/17(목) 23:30 마감 · 12월 중 발송", prize: "다이소 금액권 5천원 · 60명", noAnnounceDate: true },
     { id: "ev-arte-lib", host: "한국문화예술교육진흥원 arte라이브러리", name: "디지털도서관 개편 만족도 조사", date: "2026-12-22", when: "12/18(금) 마감 · 12/22(화) 발표", prize: "메가커피 100명·네이버페이 5천원 50명·1만원 15명" },
     { id: "ev-seoulmetro-weak", host: "서울교통공사", name: "2026년 교통약자석 설문조사 실시 및 이벤트", date: "2026-12-30", when: "12/20(일) 마감 · 12/30(수) 발표", prize: "올리브영 5천원권 · 50명" },
     { id: "ev-namwon-ic", host: "남원시", name: "2026 남원 IC 명칭 변경 시민 의견 수렴 이벤트", date: "2026-12-24", when: "12/21(월) 24:00 마감 · 12/24(목) 16:00 발표", prize: "다이소 5천원 55명·메가커피 아아 100명" },
@@ -1758,7 +1770,8 @@ var STUDY_START = "2026-12-08";
     var d = evDiff(e.date);
     if (d > 0) return "D-" + d;
     if (d === 0) return "오늘";
-    return "발표지남";
+    /* 응모 마감일만 지난 건은 '발표지남'이 아니라 '마감·개별발표'로 */
+    return e.noAnnounceDate ? "마감·개별\n발표" : "발표지남";
   }
   function evDayMonth(s) {
     var p = s.split("-");
@@ -1768,10 +1781,11 @@ var STUDY_START = "2026-12-08";
   function evRow(e) {
     var st = evStatus(e.id);
     var row = el("div", "ev" + (st === "win" ? " win" : ""));
+    var manual = !!(e.noAnnounceDate && !e.noDday && evDiff(e.date) < 0);
 
     var date = el("div", "ev-date");
     date.appendChild(el("span", "d", evDayMonth(e.date)));
-    date.appendChild(el("span", "dd", evDDay(e)));
+    date.appendChild(el("span", "dd" + (manual ? " manual" : ""), evDDay(e)));
 
     var main = el("div", "ev-main");
     main.appendChild(el("span", "ev-host", e.host));
@@ -1807,6 +1821,7 @@ var STUDY_START = "2026-12-08";
         sum.appendChild(tile);
       });
     box.appendChild(sum);
+    box.appendChild(el("div", "ev-note", "· 마감·개별발표 = 응모 마감만 지났고 발표일이 따로 공지되지 않은 건"));
 
     EVENTS.slice().sort(function (a, b) {
       return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
